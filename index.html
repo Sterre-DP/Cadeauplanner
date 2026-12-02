@@ -548,7 +548,7 @@ function viewAuth(){
   const A=S.auth,m=A.mode;
   let h='<div class="card lock form" style="text-align:left"><h2>'+(m==='signup'?'Account maken':m==='forgot'?'Wachtwoord vergeten':m==='newpass'?'Nieuw wachtwoord':'Inloggen')+'</h2><p class="muted small" style="margin:0">'+(m==='signup'?'Maak je eigen planner. Je naam zien anderen bij je verlanglijst.':m==='forgot'?'Je krijgt een mail om een nieuw wachtwoord te kiezen.':m==='newpass'?'Kies een nieuw wachtwoord.':'Log in om je eigen planner te openen.')+'</p><form class="form" data-form="auth">';
   if(m==='signup')h+='<label class="l">Je naam<input class="field" id="a-name" autocomplete="name" required></label>';
-  if(m!=='newpass')h+='<label class="l">E-mail<input class="field" id="a-mail" type="email" autocomplete="email" required></label>';
+  if(m!=='newpass')h+='<label class="l">E-mail<input class="field" id="a-mail" type="email" autocomplete="email" value="'+esc(A.email||'')+'" required></label>';
   if(m!=='forgot')h+='<label class="l">Wachtwoord<input class="field" id="a-pass" type="password" minlength="6" autocomplete="'+(m==='login'?'current-password':'new-password')+'" required></label>';
   h+='<p class="err">'+esc(A.err)+'</p>'+(A.msg?'<p class="small" style="margin:0;color:var(--pine)">'+esc(A.msg)+'</p>':'')+'<button class="btn"'+(A.busy?' disabled':'')+'>'+(m==='signup'?'Account maken':m==='forgot'?'Stuur mail':m==='newpass'?'Bewaar':'Inloggen')+'</button></form><div class="inline" style="justify-content:space-between;flex-wrap:wrap">';
   if(m==='login')h+='<button class="btn ghost sm" data-act="amode" data-v="signup">Nieuw account</button><button class="btn ghost sm" data-act="amode" data-v="forgot">Wachtwoord vergeten?</button>';
@@ -579,13 +579,14 @@ document.addEventListener('submit',async e=>{
   const f=e.target;if(f.dataset.form==='myname'){e.preventDefault();const v=document.getElementById('my-name').value.trim();if(!v)return;S.myName=v;render(true);write('profile',async()=>ok(await sb.from('profiles').update({display_name:v}).eq('id',S.me))).then(()=>toast('Bewaard.'));return}
   if(f.dataset.form!=='auth')return;e.preventDefault();
   const A=S.auth,g=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
-  A.busy=true;A.err='';A.msg='';render(true);
+  const email=g('a-mail'),pass=(document.getElementById('a-pass')||{}).value||'',nm=g('a-name');
+  A.busy=true;A.err='';A.msg='';A.email=email;render(true);
   try{
-    if(A.mode==='login'){const {error}=await sb.auth.signInWithPassword({email:g('a-mail'),password:document.getElementById('a-pass').value});if(error)throw error}
-    else if(A.mode==='signup'){const {data,error}=await sb.auth.signUp({email:g('a-mail'),password:document.getElementById('a-pass').value,options:{data:{display_name:g('a-name')},emailRedirectTo:APP_URL}});if(error)throw error;if(!data.session){S.auth={mode:'login',msg:'Bijna klaar: klik op de link in de mail die we je stuurden, en log daarna in.',err:'',busy:false};render(true);return}}
-    else if(A.mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(g('a-mail'),{redirectTo:APP_URL});if(error)throw error;S.auth={mode:'login',msg:'Check je mail voor de link.',err:'',busy:false};render(true);return}
-    else if(A.mode==='newpass'){const {error}=await sb.auth.updateUser({password:document.getElementById('a-pass').value});if(error)throw error;S.auth={mode:'login',msg:'',err:'',busy:false};toast('Nieuw wachtwoord bewaard.')}
-    A.busy=false;
+    if(A.mode==='login'){const {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error}
+    else if(A.mode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{display_name:nm},emailRedirectTo:APP_URL}});if(error)throw error;if(!data.session){S.auth={mode:'login',msg:'Bijna klaar: klik op de link in de mail die we je stuurden, en log daarna in.',err:'',busy:false,email};render(true);return}}
+    else if(A.mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});if(error)throw error;S.auth={mode:'login',msg:'Check je mail voor de link.',err:'',busy:false,email};render(true);return}
+    else if(A.mode==='newpass'){const {error}=await sb.auth.updateUser({password:pass});if(error)throw error;S.auth={mode:'login',msg:'',err:'',busy:false};toast('Nieuw wachtwoord bewaard.')}
+    A.busy=false;render(true);
   }catch(err){A.busy=false;const m=String(err&&err.message||'');A.err=/Invalid login/i.test(m)?'E-mail of wachtwoord klopt niet.':/not confirmed/i.test(m)?'Bevestig eerst je e-mailadres via de mail.':/already registered/i.test(m)?'Er bestaat al een account met dit e-mailadres.':/Password/i.test(m)?'Je wachtwoord moet minstens 6 tekens hebben.':'Dat lukte niet. Probeer het opnieuw.';render(true)}
 });
 
