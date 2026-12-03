@@ -186,7 +186,7 @@ function viewOcc(o){
     if(!S.ro)h+='<form class="add" data-form="gift" data-k="'+esc(key)+'"><input class="field" id="g-'+esc(pe.id)+'" placeholder="Cadeau toevoegen" autocomplete="off"><button class="btn" aria-label="Toevoegen">'+ic('plus')+'</button></form>';
     h+='</article>';
   }
-  if(!S.ro&&!V)h+='<form class="card form" data-form="person" data-o="'+esc(o.id)+'"><h3>Persoon toevoegen</h3><label class="l">Naam<input class="field" id="p-name" placeholder="bv. Mama, Gezin Peeters" autocomplete="off"></label><label class="l">Budget (€, mag leeg)<input class="field" id="p-budget" type="number" inputmode="decimal" min="0"></label><button class="btn">'+ic('plus')+'Toevoegen</button></form>';
+  if(!S.ro&&!V)h+='<form class="card form" data-form="person" data-o="'+esc(o.id)+'"><h3>Persoon toevoegen</h3><label class="l">Naam<input class="field" id="p-name" placeholder="bv. Oma Rita, Buren Janssens" autocomplete="off"></label><label class="l">Budget (€, mag leeg)<input class="field" id="p-budget" type="number" inputmode="decimal" min="0"></label><button class="btn">'+ic('plus')+'Toevoegen</button></form>';
   return h+'</div>';
 }
 function occInfo(o){
