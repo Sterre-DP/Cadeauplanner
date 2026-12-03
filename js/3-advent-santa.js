@@ -48,9 +48,14 @@ function advPlan(c){
   return h+'</div><p class="empty small" style="margin-top:12px">De voorbereidingsdatum pas je aan bij de dag zelf.</p>';
 }
 function advShop(c){
-  const rows=c.days.flatMap(d=>(d.shop||[]).map(x=>({d,x}))),todo=rows.filter(r=>!r.x.done),dn=rows.filter(r=>r.x.done);
-  const li=r=>'<li><label class="chk"><input type="checkbox" data-act="sub" data-scope="d" data-id="'+r.d.day+'" data-list="shop" data-e="'+esc(r.x.id)+'"'+(r.x.done?' checked':'')+'><span>'+esc(r.x.t)+' <span class="muted small">· dag '+r.d.day+'</span></span></label></li>';
-  return '<article class="card"><div class="ch"><h3>Boodschappen</h3><span class="pill">'+dn.length+'/'+rows.length+'</span></div>'+bar(rows.length?dn.length/rows.length:0,'thin')+'<div class="sl" style="margin-top:10px"><h4><span>Nog te kopen</span></h4><ul>'+todo.map(li).join('')+'</ul>'+(todo.length?'':'<p class="empty">Alles is gekocht.</p>')+'</div>'+(dn.length?'<div class="sl" style="margin-top:12px"><h4><span>Gekocht</span></h4><ul>'+dn.map(li).join('')+'</ul></div>':'')+'</article>';
+  const t=calToday(c),days=c.days.filter(d=>(d.shop||[]).length),all=days.flatMap(d=>d.shop),dn=all.filter(x=>x.done).length;
+  let h='<article class="card"><div class="ch"><h3>Boodschappen per dag</h3><span class="pill">'+dn+'/'+all.length+' gekocht</span></div>'+bar(all.length?dn/all.length:0,'thin')+'</article>';
+  if(!days.length)return h+'<p class="empty" style="margin-top:12px">Nog geen boodschappen. Voeg ze toe bij een dag, of gebruik daar "Vul benodigdheden aan".</p>';
+  const block=d=>{const n=d.shop.filter(x=>x.done).length,full=n===d.shop.length;return '<article class="card shopday'+(full?' done':'')+(d.day===t?' today':'')+'"><div class="sdh"><span class="num">'+d.day+'</span><div><b>'+(d.title?esc(d.title):'<span class="muted">Nog in te vullen</span>')+'</b><div class="meta"><span>'+fmt(dayDate(c,d.day))+'</span>'+(d.day===t?'<span class="late">vandaag</span>':'')+(+d.cost?'<span>'+eur(d.cost)+'</span>':'')+'</div></div><span class="pill">'+n+'/'+d.shop.length+'</span></div>'+sublist('d',String(d.day),'shop','Te kopen',d.shop)+'</article>'};
+  const open=days.filter(d=>d.shop.some(x=>!x.done)),done=days.filter(d=>d.shop.every(x=>x.done));
+  h+='<div class="shopdays">'+open.map(block).join('')+(open.length?'':'<p class="empty">Alles is gekocht. 🎉</p>')+'</div>';
+  if(done.length)h+='<h3 style="margin:22px 0 10px">Al gekocht</h3><div class="shopdays">'+done.map(block).join('')+'</div>';
+  return h;
 }
 function advWish(c){
   const p=c.partner,w=wishesOf(p),m=new Set(c.wishMarks||[]);
