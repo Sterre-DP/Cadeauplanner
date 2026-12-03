@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#1d4a33"/><rect x="7" y="17" width="26" height="17" rx="2.5" fill="#fff"/><rect x="5" y="12" width="30" height="6" rx="2" fill="#fff"/><rect x="18.2" y="12" width="3.6" height="22" fill="#b8203a"/><ellipse cx="15.2" cy="9.3" rx="4.2" ry="3.2" fill="#f2c14e"/><ellipse cx="24.8" cy="9.3" rx="4.2" ry="3.2" fill="#f2c14e"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#2c6a4a"/><stop offset="1" stop-color="#123323"/></radialGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d93a52"/><stop offset="1" stop-color="#a81d35"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a92a"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g fill="#fff">
+<circle cx="70" cy="90" r="7" opacity=".8"/><circle cx="140" cy="48" r="5" opacity=".6"/><circle cx="430" cy="80" r="8" opacity=".75"/><circle cx="380" cy="150" r="5" opacity=".6"/><circle cx="455" cy="210" r="6" opacity=".7"/><circle cx="52" cy="230" r="5" opacity=".6"/><circle cx="95" cy="160" r="4" opacity=".5"/><circle cx="300" cy="40" r="5" opacity=".6"/><circle cx="470" cy="330" r="4" opacity=".5"/><circle cx="40" cy="360" r="6" opacity=".6"/>
+</g>
+<path d="M0 452 Q128 420 256 440 T512 430 V512 H0Z" fill="#fff" opacity=".95"/>
+<g transform="translate(0 6)">
+<rect x="128" y="238" width="256" height="196" rx="22" fill="url(#box)"/>
+<rect x="112" y="196" width="288" height="62" rx="18" fill="#e4475e"/>
+<rect x="232" y="196" width="48" height="238" fill="url(#gold)"/>
+<rect x="128" y="300" width="256" height="18" fill="#000" opacity=".08"/>
+<path d="M256 200 C214 132 140 120 150 168 C158 204 214 206 256 200Z" fill="url(#gold)" stroke="#c98d18" stroke-width="6"/>
+<path d="M256 200 C298 132 372 120 362 168 C354 204 298 206 256 200Z" fill="url(#gold)" stroke="#c98d18" stroke-width="6"/>
+<path d="M248 204 L214 262 L236 258 L246 280 L256 208Z M264 204 L298 262 L276 258 L266 280 L256 208Z" fill="#e0a92a"/>
+<circle cx="256" cy="200" r="20" fill="#f2c14e" stroke="#c98d18" stroke-width="6"/>
+</g>
+</svg>
