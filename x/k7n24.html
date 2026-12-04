@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a1d">
+<meta name="robots" content="noindex">
+<title>Kerstspel 🎄</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f2a1d;font-family:Georgia,'Times New Roman',serif;color:#fff;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:700;font-size:20px;text-shadow:0 2px 6px #0008;z-index:2}
+.hud .sc{background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:6px 14px;backdrop-filter:blur(4px)}
+.hud .lv{letter-spacing:2px;font-size:22px}
+.btnm{pointer-events:auto;background:#ffffff22;border:1px solid #ffffff44;color:#fff;border-radius:99px;width:40px;height:40px;font-size:18px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:3;background:radial-gradient(120% 80% at 50% 0%,#1f5a3d 0%,#0f2a1d 70%)}
+.screen.hide{display:none}
+.screen h1{font-size:40px;margin:8px 0 6px;line-height:1.05;color:#fff}
+.screen h1 span{color:#f2c14e}
+.screen p{font-size:18px;line-height:1.45;max-width:340px;margin:8px 0;color:#e8f1ea}
+.big{margin-top:18px;background:#d93a52;color:#fff;border:0;border-radius:99px;font:700 22px Georgia,serif;padding:16px 38px;box-shadow:0 6px 0 #8c1c2e,0 10px 24px #0007;cursor:pointer}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #8c1c2e}
+.tip{font-size:15px;opacity:.85}
+.gift{font-size:76px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.prize{margin-top:14px;background:#fff8e7;color:#4a2f1c;border:3px double #4a2f1c;border-radius:14px;padding:18px 20px;max-width:340px;box-shadow:0 10px 30px #0008;font-size:19px;line-height:1.45;transform:scale(.6);opacity:0;transition:all .6s cubic-bezier(.2,1.6,.4,1)}
+.prize.on{transform:scale(1);opacity:1}
+.prize small{display:block;font-family:'Courier New',monospace;font-size:11px;letter-spacing:3px;color:#8c1c13;margin-bottom:6px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="hud" style="display:none"><span class="sc" id="score">🎁 0 / 24</span><span class="lv" id="lives">❤️❤️❤️</span><button class="btnm" id="mute" aria-label="Geluid aan of uit">🔊</button></div>
+
+<div class="screen" id="start">
+  <div class="gift">🎁</div>
+  <h1>Het grote<br><span>Kerstspel</span></h1>
+  <p>Speciaal gemaakt voor <b>jou</b>.</p>
+  <p class="tip">Sleep de slee met je vinger en vang <b>24 pakjes</b>.<br>Pas op voor de kolen! ⚫ Drie keer kolen en het is gedaan.<br>Gouden sterren ⭐ tellen dubbel.</p>
+  <button class="big" id="go">Start ▶</button>
+</div>
+
+<div class="screen hide" id="lose">
+  <div class="gift">🙈</div>
+  <h1>Bijna!</h1>
+  <p id="losetxt">Je ving er al een paar. Nog eens?</p>
+  <button class="big" id="again">Opnieuw ▶</button>
+</div>
+
+<div class="screen hide" id="win">
+  <div class="gift">🏆</div>
+  <h1>Gewonnen!<br><span>24 pakjes</span></h1>
+  <p>Je bent officieel de beste pakjesvanger van het jaar.</p>
+  <div class="prize" id="prize"><small>✦ JE PRIJS ✦</small><span id="msg"></span></div>
+  <button class="big" id="replay" style="background:#1f5a3d;box-shadow:0 6px 0 #0b2015,0 10px 24px #0007;font-size:17px;padding:12px 26px">Nog eens spelen</button>
+</div>
+
+<script>
+/* ===== De geheime boodschap: pas deze tekst aan ===== */
+const MESSAGE = "Vanavond kies jij wat we doen, en ik trakteer. ❤️<br>Neem dit scherm mee als bewijs.";
+/* ==================================================== */
+const GOAL=24;
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+let W,H,DPR;
+function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',size);size();
+document.getElementById('msg').innerHTML=MESSAGE;
+
+/* sound */
+let AC=null,muted=false;
+function tone(f,d=0.12,type='triangle',v=0.18,delay=0){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime+delay);g.gain.linearRampToValueAtTime(v,AC.currentTime+delay+0.01);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+delay+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+delay);o.stop(AC.currentTime+delay+d+0.05)}catch(e){}}
+const sCatch=()=>{tone(880,.1);tone(1320,.12,'triangle',.12,.06)};
+const sStar=()=>{[988,1175,1568].forEach((f,i)=>tone(f,.14,'sine',.16,i*.06))};
+const sCoal=()=>{tone(160,.25,'sawtooth',.15)};
+const sWin=()=>{[659,659,659,659,659,659,659,784,523,587,659].forEach((f,i)=>tone(f,i==2||i==5?.35:.16,'triangle',.18,[0,.2,.4,.8,1,1.2,1.6,1.8,2,2.2,2.4][i]))};
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊'};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* snow */
+const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.35+.15,w:Math.random()*6.28}));
+/* state */
+let items=[],parts=[],floats=[],score=0,lives=3,running=false,t0=0,last=0,spawnT=0,sx=0.5,targetX=0.5,shake=0;
+const COLORS=[['#d93a52','#f2c14e'],['#2f8a57','#f2c14e'],['#2f5fa8','#ffffff'],['#7a3fa0','#f2c14e'],['#f2c14e','#d93a52']];
+
+function reset(){items=[];parts=[];floats=[];score=0;lives=3;spawnT=0;sx=targetX=.5;updHud()}
+function updHud(){document.getElementById('score').textContent='🎁 '+Math.min(score,GOAL)+' / '+GOAL;document.getElementById('lives').textContent='❤️'.repeat(lives)+'🤍'.repeat(3-lives)}
+function speed(){return 150+score*9}
+function spawn(){
+  const r=Math.random(),k=score>3&&r<Math.min(.32,.12+score*.01)?'coal':r>.93?'star':'gift';
+  const s=k==='star'?26:k==='coal'?24:30+Math.random()*8;
+  items.push({k,x:20+s+Math.random()*(W-40-2*s),y:-50,s,vy:speed()*(0.8+Math.random()*.45),rot:Math.random()*6.28,vr:(Math.random()-.5)*2,c:COLORS[(Math.random()*COLORS.length)|0]});
+}
+function burst(x,y,cols,n=18){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=80+Math.random()*220;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:1,c:cols[i%cols.length],s:3+Math.random()*4})}}
+
+/* input */
+function setX(cx_){targetX=Math.max(0,Math.min(1,cx_/W))}
+addEventListener('pointerdown',e=>{if(running)setX(e.clientX)});
+addEventListener('pointermove',e=>{if(running&&(e.buttons||e.pointerType!=='mouse'))setX(e.clientX);else if(running&&e.pointerType==='mouse')setX(e.clientX)});
+addEventListener('touchmove',e=>{if(running&&e.touches[0])setX(e.touches[0].clientX);e.preventDefault()},{passive:false});
+
+/* drawing */
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function drawGift(it){const s=it.s;cx.save();cx.translate(it.x,it.y);cx.rotate(it.rot*.15);
+  cx.fillStyle=it.c[0];rr(-s/2,-s/2+4,s,s-4,5);cx.fill();
+  cx.fillStyle=it.c[1];cx.fillRect(-s*.09,-s/2+4,s*.18,s-4);cx.fillRect(-s/2,-s*.08,s,s*.16);
+  cx.strokeStyle=it.c[1];cx.lineWidth=3;cx.beginPath();cx.ellipse(-s*.17,-s/2+1,s*.17,s*.11,-.5,0,6.28);cx.stroke();cx.beginPath();cx.ellipse(s*.17,-s/2+1,s*.17,s*.11,.5,0,6.28);cx.stroke();
+  cx.restore()}
+function drawStar(it){const s=it.s;cx.save();cx.translate(it.x,it.y);cx.rotate(it.rot);cx.shadowColor='#ffd76a';cx.shadowBlur=18;cx.fillStyle='#ffd25e';cx.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.45:s;const a=i*Math.PI/5-Math.PI/2;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();cx.restore()}
+function drawCoal(it){const s=it.s;cx.save();cx.translate(it.x,it.y);cx.rotate(it.rot);cx.fillStyle='#262626';cx.beginPath();for(let i=0;i<8;i++){const a=i/8*6.28,r=s*(0.75+((i*37)%10)/40);cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();cx.fillStyle='#4a4a4a';cx.beginPath();cx.arc(-s*.25,-s*.25,s*.18,0,6.28);cx.fill();cx.restore()}
+function drawSled(x,y){const w=Math.min(150,W*.36);cx.save();cx.translate(x,y);
+  cx.strokeStyle='#f2c14e';cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(-w*.55,22);cx.lineTo(w*.45,22);cx.quadraticCurveTo(w*.62,22,w*.6,6);cx.stroke();
+  cx.beginPath();cx.moveTo(-w*.35,8);cx.lineTo(-w*.35,22);cx.moveTo(w*.25,8);cx.lineTo(w*.25,22);cx.stroke();
+  const g=cx.createLinearGradient(0,-30,0,10);g.addColorStop(0,'#e4475e');g.addColorStop(1,'#a81d35');cx.fillStyle=g;
+  cx.beginPath();cx.moveTo(-w*.5,-26);cx.quadraticCurveTo(-w*.6,10,-w*.42,10);cx.lineTo(w*.4,10);cx.quadraticCurveTo(w*.55,10,w*.5,-14);cx.lineTo(w*.36,-14);cx.lineTo(w*.3,-26);cx.closePath();cx.fill();
+  cx.fillStyle='#f2c14e';cx.fillRect(-w*.48,-14,w*.9,4);
+  cx.restore();return w}
+function drawBg(dt){
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b2117');g.addColorStop(.6,'#164532');g.addColorStop(1,'#1f5a3d');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='#ffffff';for(const f of flakes){f.y+=f.s*dt*0.12;f.w+=dt*.0015;if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.globalAlpha=.75;cx.beginPath();cx.arc((f.x*W+Math.sin(f.w)*12),f.y*H,f.r,0,6.28);cx.fill()}cx.globalAlpha=1;
+  // hills
+  cx.fillStyle='#e9f3ff';cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,H-70);cx.quadraticCurveTo(W*.3,H-110,W*.6,H-72);cx.quadraticCurveTo(W*.85,H-48,W,H-86);cx.lineTo(W,H);cx.fill();
+  // trees
+  for(const [tx,ts] of [[.08,1],[.9,.8],[.75,.55]]){const x=tx*W,b=H-78;cx.fillStyle='#0d3a26';for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(x,b-ts*(70+i*0)-i*ts*22-40*ts);cx.lineTo(x-ts*(34-i*7),b-i*ts*22);cx.lineTo(x+ts*(34-i*7),b-i*ts*22);cx.closePath();cx.fill()}}
+}
+/* loop */
+function loop(ts){
+  const dt=Math.min(50,ts-(last||ts));last=ts;
+  cx.save();if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88}
+  drawBg(dt);
+  if(running){
+    sx+=(targetX-sx)*Math.min(1,dt*.018);
+    spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(380,950-score*22)*(0.7+Math.random()*.6)}
+  }
+  const sledX=sx*W,sledY=H-118;const sw=drawSled(sledX,sledY);
+  for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.vy*dt/1000;it.rot+=it.vr*dt/1000;
+    if(it.k==='gift')drawGift(it);else if(it.k==='star')drawStar(it);else drawCoal(it);
+    if(running&&it.y>sledY-34&&it.y<sledY+14&&Math.abs(it.x-sledX)<sw*.55){items.splice(i,1);
+      if(it.k==='coal'){lives--;shake=14;sCoal();buzz([60,40,60]);burst(it.x,it.y,['#333','#777'],14);floats.push({x:it.x,y:it.y,t:'oei!',l:1,c:'#ff9aa8'});updHud();if(lives<=0)end(false)}
+      else{const p=it.k==='star'?2:1;score+=p;(p===2?sStar:sCatch)();buzz(15);burst(it.x,it.y,it.k==='star'?['#ffd25e','#fff']:[it.c[0],it.c[1],'#fff']);floats.push({x:it.x,y:it.y-10,t:'+'+p,l:1,c:'#ffe08a'});updHud();if(score>=GOAL)end(true)}
+      continue}
+    if(it.y>H+60)items.splice(i,1)}
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=420*dt/1000;p.x+=p.vx*dt/1000;p.y+=p.vy*dt/1000;p.l-=dt/900;if(p.l<=0){parts.splice(i,1);continue}cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}cx.globalAlpha=1;
+  cx.font='bold 22px Georgia';cx.textAlign='center';for(let i=floats.length-1;i>=0;i--){const f=floats[i];f.y-=dt*.06;f.l-=dt/700;if(f.l<=0){floats.splice(i,1);continue}cx.globalAlpha=f.l;cx.fillStyle=f.c;cx.fillText(f.t,f.x,f.y)}cx.globalAlpha=1;
+  cx.restore();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function show(id){for(const s of ['start','lose','win'])document.getElementById(s).classList.toggle('hide',s!==id)}
+function start(){reset();show(null);document.getElementById('hud').style.display='flex';running=true;tone(523,.1);tone(784,.15,'triangle',.15,.08)}
+function end(won){running=false;items=[];document.getElementById('hud').style.display='none';
+  if(won){sWin();show('win');for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*W,H*.3+Math.random()*H*.3,['#d93a52','#f2c14e','#2f8a57','#fff','#2f5fa8'],40),k*250);setTimeout(()=>document.getElementById('prize').classList.add('on'),700)}
+  else{document.getElementById('losetxt').innerHTML='Je ving er <b>'+score+'</b> van de 24. Nog '+(GOAL-score)+' te gaan!';show('lose')}}
+document.getElementById('go').onclick=start;
+document.getElementById('again').onclick=start;
+document.getElementById('replay').onclick=()=>{document.getElementById('prize').classList.remove('on');start()};
+</script>
+</body>
+</html>
