@@ -11,3 +11,8 @@ article.card > .ch .budbtn{margin-right:auto}
 .shopday.today{border-color:var(--red)}
 .shopday.done{opacity:.7}
 .shopday .sl h4{margin-top:4px}
+.invite .mycode{margin:4px 0;font-size:1.05rem}
+.invite .mycode b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.18em;font-size:1.3rem;background:color-mix(in srgb,var(--pine) 10%,transparent);padding:4px 10px;border-radius:8px}
+.inline.wrap{flex-wrap:wrap}
+.welcome{grid-column:1/-1;margin-bottom:16px}
+.install h3{display:flex;gap:8px;align-items:center}

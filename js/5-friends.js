@@ -1,4 +1,3 @@
-
 /* ---------- friends + shared people ---------- */
 const friendIds=()=>S.friends.filter(f=>f.status==='accepted').map(f=>f.requester===S.me?f.addressee:f.requester);
 const incoming=()=>S.friends.filter(f=>f.status==='pending'&&f.addressee===S.me);
@@ -6,6 +5,7 @@ const outgoing=()=>S.friends.filter(f=>f.status==='pending'&&f.requester===S.me)
 async function loadFriends(){
   const [f,sp]=await Promise.all([sb.from('friends').select('*'),sb.from('shared_people').select('*')]);
   S.sharedReady=!f.error&&!sp.error;
+  if(!S.code){try{const {data}=await sb.rpc('my_invite_code');if(data)S.code=data}catch(e){}}
   S.friends=f.error?[]:(f.data||[]);
   const m={};if(!sp.error)for(const r of sp.data||[])m[r.id]=r;S.shared=m;
 }
@@ -28,12 +28,14 @@ function putSharedPerson(p,o,viewers){
   return write('sp:'+sid,async()=>ok(await sb.from('shared_people').upsert(row)));
 }
 function viewFriends(){
-  let h='<div class="head"><div class="grow"><h2>Vrienden & familie</h2><p class="muted small" style="margin:4px 0 0">Koppel je account aan dat van iemand anders. Daarna kan je personen en hun cadeaus met elkaar delen, zie je hun verlanglijst bij een persoon, en kan je je aftelkalender voor hen maken.</p></div></div>';
+  let h='<div class="head"><div class="grow"><h2>Vrienden & familie</h2><p class="muted small" style="margin:4px 0 0">Gekoppelde vrienden zien elkaars verlanglijstje en kunnen samen cadeaus plannen.</p></div></div>';
   if(!S.sharedReady)return h+'<div class="card"><p class="empty">Vrienden is nog niet klaar op de server. Probeer het straks opnieuw.</p></div>';
-  h+='<ol class="howto"><li><b>Stuur een verzoek</b> met het e-mailadres of de naam waarmee iemand in de app zit.</li><li><b>De ander accepteert</b> bij Vrienden, bovenaan in de app.</li><li><b>Kies wat je deelt</b>: per vriend vink je de personen aan.</li></ol><div class="grid">';
-  h+='<article class="card form ribbon"><h3>Iemand toevoegen</h3><p class="muted small" style="margin:0">Die persoon moet al een account hebben. Zo niet: stuur de link van de app door.</p><input class="field" id="fr-q" placeholder="E-mailadres of naam" autocomplete="off" data-act="fsearch"><ul class="search fres"></ul><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('🎁 Plan je cadeaus mee met mij in de Cadeauplanner: '+APP_URL+' (maak een account en stuur me een vriendverzoek)')+'">'+ic('share')+'Stuur de app via WhatsApp</a></article>';
-  const inc=incoming(),out=outgoing();
-  if(inc.length)h+='<article class="card form"><h3>Verzoeken voor jou</h3><ul class="mem">'+inc.map(f=>'<li><span class="t">'+esc(name(f.requester))+'</span><button class="btn sm" data-act="facc" data-id="'+esc(f.id)+'">'+ic('check')+'Accepteer</button><button class="btn ghost sm" data-act="fdel" data-id="'+esc(f.id)+'">Weiger</button></li>').join('')+'</ul></article>';
+  const inc=incoming(),out=outgoing();h+='<div class="grid">';
+  if(inc.length)h+='<article class="card form ribbon" style="grid-column:1/-1"><h3>Wil met jou koppelen</h3><ul class="mem">'+inc.map(f=>'<li><span class="t">'+esc(name(f.requester))+'</span><button class="btn sm" data-act="facc" data-id="'+esc(f.id)+'">'+ic('check')+'Accepteer</button><button class="btn ghost sm" data-act="fdel" data-id="'+esc(f.id)+'">Weiger</button></li>').join('')+'</ul></article>';
+  const link=APP_URL+'?vriend='+(S.code||''),msg='🎁 Doe je mee in Strikje? Dan kunnen we cadeaus samen plannen en elkaars verlanglijstje zien. Tik op de link, maak een account en we zijn meteen gekoppeld: '+link;
+  h+='<article class="card form ribbon invite"><h3>Nodig iemand uit</h3><p class="muted small" style="margin:0">Stuur je persoonlijke link. Wie erop tikt en inlogt, is meteen met jou gekoppeld. Geen zoeken, geen verzoek accepteren.</p>'+(S.code?'<p class="mycode">Jouw code: <b>'+esc(S.code)+'</b></p><div class="inline wrap"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">'+ic('share')+'Via WhatsApp</a><button class="btn sec" data-act="fshare" data-t="'+esc(msg)+'" data-l="'+esc(link)+'">'+ic('share')+'Andere app / kopieer</button></div>':'<p class="empty small">Je code wordt geladen…</p>')+'</article>';
+  h+='<form class="card form" data-form="fcode"><h3>Kreeg je een code?</h3><p class="muted small" style="margin:0">Vul de code van 6 tekens in die iemand je stuurde.</p><div class="inline"><input class="field" id="fc" placeholder="bv. 7KQ2MX" maxlength="6" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em;max-width:160px"><button class="btn">'+ic('check')+'Koppel</button></div></form>';
+  h+='<article class="card form"><h3>Of zoek iemand</h3><p class="muted small" style="margin:0">Op naam of volledig e-mailadres. Die persoon moet al een account hebben en jouw verzoek nog accepteren.</p><input class="field" id="fr-q" placeholder="Naam of e-mailadres" autocomplete="off" data-act="fsearch"><ul class="search fres"></ul></article>';
   if(out.length)h+='<article class="card form"><h3>Verstuurd</h3><ul class="mem">'+out.map(f=>'<li><span class="t">'+esc(name(f.addressee))+'</span><span class="muted small">wacht op antwoord</span><button class="btn ghost sm" data-act="fdel" data-id="'+esc(f.id)+'">Intrekken</button></li>').join('')+'</ul></article>';
   h+='</div>';
   const fr=friendIds();
@@ -61,6 +63,7 @@ document.addEventListener('click',async e=>{
   try{
     if(a==='freq'){b.disabled=true;ok(await sb.from('friends').insert({requester:S.me,addressee:b.dataset.id}));await loadFriends();render(true);toast('Verzoek verstuurd naar '+name(b.dataset.id)+'.')}
     else if(a==='facc'){ok(await sb.from('friends').update({status:'accepted'}).eq('id',b.dataset.id));await loadFriends();render(true);toast('Gekoppeld! Jullie kunnen nu delen.')}
+    else if(a==='fshare'){const t=b.dataset.t,l=b.dataset.l;if(navigator.share){try{await navigator.share({title:'Strikje',text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);toast('Link gekopieerd. Plak hem in een bericht.')}catch(e){prompt('Kopieer deze link:',l)}}}
     else if(a==='fdel'){S.ask=null;ok(await sb.from('friends').delete().eq('id',b.dataset.id));await loadFriends();hydrateShared();render(true)}
   }catch(err){toast('Dat lukte niet. Probeer het opnieuw.');render(true)}
 });
@@ -74,4 +77,20 @@ document.addEventListener('submit',e=>{
     const cur=S.shared[pe.sid],v=new Set((cur&&cur.viewers)||[]);w?v.add(u):v.delete(u);putSharedPerson(pe,o,[...v]);n++;return pe});
     if(changed){const {id,...body}=o;putMine(id,body)}}
   S.ask=null;render(true);toast(n?'Delen bijgewerkt.':'Niets veranderd.');
+});
+
+async function acceptCode(code){
+  code=String(code||'').trim().toUpperCase();if(code.length<4)throw new Error('kort');
+  const {data,error}=await sb.rpc('accept_invite',{code});if(error)throw error;
+  await loadFriends();hydrateShared();
+  if(data&&!S.names[data]){const r=await sb.from('profiles').select('id,display_name').eq('id',data).maybeSingle();if(r.data)S.names[data]=r.data.display_name}
+  return data;
+}
+async function pendingInvite(){
+  const c=localStorage.getItem('cp-invite');if(!c||!S.me)return;localStorage.removeItem('cp-invite');
+  try{const u=await acceptCode(c);S.tab='friends';render(true);toast('Je bent nu gekoppeld met '+name(u)+'! 🎁')}catch(e){const m=String(e&&e.message||'');if(!/\bown code/.test(m))toast('Die uitnodigingslink werkt niet (meer). Vraag een nieuwe.')}
+}
+document.addEventListener('submit',async e=>{
+  const f=e.target;if(f.dataset.form!=='fcode')return;e.preventDefault();const v=f.querySelector('#fc').value;
+  try{const u=await acceptCode(v);render(true);toast('Gekoppeld met '+name(u)+'! 🎁')}catch(err){const m=String(err&&err.message||'');toast(/\bown code/.test(m)?'Dat is je eigen code. Stuur hem naar iemand anders.':'Die code kennen we niet. Kijk hem nog eens na.')}
 });
