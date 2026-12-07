@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a1d"><meta name="robots" content="noindex">
+<title>Kraskaart 🎁</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 70%);color:#fff;font-family:Georgia,'Times New Roman',serif;text-align:center}
+main{max-width:460px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
+.ey{font-family:ui-monospace,Menlo,monospace;letter-spacing:.35em;font-size:11px;color:#f2c14e}
+h1{font-size:32px;margin:8px 0 4px}
+.sub{font-style:italic;opacity:.85;margin:0 0 20px}
+.card{position:relative;width:min(88vw,380px);aspect-ratio:3/4;margin:0 auto;border-radius:18px;background:#fffaf0;color:#4a2f1c;border:3px double #4a2f1c;box-shadow:0 14px 30px #0008;overflow:hidden}
+.in{position:absolute;inset:14px;border:2px dashed #b8203a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
+.in .h{font-size:44px;margin-bottom:6px}
+.in p{font-size:22px;line-height:1.45;margin:0}
+.in .s{margin-top:16px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.25em;color:#b8203a}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
+.hint{margin-top:16px;font-style:italic;color:#f2c14e;min-height:22px}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head><body><main>
+<div class="ey">DAG 8 · KRASKAART</div>
+<h1>Kras maar open</h1>
+<p class="sub">Met je vinger. Rustig aan, hè.</p>
+<div class="card"><div class="in"><div class="h">❤️</div><p id="m"></p><div class="s">VOOR NANDER · DAG 8</div></div><canvas id="c"></canvas></div>
+<div class="hint" id="hint">Kras het zilver weg ✨</div>
+</main>
+<script>
+// Pas hier het berichtje aan:
+const MESSAGE="Gewoon even zeggen:<br>ik ben echt blij<br>dat jij het bent.";
+document.getElementById('m').innerHTML=MESSAGE;
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,done=false,down=false,last=null;
+function setup(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=cv.width=r.width*d;H=cv.height=r.height*d;
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#9a9a9a');g.addColorStop(.3,'#e6e6e6');g.addColorStop(.55,'#a8a8a8');g.addColorStop(.8,'#dcdcdc');g.addColorStop(1,'#8f8f8f');
+ x.globalCompositeOperation='source-over';x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<900;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.35+')';x.fillRect(Math.random()*W,Math.random()*H,2*d,2*d)}
+ x.fillStyle='#555';x.font='bold '+28*d+'px Georgia';x.textAlign='center';x.fillText('KRAS HIER',W/2,H/2);x.font=40*d+'px serif';x.fillText('🎁',W/2,H/2-50*d);
+ x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';x.lineWidth=44*d}
+setup();
+function pos(e){const r=cv.getBoundingClientRect(),d=W/r.width;return[(e.clientX-r.left)*d,(e.clientY-r.top)*d]}
+cv.addEventListener('pointerdown',e=>{down=true;last=pos(e);cv.setPointerCapture(e.pointerId);scr(e)});
+cv.addEventListener('pointermove',e=>{if(down)scr(e)});
+addEventListener('pointerup',()=>{down=false;last=null;check()});
+function scr(e){if(done)return;const p=pos(e);x.beginPath();x.moveTo(...(last||p));x.lineTo(...p);x.stroke();last=p}
+let n=0;function check(){if(done)return;const s=x.getImageData(0,0,W,H).data;let c=0,t=0;for(let i=3;i<s.length;i+=64){t++;if(s[i]===0)c++}
+ const f=c/t;if(f>.5){done=true;cv.style.opacity=0;setTimeout(()=>cv.remove(),800);document.getElementById('hint').textContent='❤️';confetti();if(navigator.vibrate)navigator.vibrate([60,40,120])}else if(f>.15)document.getElementById('hint').textContent='Bijna… nog een beetje!'}
+function confetti(){const C=['#b8203a','#f2c14e','#fff','#2c6b4a','#8f2f58'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%C.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+</script></body></html>
