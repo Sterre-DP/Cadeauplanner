@@ -13,7 +13,7 @@ h1{font-size:32px;margin:8px 0 4px}
 .card{position:relative;width:min(88vw,380px);aspect-ratio:3/4;margin:0 auto;border-radius:18px;background:#fffaf0;color:#4a2f1c;border:3px double #4a2f1c;box-shadow:0 14px 30px #0008;overflow:hidden}
 .in{position:absolute;inset:14px;border:2px dashed #b8203a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px}
 .in .h{font-size:44px;margin-bottom:6px}
-.in p{font-size:22px;line-height:1.45;margin:0}
+.in p{font-size:34px;line-height:1.45;margin:0}
 .in .s{margin-top:16px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.25em;color:#b8203a}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .8s}
 .hint{margin-top:16px;font-style:italic;color:#f2c14e;min-height:22px}
@@ -28,7 +28,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transi
 </main>
 <script>
 // Pas hier het berichtje aan:
-const MESSAGE="Gewoon even zeggen:<br>ik ben echt blij<br>dat jij het bent.";
+const MESSAGE="I tofu you";
 document.getElementById('m').innerHTML=MESSAGE;
 const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,done=false,down=false,last=null;
 function setup(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=cv.width=r.width*d;H=cv.height=r.height*d;
