@@ -43,7 +43,7 @@ const COL=['#b8203a','#1d4a33','#a8741a','#f2c14e','#7d1526','#2c6b4a','#8f2f58'
 let rot=0,spins=0;
 function draw(){x.clearRect(0,0,800,800);x.save();x.translate(400,400);x.rotate(rot);
  for(let i=0;i<N;i++){x.beginPath();x.moveTo(0,0);x.arc(0,0,380,i*seg,(i+1)*seg);x.closePath();x.fillStyle=COL[i];x.fill();x.lineWidth=6;x.strokeStyle='#fff';x.stroke();
-  x.save();x.rotate(i*seg+seg/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle='#fff';x.font=(i===WIN?'bold ':'')+'32px Georgia';if(i===WIN){x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=6;x.shadowOffsetY=2}x.fillText(P[i],350,0);x.restore()}
+  x.save();x.rotate(i*seg+seg/2);x.textAlign='right';x.textBaseline='middle';x.fillStyle='#fff';x.font='32px Georgia';x.fillText(P[i],350,0);x.restore()}
  x.beginPath();x.arc(0,0,384,0,2*Math.PI);x.lineWidth=14;x.strokeStyle='#f2c14e';x.stroke();
  for(let i=0;i<24;i++){const a=i*Math.PI/12;x.beginPath();x.arc(Math.cos(a)*384,Math.sin(a)*384,6,0,7);x.fillStyle=i%2?'#fff':'#b8203a';x.fill()}
  x.restore()}
