@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a1d"><meta name="robots" content="noindex">
+<title>De kerstmissie 🔐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html{background:#0b1f15}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 70%) no-repeat;color:#fff;font-family:Georgia,'Times New Roman',serif;text-align:center;overflow-x:hidden}
+main{max-width:460px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 40px}
+.ey{font-family:ui-monospace,Menlo,monospace;letter-spacing:.3em;font-size:11px;color:#f2c14e}
+h1{font-size:28px;margin:8px 0 4px}
+.sub{font-style:italic;opacity:.85;margin:0 0 16px;font-size:15px}
+.bar{display:flex;gap:6px;justify-content:center;margin:10px 0 18px}
+.bar span{width:44px;height:44px;border-radius:10px;border:2px solid #ffffff44;display:grid;place-items:center;font:700 20px ui-monospace,Menlo,monospace;color:#f2c14e;background:#ffffff10}
+.bar span.on{border-color:#f2c14e;background:#f2c14e22}
+.btn{margin-top:18px;font:700 18px Georgia,serif;color:#0f2a1d;background:#f2c14e;border:0;border-radius:99px;padding:13px 34px;box-shadow:0 5px 0 #a8741a;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8741a}
+.box{background:#fffaf0;color:#4a2f1c;border:3px double #4a2f1c;border-radius:14px;padding:18px;margin-top:10px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.c{aspect-ratio:1;border-radius:10px;font-size:30px;display:grid;place-items:center;cursor:pointer;background:#b8203a;border:2px solid #fff3;transition:transform .25s}
+.c.o,.c.m{background:#fffaf0;transform:rotateY(180deg)}
+.c.m{background:#e7f3ea;opacity:.75}
+.c span{visibility:hidden;transform:rotateY(180deg)}
+.c.o span,.c.m span{visibility:visible}
+.q{font-size:19px;margin:6px 0 14px}
+.opt{display:block;width:100%;margin:8px 0;padding:13px;border-radius:12px;border:2px solid #4a2f1c33;background:#fff;color:#4a2f1c;font:17px Georgia,serif;cursor:pointer}
+.opt.bad{animation:shake .4s;border-color:#b8203a;background:#fde8ea}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.field{position:relative;height:56vh;max-height:440px;border-radius:14px;background:#0b1f15;border:2px solid #ffffff33;overflow:hidden;margin-top:8px;touch-action:manipulation}
+.star{position:absolute;font-size:38px;cursor:pointer;line-height:1;transform:translate(-50%,-50%);animation:tw 1s infinite alternate}
+.coal{position:absolute;font-size:34px;cursor:pointer;line-height:1;transform:translate(-50%,-50%)}
+@keyframes tw{to{transform:translate(-50%,-50%) scale(1.15)}}
+.hud{display:flex;justify-content:space-between;font-weight:700;margin-top:6px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:14px auto 0}
+.pad button{font:700 24px ui-monospace,Menlo,monospace;padding:14px 0;border-radius:12px;border:0;background:#fffaf0;color:#4a2f1c;box-shadow:0 4px 0 #c9b99a;cursor:pointer}
+.pad button:active{transform:translateY(2px);box-shadow:0 2px 0 #c9b99a}
+.disp{font:700 34px ui-monospace,Menlo,monospace;letter-spacing:.4em;margin:8px 0;color:#f2c14e;min-height:44px}
+.disp.bad{animation:shake .4s;color:#ff6b7d}
+.safe{font-size:80px;margin:8px 0}
+.prize{font-size:22px;line-height:1.5}
+.small{font-size:13px;opacity:.75;margin-top:10px}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.reset{background:none;border:0;color:#fff8;font-size:12px;margin-top:26px;text-decoration:underline;cursor:pointer}
+</style></head><body><main id="app"></main>
+<script>
+// ====== Pas hier aan ======
+const CODE='2403';               // 24 maart: de 4 cijfers die hij verdient (2 · 4 · 03)
+const PRIZE='Je hebt de kluis gekraakt! 🏆<br><br>Je prijs: 1 kus per level.<br>Dat zijn er 4.<br>Kom ze maar halen.';
+const QUIZ=[
+ {q:'Wanneer was onze eerste date?',a:['14 februari','24 maart','1 april'],ok:1},
+ {q:'Waar was dat?',a:['Kessel','Antwerpen','Mechelen'],ok:0},
+ {q:'Vul aan: "I ... you"',a:['taco','tiramisu','tofu'],ok:2}
+];
+// ==========================
+const COL=['#b8203a','#f2c14e','#fff','#2c6b4a','#8f2f58'];
+let st={lvl:0,got:''};try{st=JSON.parse(localStorage.getItem('km16'))||st}catch(e){}
+const save=()=>{try{localStorage.setItem('km16',JSON.stringify(st))}catch(e){}};
+const app=document.getElementById('app');
+function bar(){const g=st.got.padEnd(4,' ');return '<div class="bar">'+[...g].map(c=>'<span class="'+(c.trim()?'on':'')+'">'+(c.trim()||'·')+'</span>').join('')+'</div>'}
+function head(n,t,s){return '<div class="ey">'+(n?'LEVEL '+n+' VAN 4':'DAG 16 · GEHEIME MISSIE')+'</div><h1>'+t+'</h1><p class="sub">'+s+'</p>'+bar()}
+function confetti(){for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=COL[i%COL.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+function buzz(p){if(navigator.vibrate)navigator.vibrate(p)}
+function win(digits,msg){st.got+=digits;st.lvl++;save();confetti();buzz([60,40,120]);
+ app.innerHTML=head(0,'Level gehaald! 🎉',msg)+'<div class="box"><p style="margin:0">Je verdiende:</p><div class="disp">'+digits+'</div><p style="margin:0" class="small">Onthoud het goed. Je hebt het straks nodig.</p></div><button class="btn" onclick="go()">Volgend level →</button>'}
+function go(){[intro,lvl1,lvl2,lvl3,lvl4,end][st.lvl]()}
+function intro(){app.innerHTML=head(0,'De kerstmissie','Vier levels. Elk level geeft je een stukje van de code.<br>Met de volledige code open je de kluis.')+'<div class="safe">🔐</div><button class="btn" onclick="st.lvl=1;save();go()">Start de missie</button>'}
+// LEVEL 1: memory
+function lvl1(){const E=['🎄','🎁','⛄','🦌','🍪','⭐','🧦','🔔'];const d=[...E,...E].sort(()=>Math.random()-.5);let open=[],lock=false,done=0,tries=0;
+ app.innerHTML=head(1,'Kerst-memory','Zoek alle paren. Rustig, je hebt alle tijd.')+'<div class="mem">'+d.map((e,i)=>'<div class="c" data-i="'+i+'"><span>'+e+'</span></div>').join('')+'</div><div class="small" id="t">Pogingen: 0</div>';
+ app.querySelectorAll('.c').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('o')||c.classList.contains('m'))return;c.classList.add('o');open.push(c);
+  if(open.length===2){tries++;document.getElementById('t').textContent='Pogingen: '+tries;const[a,b]=open;
+   if(d[a.dataset.i]===d[b.dataset.i]){a.classList.replace('o','m');b.classList.replace('o','m');open=[];buzz(30);if(++done===8)setTimeout(()=>win(CODE[0],'Alle paren gevonden in '+tries+' pogingen.'),500)}
+   else{lock=true;setTimeout(()=>{a.classList.remove('o');b.classList.remove('o');open=[];lock=false},800)}}})}
+// LEVEL 2: quiz
+function lvl2(){let i=0;function q(){const Q=QUIZ[i];
+ app.innerHTML=head(2,'Hoe goed ken je ons?','Vraag '+(i+1)+' van '+QUIZ.length+'. Fout? Gewoon opnieuw proberen.')+'<div class="box"><p class="q">'+Q.q+'</p>'+Q.a.map((a,k)=>'<button class="opt" data-k="'+k+'">'+a+'</button>').join('')+'</div>';
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.k===Q.ok){buzz(30);if(++i<QUIZ.length)q();else win(CODE[1],'Je kent ons best goed. 😌')}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');buzz(120)}})}q()}
+// LEVEL 3: sterren vangen
+function lvl3(){const NEED=15,TIME=25;let n=0,t=TIME,run=false,timers=[];
+ app.innerHTML=head(3,'Sterren vangen','Tik '+NEED+' sterren aan binnen '+TIME+' seconden. Pas op voor kolen: die kosten je een ster.')+'<div class="hud"><span id="n">⭐ 0/'+NEED+'</span><span id="tm">⏱ '+TIME+'</span></div><div class="field" id="f"><button class="btn" id="sb" style="margin-top:38%">Start</button></div>';
+ const f=document.getElementById('f');
+ document.getElementById('sb').onclick=()=>{f.innerHTML='';run=true;spawn();
+  timers.push(setInterval(()=>{t--;document.getElementById('tm').textContent='⏱ '+t;if(t<=0)end3(false)},1000))};
+ function spawn(){if(!run)return;const coal=Math.random()<.25,e=document.createElement('div');e.className=coal?'coal':'star';e.textContent=coal?'🪨':'⭐';
+  e.style.left=(10+Math.random()*80)+'%';e.style.top=(10+Math.random()*80)+'%';f.appendChild(e);
+  const life=setTimeout(()=>e.remove(),coal?1400:1100);
+  e.onpointerdown=ev=>{ev.preventDefault();clearTimeout(life);e.remove();if(coal){n=Math.max(0,n-1);buzz(150)}else{n++;buzz(20)}document.getElementById('n').textContent='⭐ '+n+'/'+NEED;if(n>=NEED)end3(true)};
+  timers.push(setTimeout(spawn,420+Math.random()*350))}
+ function end3(ok){if(!run)return;run=false;timers.forEach(x=>{clearInterval(x);clearTimeout(x)});
+  if(ok)win(CODE.slice(2),'Snelle vingers! Dit level geeft je zelfs 2 cijfers.');
+  else{f.innerHTML='<div style="padding-top:30%"><p>Net niet! 😬</p><button class="btn" id="rb">Nog eens</button></div>';document.getElementById('rb').onclick=lvl3}}}
+// LEVEL 4: kluis
+function lvl4(){let v='';
+ app.innerHTML=head(4,'De kluis','Tik de code in die je verdiende. Lukt het niet? Denk aan een datum. 😉')+'<div class="safe">🔐</div><div class="disp" id="d"></div><div class="pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>';
+ const d=document.getElementById('d');
+ app.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;buzz(15);
+  if(k==='⌫')v=v.slice(0,-1);else if(k==='✓'){if(v===CODE){st.lvl=5;save();end()}else{d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');buzz(200);v=''}}else if(v.length<4)v+=k;
+  d.textContent=v.padEnd(4,'_').split('').join('')})}
+function end(){confetti();setTimeout(confetti,900);buzz([80,50,80,50,200]);
+ app.innerHTML='<div class="ey">MISSIE VOLTOOID</div><div class="safe">🔓</div><div class="box prize">'+PRIZE+'</div><p class="small">Neem een screenshot als bewijs.</p><button class="reset" onclick="localStorage.removeItem(\'km16\');st={lvl:0,got:\'\'};go()">Opnieuw spelen</button>'}
+go();
+</script></body></html>
