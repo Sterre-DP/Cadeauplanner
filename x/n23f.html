@@ -34,20 +34,25 @@ h4{margin:0 16px 8px;font-size:17px}
 .cam{position:absolute;inset:0;transform-origin:50% 60%}
 .cam canvas{position:absolute;inset:0;width:100%;height:100%}
 .actor{position:absolute;bottom:13%;transform-origin:50% 100%;will-change:left,transform}
-.actor img{height:100%;display:block;filter:drop-shadow(0 6px 6px #0006);animation:br 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.actor .spr{height:100%;display:inline-block;filter:drop-shadow(0 6px 6px #0006);animation:br 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.actor .spr img,.actor .spr svg{height:100%;width:auto;display:block}
 @keyframes br{50%{transform:scaleY(1.012)}}
-.actor.flip img{animation:brf 3.2s ease-in-out infinite}@keyframes brf{from,to{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.012)}}
-.actor.flip img{transform:scaleX(-1)}
-.actor.walk img{animation:bob .32s ease-in-out infinite alternate}
+.actor.flip .spr{animation:brf 3.2s ease-in-out infinite}@keyframes brf{from,to{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.012)}}
+.actor.flip .spr{transform:scaleX(-1)}
+.actor.walk .spr{animation:bob .32s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-2.5%) rotate(1.5deg)}}
-.actor.flip.walk img{animation:bobf .32s ease-in-out infinite alternate}
+.actor.flip.walk .spr{animation:bobf .32s ease-in-out infinite alternate}
 @keyframes bobf{from{transform:scaleX(-1) translateY(0) rotate(-1.5deg)}to{transform:scaleX(-1) translateY(-2.5%) rotate(1.5deg)}}
-.actor.jump img{animation:jmp .45s ease-in-out infinite alternate}
+.actor.jump .spr{animation:jmp .45s ease-in-out infinite alternate}
 @keyframes jmp{to{transform:translateY(-7%)}}
-.actor.flip.jump img{animation:jmpf .45s ease-in-out infinite alternate}
+.actor.flip.jump .spr{animation:jmpf .45s ease-in-out infinite alternate}
 @keyframes jmpf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-7%)}}
-.actor.shy img{animation:shy 2.4s ease-in-out infinite}
+.actor.shy .spr{animation:shy 2.4s ease-in-out infinite}
 @keyframes shy{50%{transform:rotate(-2deg) translateX(-1%)}}
+.actor.fly .spr{animation:fly 1.4s ease-in-out infinite alternate}@keyframes fly{to{transform:translateY(-6%) rotate(-3deg)}}
+.actor.flip.fly .spr{animation:flyf 1.4s ease-in-out infinite alternate}@keyframes flyf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-6%) rotate(-3deg)}}
+.actor.shake .spr{animation:shk2 .15s infinite}@keyframes shk2{50%{transform:translateX(3%)}}
+.actor.small{z-index:1}.actor.front{z-index:3}
 .bub{position:absolute;background:#fff;color:#1d1d1d;border:3px solid #2a1a12;border-radius:18px;padding:.55em .85em;font:700 clamp(11px,2.1vw,24px)/1.2 'Comic Sans MS','Chalkboard SE','Marker Felt',sans-serif;max-width:34%;transform:translate(-50%,0) scale(.3);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;z-index:5;text-align:center}
 .bub.on{transform:translate(-50%,0) scale(1);opacity:1}
 .bub:after{content:'';position:absolute;top:60%;border:9px solid transparent}.bub[data-side=l]:after{left:-20px;border-right:12px solid #2a1a12}.bub[data-side=r]:after{right:-20px;border-left:12px solid #2a1a12}
@@ -80,6 +85,25 @@ h4{margin:0 16px 8px;font-size:17px}
 .start button{background:#e50914;color:#fff;border:0;border-radius:99px;font:700 18px Helvetica;padding:14px 30px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;z-index:60}
 .toast.on{opacity:1}
+.hb{position:absolute;left:66%;bottom:14%;height:20%}.hb svg{height:100%;width:auto}
+.petbtn{display:block;margin:0 16px 18px;width:calc(100% - 32px);padding:14px;border:0;border-radius:8px;background:linear-gradient(90deg,#b8203a,#e50914);color:#fff;font:700 16px Helvetica}
+.petlock{margin:0 16px 18px;padding:12px;border:1px dashed #555;border-radius:8px;color:#999;font-size:13px;text-align:center}
+.pet{margin:10px 16px;padding:18px;border-radius:14px;background:linear-gradient(180deg,#3a2418,#1a0f0a);text-align:center;position:relative;overflow:hidden}
+.pet.night{background:linear-gradient(180deg,#101a3a,#05081a)}
+.pet.xm{background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 75%)}
+.pet h2{margin:6px 0 2px;font-size:26px}.pet .mood{color:#f2c14e;margin-bottom:6px}
+.pet .cd{font:12px 'Courier New',monospace;letter-spacing:.1em;color:#e50914}
+.pv{position:relative;display:inline-block;margin:6px auto}.pv svg{height:100%;width:auto}
+.pv.jump{animation:pj .5s ease-in-out 3 alternate}@keyframes pj{to{transform:translateY(-10%)}}
+.pv.sad{filter:saturate(.5) brightness(.85);transform:rotate(-4deg)}.pv.zz{filter:brightness(.7)}
+.pv .z{position:absolute;right:-10%;top:0;font:700 22px Georgia;color:#cfe1ff;animation:zz 2s infinite}@keyframes zz{50%{transform:translateY(-10px);opacity:.4}}
+.st{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px;text-align:left}.st span{width:92px}.sb{flex:1;height:12px;background:#ffffff1a;border-radius:6px;overflow:hidden}.sb i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.acts button{padding:10px 0;border:0;border-radius:12px;background:#fffaf0;color:#3a2414;font:700 13px Helvetica;line-height:1.5}.acts button:active{transform:scale(.94)}
+.warn{background:#e5091433;border:1px solid #e50914;border-radius:8px;padding:8px;font-size:13px;margin:8px 0}
+.pin{width:100%;padding:12px;border-radius:8px;border:0;font:16px Helvetica;text-align:center}
+.trophy{margin-top:12px;background:#f2c14e;color:#3a2414;border-radius:99px;padding:8px 14px;font-weight:700;display:inline-block}
+.pet .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.5px),radial-gradient(#fff9 1px,transparent 1.3px);background-size:60px 60px,37px 37px;opacity:.4;pointer-events:none}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style></head><body>
 <div class="home" id="home"></div>
 <div class="pl" id="pl"><div class="stage" id="stage"><div class="cam" id="cam"><canvas id="bg" width="1600" height="900"></canvas><div id="actors"></div></div><div class="date" id="date"></div><div class="stamp" id="stamp"></div><div class="phone" id="phone"></div><div class="card" id="card"></div><div class="subs" id="subs"></div><div class="ui"><button id="mu" title="Geluid">🔊</button><button id="sk" title="Volgende scène">⏭</button><button id="cl" title="Sluiten">✕</button></div><div class="end" id="end"></div><div class="start" id="start"><button id="go">▶ Afspelen</button></div></div><div class="rot">🔄 Draai je gsm voor beeldvullend</div></div>
@@ -95,7 +119,7 @@ const saveP=()=>{try{localStorage.setItem('nflix',JSON.stringify(P))}catch(e){}}
 const bgc=$('bg'),g=bgc.getContext('2d');const W=1600,H=900;
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 function paper(c1,c2){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,0,W,H);for(let i=0;i<2500;i++){g.fillStyle='rgba(255,255,255,'+(rnd()*.05)+')';g.fillRect(rnd()*W,rnd()*H,2,2);g.fillStyle='rgba(0,0,0,'+(rnd()*.04)+')';g.fillRect(rnd()*W,rnd()*H,2,2)}}
-function wash(x,y,w,h,col,a=.85){g.save();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.moveTo(x+rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+h-rnd()*6);g.lineTo(x+rnd()*6,y+h-rnd()*6);g.closePath();g.fill();g.globalAlpha=a*.25;for(let i=0;i<14;i++){g.beginPath();g.arc(x+rnd()*w,y+rnd()*h,20+rnd()*60,0,7);g.fill()}g.restore()}
+function wash(x,y,w,h,col,a=.85){g.save();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.moveTo(x+rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+h-rnd()*6);g.lineTo(x+rnd()*6,y+h-rnd()*6);g.closePath();g.fill();g.globalAlpha=a*.18;const mr=Math.max(6,Math.min(w,h)/3);for(let i=0;i<10;i++){const r=mr*(.4+rnd()*.6);g.beginPath();g.arc(x+r+rnd()*Math.max(1,w-2*r),y+r+rnd()*Math.max(1,h-2*r),r,0,7);g.fill()}g.restore()}
 function line(pts,w=5,c='#2a1a12'){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+rnd()*2,p[1]+rnd()*2):g.moveTo(p[0],p[1]));g.stroke()}
 function box(x,y,w,h,col,ol=5){wash(x,y,w,h,col,1);line([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],ol)}
 function glow(x,y,r,col,a=.5){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.save();g.globalAlpha=a;g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);g.restore()}
@@ -122,6 +146,72 @@ const BG={
  blur(){paper('#2a2a2a','#111');for(let i=0;i<12;i++)glow(rnd()*W,rnd()*H,240,['#e23b4f','#f2c14e','#4f8ef0'][i%3],.25)},
  dark(){g.fillStyle='#000';g.fillRect(0,0,W,H)}
 };
+// ================= GETEKENDE FIGUREN =================
+const OL='stroke="#2a1a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const SVG={
+ baby:`<svg viewBox="0 0 220 230"><g ${OL}>
+ <path d="M70 40 q-10 -25 5 -32 q6 12 0 22 M75 30 q-14 -6 -18 -16" fill="none" stroke-width="7" stroke="#7a5236"/><path d="M150 40 q10 -25 -5 -32 q-6 12 0 22 M145 30 q14 -6 18 -16" fill="none" stroke-width="7" stroke="#7a5236"/>
+ <ellipse cx="120" cy="165" rx="70" ry="42" fill="#b07a4c"/><ellipse cx="118" cy="178" rx="40" ry="22" fill="#e9c9a0" stroke="none"/>
+ <rect x="70" y="185" width="18" height="38" rx="8" fill="#9a6a40"/><rect x="100" y="190" width="18" height="34" rx="8" fill="#9a6a40"/><rect x="140" y="190" width="18" height="34" rx="8" fill="#9a6a40"/><rect x="165" y="183" width="18" height="38" rx="8" fill="#9a6a40"/>
+ <path d="M190 150 q18 -6 14 10 q-6 6 -14 0" fill="#e9c9a0"/>
+ <path d="M50 70 q-30 -8 -36 10 q14 10 36 6z" fill="#b07a4c"/><path d="M170 70 q30 -8 36 10 q-14 10 -36 6z" fill="#b07a4c"/>
+ <circle cx="110" cy="85" r="56" fill="#b98455"/><ellipse cx="110" cy="112" rx="32" ry="22" fill="#e9c9a0"/>
+ <path d="M60 132 q50 26 100 0 l4 18 q-54 26 -108 0z" fill="#b8203a"/><path d="M140 140 l10 40 l14 -6 l-8 -36z" fill="#b8203a"/>
+ </g><ellipse cx="88" cy="80" rx="13" ry="16" fill="#1a1a1a"/><ellipse cx="132" cy="80" rx="13" ry="16" fill="#1a1a1a"/><circle cx="92" cy="74" r="5" fill="#fff"/><circle cx="136" cy="74" r="5" fill="#fff"/><circle cx="85" cy="86" r="2" fill="#fff"/><circle cx="129" cy="86" r="2" fill="#fff"/>
+ <ellipse cx="110" cy="104" rx="11" ry="8" fill="#4a2a1c"/><ellipse cx="107" cy="102" rx="3" ry="2" fill="#fff8"/><path d="M102 118 q8 7 16 0" fill="none" ${OL} stroke-width="3"/><ellipse cx="72" cy="100" rx="9" ry="5" fill="#e98a8a" opacity=".6"/><ellipse cx="148" cy="100" rx="9" ry="5" fill="#e98a8a" opacity=".6"/></svg>`,
+ santa:`<svg viewBox="0 0 220 330"><g ${OL}>
+ <rect x="62" y="280" width="40" height="40" rx="10" fill="#2a1a12"/><rect x="118" y="280" width="40" height="40" rx="10" fill="#2a1a12"/>
+ <path d="M40 300 q-6 -120 70 -150 q76 30 70 150z" fill="#c62a36"/><rect x="38" y="232" width="144" height="22" fill="#2a1a12"/><rect x="96" y="228" width="28" height="30" rx="4" fill="#f2c14e"/>
+ <path d="M110 150 v150" stroke="#fff" stroke-width="16" fill="none"/>
+ <circle cx="40" cy="250" r="16" fill="#fff"/><circle cx="180" cy="250" r="16" fill="#fff"/>
+ <circle cx="110" cy="100" r="50" fill="#f2c7a0"/>
+ <path d="M58 110 q0 80 52 90 q52 -10 52 -90 q-20 30 -52 28 q-32 2 -52 -28z" fill="#fff"/>
+ <path d="M60 70 q50 -80 110 -10 l20 40 l-10 6 l-14 -26 q-40 -20 -106 0z" fill="#c62a36"/><rect x="54" y="62" width="112" height="22" rx="11" fill="#fff"/><circle cx="192" cy="118" r="13" fill="#fff"/>
+ </g><circle cx="92" cy="100" r="7" fill="#1a1a1a"/><circle cx="128" cy="100" r="7" fill="#1a1a1a"/><circle cx="94" cy="97" r="2.4" fill="#fff"/><circle cx="130" cy="97" r="2.4" fill="#fff"/><ellipse cx="110" cy="116" rx="10" ry="8" fill="#e98a7a" stroke="#2a1a12" stroke-width="3"/><path d="M88 128 q22 14 44 0" fill="none" stroke="#2a1a12" stroke-width="4"/><ellipse cx="78" cy="114" rx="8" ry="5" fill="#e98a8a" opacity=".7"/><ellipse cx="142" cy="114" rx="8" ry="5" fill="#e98a8a" opacity=".7"/></svg>`,
+ elf:`<svg viewBox="0 0 140 220"><g ${OL}>
+ <rect x="40" y="180" width="22" height="34" rx="8" fill="#2c6b4a"/><rect x="78" y="180" width="22" height="34" rx="8" fill="#2c6b4a"/><path d="M28 212 h36 M74 212 h36" stroke-width="10"/>
+ <path d="M30 186 q0 -70 40 -76 q40 6 40 76z" fill="#3fa96b"/><path d="M30 186 l10 -12 l10 12 l10 -12 l10 12 l10 -12 l10 12 l10 -12 l10 12" fill="#f2c14e"/>
+ <path d="M24 74 l-18 -14 l22 4z M116 74 l18 -14 l-22 4z" fill="#f2c7a0"/><circle cx="70" cy="80" r="40" fill="#f2c7a0"/>
+ <path d="M30 66 q30 -90 90 -50 q-8 20 -20 12 q-30 -34 -70 38z" fill="#b8203a"/><circle cx="122" cy="16" r="10" fill="#fff"/><rect x="28" y="54" width="84" height="16" rx="8" fill="#fff"/>
+ </g><circle cx="56" cy="84" r="6" fill="#1a1a1a"/><circle cx="84" cy="84" r="6" fill="#1a1a1a"/><circle cx="58" cy="82" r="2" fill="#fff"/><circle cx="86" cy="82" r="2" fill="#fff"/><path d="M58 100 q12 10 24 0" fill="none" stroke="#2a1a12" stroke-width="4"/><ellipse cx="44" cy="96" rx="7" ry="4" fill="#e98a8a" opacity=".7"/><ellipse cx="96" cy="96" rx="7" ry="4" fill="#e98a8a" opacity=".7"/></svg>`,
+ grinch:`<svg viewBox="0 0 200 300"><defs><radialGradient id="ge"><stop offset="0" stop-color="#eaff8a"/><stop offset="1" stop-color="#7CFC00"/></radialGradient></defs><g ${OL}>
+ <path d="M30 300 q-10 -140 30 -200 q40 -70 80 0 q40 60 30 200z" fill="#1f2a22"/>
+ <path d="M48 120 q52 -120 104 0 q-10 40 -52 44 q-42 -4 -52 -44z" fill="#0d140f"/>
+ <path d="M30 200 l-26 30 l8 4 l-4 14 l14 -8 l8 10 l6 -20z" fill="#2f4a35"/><path d="M170 200 l26 30 l-8 4 l4 14 l-14 -8 l-8 10 l-6 -20z" fill="#2f4a35"/>
+ </g><ellipse cx="80" cy="118" rx="14" ry="9" fill="url(#ge)" transform="rotate(12 80 118)"/><ellipse cx="120" cy="118" rx="14" ry="9" fill="url(#ge)" transform="rotate(-12 120 118)"/><circle cx="82" cy="118" r="4" fill="#0d140f"/><circle cx="118" cy="118" r="4" fill="#0d140f"/><path d="M76 146 q24 16 48 0 q-24 6 -48 0z" fill="#eaff8a" stroke="#0d140f" stroke-width="2"/></svg>`,
+ sled:`<svg viewBox="0 0 420 200"><g ${OL}><path d="M30 60 q0 90 80 90 h260 q30 0 30 -30 v-70z" fill="#c62a36"/><path d="M60 80 h300" stroke="#f2c14e" stroke-width="8"/><path d="M10 185 q-10 -20 20 -20 h330 q50 0 50 -40" fill="none" stroke="#f2c14e" stroke-width="10"/><path d="M90 150 v18 M330 150 v18" stroke-width="8"/></g></svg>`,
+ letter:`<svg viewBox="0 0 160 120"><g ${OL}><rect x="10" y="10" width="140" height="100" rx="8" fill="#fffaf0"/><path d="M10 14 l70 54 l70 -54" fill="none"/></g><circle cx="80" cy="74" r="14" fill="#b8203a" stroke="#2a1a12" stroke-width="4"/><text x="80" y="80" font-size="16" text-anchor="middle" fill="#fff" font-family="Georgia">★</text></svg>`,
+ note:`<svg viewBox="0 0 200 160"><g ${OL}><path d="M10 10 h170 l10 10 v130 h-180z" fill="#d8f0b0"/></g><text x="100" y="52" font-size="17" text-anchor="middle" fill="#1f3a1f" font-family="Comic Sans MS,Marker Felt,sans-serif">DAT RENDIER</text><text x="100" y="78" font-size="17" text-anchor="middle" fill="#1f3a1f" font-family="Comic Sans MS,Marker Felt,sans-serif">IS VAN MIJ.</text><text x="100" y="112" font-size="13" text-anchor="middle" fill="#1f3a1f" font-family="Comic Sans MS,Marker Felt,sans-serif">groetjes, de Grinch</text><text x="100" y="136" font-size="11" text-anchor="middle" fill="#1f3a1f" font-family="Comic Sans MS,Marker Felt,sans-serif">PS: kerst is saai</text></svg>`,
+ cage:`<svg viewBox="0 0 200 220"><g ${OL}><path d="M20 210 h160 M30 210 v-150 q70 -70 140 0 v150" fill="none" stroke-width="6"/><path d="M60 210 v-170 M100 210 v-182 M140 210 v-170" fill="none" stroke-width="5"/><rect x="88" y="0" width="24" height="16" rx="4" fill="#f2c14e"/></g></svg>`
+};
+// ================= EXTRA DECORS =================
+function snowfall(n=120,a=.8){for(let i=0;i<n;i++){g.fillStyle='rgba(255,255,255,'+(a*rnd())+')';g.beginPath();g.arc(rnd()*W,rnd()*H,1+rnd()*3.5,0,7);g.fill()}}
+function pine(x,y,s=1,c='#1f5a3a'){g.save();g.translate(x,y);g.scale(s,s);[[0,-200,90],[0,-140,120],[0,-80,150]].forEach(([a,b,w])=>{g.fillStyle=c;g.beginPath();g.moveTo(0,b-60);g.lineTo(w/2,b+30);g.lineTo(-w/2,b+30);g.closePath();g.fill();g.strokeStyle='#2a1a12';g.lineWidth=4;g.stroke();g.fillStyle='#fff';g.globalAlpha=.85;g.beginPath();g.moveTo(0,b-60);g.lineTo(w/5,b-25);g.lineTo(-w/5,b-25);g.closePath();g.fill();g.globalAlpha=1});g.fillStyle='#5a3a22';g.fillRect(-12,-50,24,50);g.restore()}
+function xmasTree(x,y,s=1){pine(x,y,s,'#2c7a4a');g.save();g.translate(x,y);g.scale(s,s);const C=['#e23b4f','#f2c14e','#4f8ef0','#ff8a3d','#fff'];for(let i=0;i<22;i++){g.fillStyle=C[i%5];g.beginPath();g.arc((rnd()-.5)*110*(1-(i%7)/9),-60-rnd()*190,7,0,7);g.fill()}g.fillStyle='#f2c14e';g.beginPath();for(let k=0;k<10;k++){const r=k%2?12:28,a=k*Math.PI/5-Math.PI/2;g.lineTo(Math.cos(a)*r,-268+Math.sin(a)*r)}g.closePath();g.fill();g.strokeStyle='#2a1a12';g.lineWidth=3;g.stroke();g.restore();glow(x,y-150*s,260*s,'#ffd58a',.35)}
+function gift(x,y,w,h,c){box(x,y,w,h,c,4);line([[x+w/2,y],[x+w/2,y+h]],6,'#f2c14e');line([[x,y+h/2],[x+w,y+h/2]],6,'#f2c14e')}
+Object.assign(BG,{
+ living(){paper('#c98a5a','#a86a42');wash(0,0,W,60,'#8a4a2a',1);window_(980,130,340,300,'#1c2b4a');snowfall(40,.9);box(160,250,300,300,'#8a8a8a');box(200,330,220,220,'#2a1a12');glow(310,470,220,'#ff9a3c',.7);for(let i=0;i<5;i++){g.fillStyle=['#ffb52e','#ff6a2e'][i%2];g.beginPath();g.ellipse(250+i*30,500,14,34,0,0,7);g.fill()}for(let i=0;i<4;i++)box(180+i*70,225,40,40,['#b8203a','#2c6b4a','#f2c14e','#4f8ef0'][i],3);
+  floor('#7a4a2a');xmasTree(1420,690,1.05);gift(1330,630,70,60,'#b8203a');gift(1460,640,60,50,'#4f8ef0');box(600,560,360,130,'#7a2f35');box(600,520,360,50,'#8f3a42')},
+ snowpath(){paper('#0f1a38','#2a3a6a');g.fillStyle='#f6e9c8';g.beginPath();g.arc(1300,150,60,0,7);g.fill();glow(1300,150,200,'#f6e9c8',.3);snowfall(80,.9);
+  g.fillStyle='#dfe8f5';g.beginPath();g.moveTo(0,560);g.quadraticCurveTo(400,430,800,560);g.quadraticCurveTo(1200,680,1600,520);g.lineTo(1600,900);g.lineTo(0,900);g.closePath();g.fill();g.strokeStyle='#2a1a12';g.lineWidth=5;g.stroke();
+  for(let i=0;i<9;i++)pine(80+i*190+rnd()*40,560+rnd()*40,.55+rnd()*.3);wash(0,690,W,H-690,'#eef3fb',1);line([[0,690],[W,690]],4,'rgba(42,26,18,.4)');for(let i=0;i<20;i++)line([[200+i*60,740+(i%2)*30],[220+i*60,745+(i%2)*30]],3,'rgba(42,26,18,.25)')},
+ workshop(){paper('#a8744a','#8a5a36');for(let i=0;i<8;i++)line([[i*230,0],[i*230,690]],3,'rgba(42,26,18,.3)');wash(0,0,W,80,'#6a3f22',1);for(let i=0;i<9;i++){g.fillStyle=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4];g.beginPath();g.arc(100+i*180,95,14,0,7);g.fill()}line([[0,90],[W,90]],3,'#2a1a12');
+  box(80,170,420,200,'#6a3f22');for(let r=0;r<2;r++)for(let i=0;i<5;i++)gift(100+i*80,190+r*90,60,60,['#b8203a','#2c6b4a','#f2c14e','#4f8ef0','#8f2f58'][(i+r)%5]);
+  text('NOORDPOOL · AFDELING INPAKKEN',1100,200,42,'#f2c14e');box(860,240,480,120,'#2c6b4a');text('Nog 7 dagen tot kerst!',1100,315,40,'#fff');
+  floor('#7a4a2a');box(0,560,W,50,'#4a4a4a');for(let i=0;i<16;i++){g.fillStyle='#2a2a2a';g.beginPath();g.arc(50+i*100,585,16,0,7);g.fill()}for(let i=0;i<6;i++)gift(120+i*260,500,70,60,['#b8203a','#f2c14e','#4f8ef0'][i%3])},
+ stable(){paper('#6a4a2a','#4a321e');for(let i=0;i<10;i++)line([[i*170,0],[i*170,690]],5,'rgba(42,26,18,.5)');lamp(400,160);lamp(1200,160);
+  for(let i=0;i<4;i++){box(60+i*390,300,330,390,'#5a3a22');line([[60+i*390,450],[390+i*390,450]],5)}text('DASHER',225,280,30,'#f2c14e');text('DANCER',615,280,30,'#f2c14e');text('PRANCER',1005,280,30,'#f2c14e');text('???',1395,280,30,'#f2c14e');
+  floor('#8a6a3a');for(let i=0;i<60;i++)line([[rnd()*W,700+rnd()*180],[rnd()*W,700+rnd()*180]],3,'#d9b45a')},
+ stableNight(){BG.stable();g.fillStyle='rgba(10,15,40,.6)';g.fillRect(0,0,W,H);window_(700,120,200,150,'#0f1a38');g.fillStyle='#7CFC00';[[770,190],[820,190]].forEach(([x,y])=>{g.beginPath();g.ellipse(x,y,12,7,0,0,7);g.fill()});glow(795,190,90,'#7CFC00',.6)},
+ sky(){paper('#070d24','#1a2a5a');for(let i=0;i<180;i++){g.fillStyle='rgba(255,255,255,'+rnd()+')';g.fillRect(rnd()*W,rnd()*H,2,2)}for(let k=0;k<3;k++){g.save();g.globalAlpha=.25;g.strokeStyle=['#3fbf6f','#4fd6c0','#b06cf0'][k];g.lineWidth=60;g.beginPath();g.moveTo(0,200+k*60);g.bezierCurveTo(400,80+k*50,900,340+k*40,1600,160+k*60);g.stroke();g.restore()}
+  g.fillStyle='#f6e9c8';g.beginPath();g.arc(1250,220,90,0,7);g.fill();glow(1250,220,260,'#f6e9c8',.25);g.fillStyle='#0d1a12';g.beginPath();g.moveTo(0,900);for(let i=0;i<=16;i++)g.lineTo(i*100,760-(i%3)*50-rnd()*40);g.lineTo(1600,900);g.fill();snowfall(60,.6)},
+ lair(){paper('#0d140f','#18261b');g.fillStyle='#1f3a24';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(800,260,1600,0);g.lineTo(1600,120);g.quadraticCurveTo(800,360,0,120);g.fill();
+  for(let i=0;i<5;i++){box(200+i*250,260,200,140,'#06120a');g.fillStyle='#7CFC00';g.font='18px Courier New';g.textAlign='left';for(let r=0;r<5;r++)g.fillText(['ACCESS 0K','HACK %%','KERST=0','>>>>>','GRINCH'][((i+r)%5)],215+i*250,295+r*22);glow(300+i*250,330,140,'#7CFC00',.25)}
+  text('GRINCH-OS v6.6.6',800,470,40,'#7CFC00','Courier New');floor('#1a2a1d',690);for(let i=0;i<10;i++){g.fillStyle='#3a5a3e';g.beginPath();g.moveTo(i*170,690);g.lineTo(i*170+40,600-rnd()*60);g.lineTo(i*170+80,690);g.fill()}},
+ workshopNight(){BG.workshop();g.fillStyle='rgba(10,15,40,.45)';g.fillRect(0,0,W,H)},
+ homeXmas(){BG.living();g.fillStyle='rgba(30,10,40,.25)';g.fillRect(0,0,W,H);for(let i=0;i<14;i++){g.fillStyle=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4];g.beginPath();g.arc(60+i*115,40+Math.sin(i)*12,10,0,7);g.fill();glow(60+i*115,40+Math.sin(i)*12,50,['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4],.6)}}
+});
+
 function paint(name,s=7){seed=s;g.clearRect(0,0,W,H);(BG[name]||BG.dark)()}
 
 // ================= SPEECH (kerstman) =================
@@ -133,8 +223,8 @@ function say(t){return new Promise(res=>{if(MUTE||!('speechSynthesis' in window)
 // ================= SPELER =================
 let RUN=0,PAUSE=false,SKIP=null;
 const sleep=ms=>new Promise(r=>{const t=setTimeout(r,ms);SKIP&&SKIP.push(()=>{clearTimeout(t);r()})});
-function actor(id){let a=$('ac_'+id);if(!a){a=document.createElement('div');a.className='actor';a.id='ac_'+id;a.innerHTML='<img src="'+IMG[id]+'">';$('actors').appendChild(a)}return a}
-function place(id,o){const a=actor(id);a.style.transition='none';a.style.height=(o.h||72)+'%';a.style.left=o.x+'%';a.style.bottom=(o.y||13)+'%';a.style.transform='translateX(-50%)';a.classList.toggle('flip',!!o.flip);a.style.display=o.hide?'none':'block';a.className='actor'+(o.flip?' flip':'')+(o.cls?' '+o.cls:'')}
+function actor(id){let a=$('ac_'+id);if(!a){const b=id.replace(/\d+$/,'');a=document.createElement('div');a.className='actor';a.id='ac_'+id;a.innerHTML='<div class="spr">'+(IMG[b]?'<img src="'+IMG[b]+'">':SVG[b])+'</div>';$('actors').appendChild(a)}return a}
+function place(id,o){const a=actor(id);a.style.transition='none';a.style.height=(o.h||72)+'%';a.style.left=o.x+'%';a.style.bottom=(o.y||13)+'%';a.style.transform='translateX(-50%)';a.classList.toggle('flip',!!o.flip);a.style.display=o.hide?'none':'block';a.className='actor'+(o.flip?' flip':'')+(o.cls?' '+o.cls:'');if(o.z)a.style.zIndex=o.z}
 function walk(id,x,dur=2,o={}){const a=actor(id);a.classList.add('walk');if(o.flip!==undefined)a.classList.toggle('flip',o.flip);a.style.transition='left '+dur+'s linear';void a.offsetWidth;a.style.left=x+'%';setTimeout(()=>a.classList.remove('walk'),dur*1000)}
 function cls(id,c,on=true){actor(id).classList.toggle(c,on)}
 function bubble(id,txt,ms=2600){const a=actor(id);const b=document.createElement('div');b.className='bub';b.innerHTML=txt;const st=$('stage').getBoundingClientRect(),ar=a.getBoundingClientRect();const cx=(ar.left+ar.width/2-st.left)/st.width*100;const top=Math.max(2,(ar.top-st.top)/st.height*100-2);const side=cx<50?1:-1;b.style.left=Math.min(82,Math.max(18,cx+side*16))+'%';b.style.top=top+'%';b.dataset.side=side>0?'l':'r';$('stage').appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));chime(1046,.05);setTimeout(()=>{b.classList.remove('on');setTimeout(()=>b.remove(),300)},ms)}
@@ -153,55 +243,122 @@ function clearStage(){$('actors').innerHTML='';document.querySelectorAll('.bub,.
 
 // ================= AFLEVERINGEN =================
 const EPS=[
-{id:1,t:'Die andere Nander',d:'September 2024. Een café, een feestje en een jongen die liever niet mee naar binnen gaat. Niemand had kunnen voorspellen wat er daarna zou gebeuren.',col:'linear-gradient(135deg,#8a3a5a,#2a0f1d)',len:'± 3 min',
+{id:1,t:'De nieuwe elf',d:'Nander krijgt een brief van de Noordpool: hij is aangenomen als elf. Sterre gaat natuurlijk mee. In de stal vinden ze iemand die nóg verlegener is dan Nander.',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'± 3 min',
  run:async()=>{
-  card('THE NANDER ARCHIVES','AFLEVERING 1','Die andere Nander');intro();await narr('Ho ho ho. Kom maar dichterbij zitten. Ik ga jullie een verhaal vertellen.');card();
-  // café
-  paint('cafe',3);place('s',{x:28,h:70});place('n',{x:115,h:72,flip:true});dateTag('13.09.2024 · CAFÉ DE TOREVEN');cam(1.05,0,0,14);
-  await narr('Het begon in september twintig vierentwintig, in Café De Toreven.');
-  walk('n',70,2.4,{flip:true});await narr('Daar verscheen een stille jongen. Hij was er alleen omdat zijn broer Tolle hem had meegesleurd.');
-  cls('n','shy');bubble('s','Hoi! Jij bent de broer van Tolle?',2800);await sleep(2600);bubble('n','Ja… ik doe dit normaal niet echt.',2800);await sleep(2400);
-  await narr('Sterre merkte al snel dat hij nogal introvert was. Misschien omdat ze zichzelf daarin herkende.');
-  // straat
-  clearStage();paint('street',5);place('s',{x:20,h:62});place('n',{x:32,h:64});dateTag('DIEZELFDE AVOND');
-  await narr('Ze fietsten samen naar het feest.');bubble('s','Kom je mee naar binnen?',2400);await sleep(2300);bubble('n','Nee, ik ga naar huis.',2200);await sleep(1600);
-  walk('n',-15,3,{flip:true});await narr('Hij weigerde. Wat, achteraf gezien, heel typisch Nander was.');
-  stamp('STATUS:<br>AT THE TIME CONSIDERED INSIGNIFICANT');await narr('En dat was het dan. Gewoon Tolle zijn broer.');stamp();
-  // tijdsprong
-  clearStage();card('','16 MAANDEN LATER…','');await sleep(2600);card();
-  // ceremonie
-  paint('cere',11);place('s',{x:25,h:66});place('n',{x:76,h:68,flip:true});dateTag('25.01.2026 · MASTENHOF 7');cam(1.04,0,0,16);
-  await narr('Januari twintig zesentwintig. Een cacaoceremonie.');
-  await narr('Tijdens de ceremonie merkte Sterre iets op. Die jongen… keek hij naar haar? Of beeldde ze het zich in?');
-  cls('n','shy');await sleep(800);walk('s',58,2.2);await sleep(2300);
-  bubble('s','Hoe gaat het met je?',2400);await sleep(2300);cls('n','shy',false);bubble('n','Euhm… met mij?',2200);await sleep(2300);bubble('s','Nee, die andere Nander. 😄',2800);await sleep(2600);
-  await narr('Ze praatten. Tot andere mensen hen steeds weer onderbraken.');
-  // telefoon 21:00
-  clearStage();paint('blur',2);phone('Nander','', '21:00');dateTag('EXACT 21:00');await sleep(700);
-  await phoneMsg('Hopelijk vond je het een beetje leuk vandaag. Super tof om ook jonge mensen te zien bij zo\'n activiteiten. Tolle en ik zijn vaak alleen');
-  await narr('Toen kreeg ze een berichtje. Om exact negen uur.');stamp('ACTUAL SIGNIFICANCE:<br>FIRST CONTACT ESTABLISHED');await sleep(2200);
-  // feestje
-  clearStage();paint('party',9);place('s',{x:40,h:66});place('n',{x:85,h:68,flip:true});dateTag('14.02.2026 · TOLLE WORDT 18');cls('s','jump');
-  await narr('Een paar weken later, op het verjaardagsfeestje van Tolle.');cls('s','jump',false);
-  await narr('Iedereen danste. Behalve hij. Hij stond aan de zijkant.');walk('s',70,1.6);await sleep(1700);bubble('s','Kom! Ik leer je de pasjes!',2400);await sleep(1500);
-  walk('s',35,2,{flip:false});walk('n',52,2,{flip:true});await sleep(2100);cls('s','jump');cls('n','jump');hearts(45,40,5);
-  await narr('Hij had eigenlijk niet echt een keuze.');
-  stamp('CASE STATUS:<br>SUBJECT PROBABLY OUT OF MY LEAGUE');await narr('Sterre dacht: hij is natuurlijk veel te knap voor mij. Ik beeld me dingen in.');cls('s','jump',false);cls('n','jump',false);stamp('LATER INVESTIGATION:<br>COMPLETELY INACCURATE');await sleep(2600);
-  // favoriete kleur
-  clearStage();paint('blur',4);phone('Nander','','zaterdag 21 februari · 13:27');dateTag('21.02.2026 · 13:27');await narr('Precies één week later. Zomaar. Zonder enige aanleiding.');
-  await phoneMsg('Wat is je favoriete kleur?',1600);await sleep(1600);
-  await narr('Eén simpele vraag. En toch zou alles daarna anders worden.');
-  clearStage();card('WORDT VERVOLGD','AFLEVERING 2','Officially not a date');await narr('Wordt vervolgd. Ho ho ho.');await sleep(800)}},
-{id:2,t:'Officially not a date',d:'Een lezing, een tafel die bijna valt, een pingpongtafel in de zon en een cake van vijf uur lang. Dan stelt iemand eindelijk de vraag.',col:'linear-gradient(135deg,#d97a2b,#5a2410)',len:'binnenkort',soon:true},
-{id:3,t:'Us now',d:'Een schooldans, een kamp, 11.000 kilometer en een surprise om zeven uur \'s ochtends. En dan, op een koude decemberavond, staat er iemand aan de deur…',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'binnenkort',soon:true}
+  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 1 · De nieuwe elf');intro();await narr('Ho ho ho. Kom maar dichterbij zitten. Ik ben de kerstman, en ik ga jullie een verhaal vertellen.');card();
+  paint('living',3);place('s',{x:30,h:68});place('n',{x:62,h:70,flip:true});dateTag('DECEMBER · THUIS');cam(1.04,0,0,16);
+  await narr('Dit is Sterre. En dit is Nander. Ze zijn al een tijdje samen. Gewoon samen in de zetel zitten is voor hen het mooiste wat er is.');
+  hearts(46,30,4);await sleep(800);
+  place('letter',{x:110,h:14,y:60,z:4});walk('letter',50,1.6);cls('letter','fly');chime(988,.2);await sleep(1700);
+  await narr('Tot er op een avond een brief door de schoorsteen naar binnen vloog. Met een gouden ster erop.');
+  bubble('n','Euhm… het is voor mij.',2400);await sleep(2300);place('letter',{hide:true,x:50});
+  bubble('n','"Beste Nander, je bent aangenomen als elf." 😳',3200);await sleep(3200);
+  bubble('s','Wat?! Jij hebt gesolliciteerd?!',2600);await sleep(2500);bubble('n','…misschien.',2200);await sleep(2200);
+  await narr('Hij had blijkbaar een inpaktest, een persoonlijkheidstest en een rendierexamen gedaan. En hij was geslaagd.');
+  // vertrek
+  clearStage();paint('snowpath',5);place('s',{x:-10,h:58});place('n',{x:-22,h:60});dateTag('ONDERWEG NAAR DE NOORDPOOL');
+  walk('s',48,5);walk('n',36,5);await narr('Dus vertrokken ze samen naar de Noordpool. Sterre ging natuurlijk mee. Want alleen op avontuur gaan, daar doen ze niet meer aan.');
+  bubble('s','Is het nog ver?',2200);await sleep(2200);bubble('n','Nog maar 3000 kilometer.',2400);await sleep(2600);
+  // werkplaats
+  clearStage();paint('workshop',8);place('santa',{x:72,h:72,flip:true});place('elf1',{x:12,h:34});place('elf2',{x:88,h:32,flip:true});place('s',{x:28,h:66});place('n',{x:44,h:68});dateTag('DE NOORDPOOL');cls('elf1','jump');cam(1.05,0,0,14);
+  await narr('In de werkplaats was het een gekkenhuis. Duizenden pakjes, honderden elfen en één heel drukke kerstman.');
+  bubble('santa','Ho ho ho! Welkom, elf Nander!',2600);await sleep(2600);bubble('n','Euhm… hallo meneer de kerstman.',2400);await sleep(2400);
+  bubble('santa','Je inpaktest was de snelste ooit!',2600);await sleep(2600);cls('n','jump');bubble('s','Dat is mijn lief! 😄',2200);hearts(36,32,4);await sleep(2400);cls('n','jump',false);cls('elf1','jump',false);
+  // stal
+  clearStage();paint('stable',11);place('s',{x:22,h:66});place('n',{x:38,h:68});place('baby',{x:80,h:24,flip:true});cls('baby','shy');dateTag('DE STAL');cam(1.05,4,0,14);
+  await narr('Daarna mochten ze de rendieren zien. Maar in het laatste hokje zat iemand die nog kleiner en nog verlegener was dan Nander ooit was geweest.');
+  walk('s',58,2.5);walk('n',66,2.5);await sleep(2600);bubble('s','Oooh… hoi kleintje…',2400);await sleep(2400);
+  cls('baby','shy',false);walk('baby',74,1.2,{flip:true});await sleep(1300);bubble('n','Hij kijkt naar mij.',2200);await sleep(2000);
+  walk('baby',71,.6,{flip:true});hearts(70,55,6);await narr('Het rendiertje kroop tegen Nander aan en wilde niet meer weg. Een beetje zoals Sterre, eigenlijk.');
+  place('santa',{x:112,h:72,flip:true});walk('santa',86,2,{flip:true});await sleep(2000);bubble('santa','Dat is de jongste. Hij kan nog niet vliegen.',3000);await sleep(3000);
+  // nacht
+  clearStage();paint('stableNight',12);place('baby',{x:60,h:22});dateTag('DIEZELFDE NACHT');cam(1.15,0,4,10);
+  await narr('Iedereen sliep. Maar die nacht keek er iemand door het raam van de stal naar binnen.');chime(196,.6);await sleep(800);
+  stamp('STATUS:<br>VERDACHTE ACTIVITEIT');await narr('Twee groene ogen. En een héél gemene grijns.');
+  clearStage();card('WORDT VERVOLGD','AFLEVERING 2','De Grinch slaat toe');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
+{id:2,t:'De Grinch slaat toe',d:'Het rendiertje is verdwenen. Er ligt alleen een groen briefje. Zonder het kleintje kan de kerstman niet vertrekken op kerstavond. Sterre en Nander gaan erachteraan.',col:'linear-gradient(135deg,#1f3a24,#06120a)',len:'± 3 min',
+ run:async()=>{
+  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 2 · De Grinch slaat toe');intro();await narr('Ho ho ho. Waar waren we gebleven?');card();
+  paint('stable',11);place('s',{x:30,h:66});place('n',{x:46,h:68});dateTag('DE VOLGENDE OCHTEND');
+  await narr('De volgende ochtend wilde Nander het rendiertje als eerste goeiemorgen gaan zeggen. Maar het hokje was leeg.');
+  bubble('n','Euhm… waar is hij?',2400);await sleep(2400);cls('s','shake');bubble('s','Daar ligt iets!',2000);await sleep(1400);cls('s','shake',false);
+  place('note',{x:76,h:26,y:30,z:4});cls('note','jump');chime(330,.3);await narr('Een groen briefje. Het rook naar oude sokken.');await sleep(3500);place('note',{hide:true,x:76});
+  place('santa',{x:115,h:72,flip:true});walk('santa',82,2,{flip:true});await sleep(2000);cls('santa','shake');bubble('santa','De Grinch?! Zonder de kleine kan ik niet vertrekken op kerstavond!',3400);await sleep(3400);cls('santa','shake',false);
+  await narr('Want de jongste rendier moet volgens een oude kerstregel elk jaar mee. Zonder hem: geen kerst.');
+  bubble('s','Wij halen hem terug.',2400);await sleep(2400);bubble('n','Wij?',1800);await sleep(1800);bubble('s','Wij.',1800);await sleep(1600);hearts(40,30,4);
+  // vlucht
+  clearStage();paint('sky',4);place('sled',{x:-20,h:30,y:30});place('s',{x:-24,h:30,y:42});place('n',{x:-14,h:31,y:42});['sled','s','n'].forEach(i=>cls(i,'fly'));dateTag('BOVEN DE WOLKEN');
+  walk('sled',55,6);walk('s',51,6);walk('n',61,6);await narr('De kerstman leende hen zijn reserveslee. Hij vloog over bergen, wolken en het noorderlicht.');
+  bubble('n','Ik kan dit niet besturen!',2200);await sleep(2200);bubble('s','Jij kan alles! Naar links!',2400);await sleep(2600);
+  walk('sled',125,4);walk('s',121,4);walk('n',131,4);await narr('Ze volgden het spoor van groene sneeuw. Tot ze bij een donkere berg kwamen.');
+  // lair
+  clearStage();paint('lair',6);place('grinch',{x:80,h:60,flip:true});place('cage',{x:58,h:30});place('baby',{x:58,h:18});place('s',{x:-10,h:64});place('n',{x:-20,h:66});dateTag('DE GRINCH-BERG');cam(1.05,0,0,14);
+  await narr('In de berg zoemden computers. Op de schermen stond: kerst is geannuleerd. De Grinch had al eens geprobeerd om de kerstbelasting te hacken. Maar iemand had hem toen tegengehouden.');
+  walk('s',18,2.5);walk('n',30,2.5);await sleep(2600);bubble('n','Dat was ik.',2000);await sleep(2200);
+  cls('baby','jump');await narr('Daar zat het rendiertje. In een kooi. Het begon blij te springen toen het Nander zag.');cls('baby','jump',false);
+  cls('grinch','shake');bubble('grinch','WIE ZIJN JULLIE?!',2400);chime(150,.6);await sleep(2400);cls('grinch','shake',false);
+  stamp('CASE STATUS:<br>ERNSTIG');await narr('De Grinch draaide zich om. Zijn ogen gloeiden groen.');
+  clearStage();card('WORDT VERVOLGD','AFLEVERING 3','Thuis');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
+{id:3,t:'Thuis',d:'Oog in oog met de Grinch. Maar misschien is hij niet gemeen, maar gewoon alleen. En dan stelt de kerstman Nander een heel belangrijke vraag.',col:'linear-gradient(135deg,#b8203a,#3a0f18)',len:'± 3 min',
+ run:async()=>{
+  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 3 · Thuis');intro();await narr('Ho ho ho. Dit is de laatste aflevering. Hou je vast.');card();
+  paint('lair',6);place('grinch',{x:76,h:60,flip:true});place('cage',{x:52,h:30});place('baby',{x:52,h:18});place('s',{x:18,h:64});place('n',{x:30,h:66});dateTag('DE GRINCH-BERG');
+  bubble('grinch','Dat rendier is van MIJ!',2400);await sleep(2400);bubble('s','Waarom wil je hem eigenlijk?',2600);await sleep(2600);
+  cls('grinch','shy');bubble('grinch','…omdat niemand ooit bij mij op bezoek komt.',3200);await sleep(3200);
+  await narr('Het werd even stil. Want de Grinch was niet gemeen. Hij was gewoon alleen.');
+  await narr('En Nander, die altijd anderen voor zichzelf zet, deed iets wat niemand verwachtte.');
+  walk('n',58,2.2);await sleep(2300);bubble('n','Kom kerst vieren bij ons.',2600);await sleep(2600);cls('grinch','shy',false);bubble('grinch','…echt?',2000);await sleep(2000);bubble('s','Ja. Maar je moet wel een kersttrui aandoen.',2800);await sleep(2800);
+  hearts(70,30,5);place('cage',{hide:true,x:52});cls('baby','jump');walk('baby',62,1);chime(784,.3);await narr('De Grinch opende de kooi. Het rendiertje sprong meteen in Nanders armen.');cls('baby','jump',false);
+  // noordpool
+  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:90,h:34,flip:true});place('s',{x:22,h:66});place('n',{x:38,h:68});place('baby',{x:52,h:22});cls('elf1','jump');dateTag('TERUG OP DE NOORDPOOL');
+  await narr('Toen ze terugkwamen op de Noordpool, juichten alle elfen.');cls('elf1','jump',false);
+  bubble('santa','Jullie hebben kerst gered!',2600);await sleep(2600);bubble('santa','Maar de kleine is nog te zwak om te vliegen…',3000);await sleep(3000);
+  await narr('Het rendiertje moest nog groeien. Het had iemand nodig die er elke dag voor zorgde. Iemand rustig. Geduldig. En lief.');
+  cam(1.12,8,0,4);bubble('santa','Nander… wil jij voor hem zorgen, tot kerstavond?',3400);await sleep(3400);bubble('n','Ik?',1800);await sleep(1800);bubble('s','Natuurlijk jij.',2400);hearts(40,30,5);await sleep(2400);
+  // thuis
+  clearStage();camReset();paint('homeXmas',3);place('s',{x:26,h:66});place('n',{x:44,h:68});place('baby',{x:62,h:22,flip:true});place('grinch',{x:88,h:50,flip:true});dateTag('THUIS');cam(1.04,0,0,16);
+  await narr('En zo kwam het rendiertje bij Sterre en Nander wonen. Tot kerstavond. Zelfs de Grinch komt af en toe op bezoek.');
+  bubble('grinch','Deze trui kriebelt.',2200);await sleep(2400);
+  await narr('Het rendiertje heeft nog geen naam. Die mag Nander kiezen.');
+  stamp('NIEUWE MISSIE:<br>ZORG VOOR HET RENDIER');await narr('Zorg goed voor hem, Nander. Geef hem eten, knuffels en slaap. Want als je hem vergeet… dan… ho… nee. Daar praten we niet over.');
+  clearStage();card('EINDE VAN SEIZOEN 1','JOUW BEURT','Zorg voor je rendier tot kerstavond');await narr('Ho ho ho. Vrolijk kerstfeest.');await sleep(800);P.pet=P.pet||{born:Date.now()};saveP()}}
 ];
+
+// ================= JOUW RENDIER =================
+SVG.babyx=SVG.baby.replace('<ellipse cx="120" cy="165" rx="70" ry="42" fill="#b07a4c"/><ellipse cx="118" cy="178" rx="40" ry="22" fill="#e9c9a0" stroke="none"/>','<ellipse cx="120" cy="165" rx="70" ry="42" fill="#b8203a"/><path d="M56 160 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10" fill="none" stroke="#fff" stroke-width="6"/><circle cx="90" cy="182" r="5" fill="#fff" stroke="none"/><circle cx="120" cy="186" r="5" fill="#fff" stroke="none"/><circle cx="150" cy="182" r="5" fill="#fff" stroke="none"/>');
+const XMAS=new Date(2026,11,24,18,0,0).getTime();
+const DECAY={h:8,l:6,e:5,f:7};// per uur
+function petTick(){const p=P.pet;if(!p)return;const now=Date.now();if(!p.t){Object.assign(p,{h:80,l:80,e:80,f:80,t:now})}const hrs=(now-p.t)/36e5;const sl=p.sleep&&p.sleep>p.t;
+ for(const k of['h','l','f'])p[k]=Math.max(5,p[k]-DECAY[k]*hrs);p.e=sl?Math.min(100,p.e+40*Math.min(hrs,(p.sleep-p.t)/36e5)):Math.max(5,p.e-DECAY.e*hrs);p.t=now;saveP()}
+function petView(){petTick();const p=P.pet,now=Date.now();
+ if(!p.name){$('home').innerHTML='<div class="logo">NANDERFLIX<small><a href="#" id="bk" style="color:#bbb">← terug</a></small></div><div class="pet"><div class="pv" style="height:220px">'+SVG.baby+'</div><h2>Hij heeft nog geen naam!</h2><p class="desc" style="margin:0 0 12px">Hoe ga je je rendiertje noemen?</p><input id="pn" maxlength="16" placeholder="bv. Sprokkel" class="pin"><button class="pbtn" id="ok" style="margin-top:12px;width:100%">Dit is zijn naam 🦌</button></div>';
+  $('bk').onclick=e=>{e.preventDefault();home()};$('ok').onclick=()=>{const v=$('pn').value.trim();if(!v)return toast('Geef hem een naam!');p.name=v;p.born=p.born||now;saveP();chime(784,.3);petView()};return}
+ if(now>=XMAS){$('home').innerHTML='<div class="logo">NANDERFLIX<small><a href="#" id="bk" style="color:#bbb">← terug</a></small></div><div class="pet xm"><div class="snow"></div><div class="pv jump" style="height:240px">'+SVG.babyx+'</div><h2>Vrolijk kerstfeest, Nander! 🎄</h2><p style="font-size:16px;line-height:1.5">Dankjewel om zo goed voor mij te zorgen.<br>Kijk: ik heb een kersttrui aan! 🧶<br>Ik ben nu sterk genoeg om vannacht met de kerstman mee te vliegen.</p><p style="font-size:15px;line-height:1.5">Ik zal je nooit vergeten. ❤️<br><b>'+esc(p.name)+'</b></p><div class="trophy">🏆 Je hield '+esc(p.name)+' '+Math.max(1,Math.ceil((XMAS-p.born)/864e5))+' dagen in leven</div></div>';$('bk').onclick=e=>{e.preventDefault();home()};confettiN();return}
+ const sl=p.sleep&&p.sleep>now,low=Math.min(p.h,p.l,p.e,p.f),avg=Math.min((p.h+p.l+p.e+p.f)/4,low+30);
+ const mood=sl?'😴 slaapt…':avg>70?'😊 superblij':avg>45?'🙂 tevreden':avg>25?'😟 een beetje verdrietig':'😢 heel verdrietig';
+ const bar=(k,ic,lb)=>'<div class="st"><span>'+ic+' '+lb+'</span><div class="sb"><i style="width:'+p[k]+'%;background:'+(p[k]<25?'#e50914':p[k]<50?'#f2c14e':'#3fbf6f')+'"></i></div></div>';
+ const left=XMAS-now,d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4);
+ $('home').innerHTML='<div class="logo">NANDERFLIX<small><a href="#" id="bk" style="color:#bbb">← terug</a></small></div><div class="pet'+(sl?' night':'')+'"><div class="cd">Nog '+d+'d '+h+'u '+m+'m tot kerstavond</div><h2>'+esc(p.name)+'</h2><div class="mood">'+mood+'</div><div class="pv '+(sl?'zz':avg>70?'jump':avg<35?'sad':'')+'" id="pv" style="height:220px">'+SVG.baby+(sl?'<div class="z">Z z z</div>':'')+'</div>'+
+ (low<25&&!sl?'<div class="warn">⚠️ Opgelet: een verwaarloosd rendier kan sterven. 💀 Zorg snel voor hem!</div>':'')+
+ bar('h','🥕','Honger')+bar('l','❤️','Liefde')+bar('e','⚡','Energie')+bar('f','⚽','Plezier')+
+ '<div class="acts"><button data-a="h">🥕<br>Eten</button><button data-a="l">🤗<br>Knuffel</button><button data-a="f">⚽<br>Spelen</button><button data-a="e">😴<br>Slapen</button></div><p class="desc" style="margin:12px 0 0;text-align:center">Kom elke dag een paar keer kijken. Hij heeft je nodig!</p></div>';
+ $('bk').onclick=e=>{e.preventDefault();home()};
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{petTick();const a=b.dataset.a;if(p.sleep&&p.sleep>Date.now())return toast('Ssst… '+p.name+' slaapt nog. 😴');
+  if(a==='h'){if(p.h>95)return toast(p.name+' zit vol! 🤰');p.h=Math.min(100,p.h+30);pop('🥕')}
+  if(a==='l'){p.l=Math.min(100,p.l+25);pop('❤️')}
+  if(a==='f'){if(p.e<15)return toast(p.name+' is te moe om te spelen.');p.f=Math.min(100,p.f+25);p.e=Math.max(5,p.e-10);pop('⚽')}
+  if(a==='e'){if(p.e>90)return toast(p.name+' is nog niet moe.');p.sleep=Date.now()+20*6e4;toast(p.name+' doet een dutje van 20 minuten. 😴')}
+  saveP();chime(660,.12);setTimeout(petView,450)})}
+function pop(e){const v=$('pv');if(!v)return;v.classList.remove('jump');void v.offsetWidth;v.classList.add('jump');for(let i=0;i<5;i++){const h=document.createElement('div');h.className='heart';h.textContent=e;h.style.left=(40+Math.random()*20)+'%';h.style.top='40%';v.appendChild(h);setTimeout(()=>h.remove(),2200)}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function confettiN(){for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=['#e50914','#f2c14e','#fff','#3fbf6f'][i%4];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 
 async function play(ep){const my=++RUN;SKIP=[];clearStage();$('end').classList.remove('on');$('pl').classList.add('on');$('start').style.display='flex';
  $('go').onclick=async()=>{$('start').style.display='none';try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
   if('speechSynthesis' in window&&!MUTE){const u=new SpeechSynthesisUtterance(' ');speechSynthesis.speak(u)}
   try{await ep.run()}catch(e){console.error(e)}if(my!==RUN)return;P.w[ep.id]=1;saveP();showEnd(ep)}}
-function showEnd(ep){const nx=EPS.find(e=>e.id===ep.id+1);const e=$('end');e.innerHTML='<div style="font:900 28px Impact;color:#e50914">NANDERFLIX</div><div>Aflevering '+ep.id+' bekeken ✔</div>'+(nx&&!nx.soon?'<button class="pbtn" id="nxe">▶ Volgende aflevering</button>':'<div style="color:#aaa;font-size:13px">'+(nx?'De volgende aflevering komt binnenkort…':'')+'</div>')+'<button class="sbtn" id="bk">Terug naar overzicht</button>';e.classList.add('on');
- $('bk').onclick=closePl;if($('nxe'))$('nxe').onclick=()=>play(nx)}
+function showEnd(ep){const nx=EPS.find(e=>e.id===ep.id+1);const e=$('end');e.innerHTML='<div style="font:900 28px Impact;color:#e50914">NANDERFLIX</div><div>Aflevering '+ep.id+' bekeken ✔</div>'+(nx?'<button class="pbtn" id="nxe">▶ Volgende aflevering</button>':'<button class="pbtn" id="pte">🦌 Ontmoet je rendier</button>')+'<button class="sbtn" id="bk">Terug naar overzicht</button>';e.classList.add('on');
+ $('bk').onclick=closePl;if($('nxe'))$('nxe').onclick=()=>play(nx);if($('pte'))$('pte').onclick=()=>{closePl();petView()}}
 function closePl(){RUN++;if(SKIP)SKIP.forEach(f=>f());try{speechSynthesis.cancel()}catch(e){}$('pl').classList.remove('on');clearStage();card();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});home()}
 $('cl').onclick=closePl;
 $('sk').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}const s=SKIP;SKIP=[];s.forEach(f=>f())};
@@ -209,13 +366,15 @@ $('mu').onclick=()=>{MUTE=!MUTE;$('mu').textContent=MUTE?'🔇':'🔊';if(MUTE)t
 
 // ================= HOME =================
 function heroArt(c){const x=c.getContext('2d');c.width=800;c.height=1000;const gr=x.createLinearGradient(0,0,0,1000);gr.addColorStop(0,'#5a2a3a');gr.addColorStop(1,'#1a0a10');x.fillStyle=gr;x.fillRect(0,0,800,1000);for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.beginPath();x.arc(Math.random()*800,Math.random()*600,Math.random()*2.5,0,7);x.fill()}const r=x.createRadialGradient(400,520,0,400,520,420);r.addColorStop(0,'rgba(229,9,20,.45)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,800,1000)}
-function home(){const watched=EPS.filter(e=>P.w[e.id]).length;
- $('home').innerHTML='<div class="logo">NANDERFLIX<small>Profiel: Nander</small></div><div class="hero"><canvas id="ha"></canvas><img src="'+IMG.s+'" style="left:22%"><img src="'+IMG.n+'" style="left:50%"><div class="shade"></div><div class="t">THE NANDER<br>ARCHIVES</div><div class="m">2026 · Animatieserie · Romantiek, Komedie · 98% match</div><div class="bt"><button class="pbtn" id="hp">▶ '+(watched?'Verder kijken':'Afspelen')+'</button><button class="sbtn" id="hi">ⓘ Info</button></div></div>'+
- '<p class="desc">Een stille jongen. Een meisje dat hem aanspreekt. Een berichtje om exact 21:00. Een animatieserie gebaseerd op ware gebeurtenissen, verteld door de kerstman zelf.</p>'+
- '<h4>Seizoen 1</h4><div class="row">'+EPS.map(e=>'<button class="ep'+(e.soon?' lock':'')+'" data-e="'+e.id+'" style="background:'+e.col+'"><i>AFL. '+e.id+' · '+e.len+'</i><b>'+e.t+'</b>'+(e.soon?'<span class="lk">🔒</span>':'')+(P.w[e.id]?'<div class="pb" style="width:100%"></div>':'')+'</button>').join('')+'</div>'+
+function home(){window.scrollTo(0,0);const watched=EPS.filter(e=>P.w[e.id]).length;
+ $('home').innerHTML='<div class="logo">NANDERFLIX<small>Profiel: Nander</small></div><div class="hero"><canvas id="ha"></canvas><img src="'+IMG.s+'" style="left:16%"><img src="'+IMG.n+'" style="left:44%"><div class="hb">'+SVG.baby+'</div><div class="shade"></div><div class="t">HET GESTOLEN<br>RENDIER</div><div class="m">2026 · Animatieserie · Avontuur, Kerst · 99% match</div><div class="bt"><button class="pbtn" id="hp">▶ '+(watched&&watched<3?'Verder kijken':'Afspelen')+'</button><button class="sbtn" id="hi">ⓘ Info</button></div></div>'+
+ '<p class="desc">Nander wordt aangenomen als elf. Samen met Sterre trekt hij naar de Noordpool, waar ze een babyrendier vinden. Maar iemand anders heeft het ook gezien… Een kerstavontuur in 3 afleveringen, verteld door de kerstman zelf.</p>'+
+ (P.w[3]?'<button class="petbtn" id="pt">🦌 '+(P.pet&&P.pet.name?esc(P.pet.name)+(()=>{petTick();const p=P.pet;const lo=Math.min(p.h,p.l,p.e,p.f);return lo<25?' heeft je nodig! ⚠️':' · bekijk je rendier'})():'Ontmoet je rendier')+'</button>':'<div class="petlock">🔒 Kijk alle 3 afleveringen om je rendier te ontgrendelen</div>')+
+ '<h4>Seizoen 1</h4><div class="row">'+EPS.map(e=>{const lk=e.id>1&&!P.w[e.id-1];return '<button class="ep'+(lk?' lock':'')+'" data-e="'+e.id+'" style="background:'+e.col+'"><i>AFL. '+e.id+' · '+e.len+'</i><b>'+e.t+'</b>'+(lk?'<span class="lk">🔒</span>':'')+(P.w[e.id]?'<div class="pb" style="width:100%"></div>':'')+'</button>'}).join('')+'</div>'+
  EPS.map(e=>'<p class="desc"><b style="color:#fff">'+e.id+'. '+e.t+'</b><br>'+e.d+'</p>').join('');
  heroArt($('ha'));
- const first=EPS.find(e=>!P.w[e.id]&&!e.soon)||EPS[0];$('hp').onclick=()=>play(first);$('hi').onclick=()=>toast('Gebaseerd op The Nander Archives, versie 1.0');
- document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=EPS.find(q=>q.id==b.dataset.e);if(e.soon)return toast('Deze aflevering komt binnenkort 👀');play(e)})}
+ const first=EPS.find(e=>!P.w[e.id])||EPS[0];$('hp').onclick=()=>play(first);$('hi').onclick=()=>toast('Een NANDERFLIX Original · verteld door de kerstman');
+ if($('pt'))$('pt').onclick=petView;
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=EPS.find(q=>q.id==b.dataset.e);if(e.id>1&&!P.w[e.id-1])return toast('Kijk eerst aflevering '+(e.id-1)+' 👀');play(e)})}
 home();
 </script></body></html>
