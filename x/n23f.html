@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000"><meta name="robots" content="noindex">
+<title>NANDERFLIX</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0b0b0b;color:#fff;font-family:Helvetica,Arial,sans-serif}
+.home{max-width:520px;margin:0 auto;padding-bottom:40px}
+.logo{color:#e50914;font:900 30px Impact,'Arial Black',sans-serif;letter-spacing:.02em;padding:calc(18px + env(safe-area-inset-top)) 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.logo small{font:600 12px Helvetica;color:#bbb;letter-spacing:0}
+.hero{margin:6px 16px 18px;aspect-ratio:4/5;border-radius:10px;position:relative;overflow:hidden;background:#2a1a12}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero img{position:absolute;bottom:14%;height:64%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b0b0bee 88%)}
+.hero .t{position:absolute;left:16px;bottom:74px;font:900 36px Impact,sans-serif;line-height:.95;text-shadow:0 2px 10px #000}
+.hero .m{position:absolute;left:16px;bottom:52px;font-size:12px;color:#ccc}
+.hero .bt{position:absolute;left:16px;bottom:12px;display:flex;gap:8px}
+.pbtn{background:#fff;color:#000;font:700 15px Helvetica;padding:8px 20px;border-radius:4px;border:0}
+.sbtn{background:#ffffff33;color:#fff;font:700 15px Helvetica;padding:8px 16px;border-radius:4px;border:0}
+h4{margin:0 16px 8px;font-size:17px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none}
+.ep{flex:0 0 165px;height:96px;border-radius:6px;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;color:#fff;text-align:left}
+.ep b{position:absolute;left:9px;bottom:8px;font-size:13px;line-height:1.15;text-shadow:0 1px 4px #000}
+.ep i{position:absolute;left:9px;top:7px;font-style:normal;font-size:10px;opacity:.9}
+.ep .pb{position:absolute;left:0;bottom:0;height:3px;background:#e50914}
+.ep.lock{filter:grayscale(.8) brightness(.55)}
+.ep .lk{position:absolute;right:8px;top:6px;font-size:14px}
+.desc{margin:0 16px 18px;font-size:13px;color:#bbb;line-height:1.45}
+/* player */
+.pl{position:fixed;inset:0;background:#000;display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column}
+.pl.on{display:flex}
+.stage{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;background:#000}
+.cam{position:absolute;inset:0;transform-origin:50% 60%}
+.cam canvas{position:absolute;inset:0;width:100%;height:100%}
+.actor{position:absolute;bottom:13%;transform-origin:50% 100%;will-change:left,transform}
+.actor img{height:100%;display:block;filter:drop-shadow(0 6px 6px #0006);animation:br 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes br{50%{transform:scaleY(1.012)}}
+.actor.flip img{animation:brf 3.2s ease-in-out infinite}@keyframes brf{from,to{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.012)}}
+.actor.flip img{transform:scaleX(-1)}
+.actor.walk img{animation:bob .32s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-2.5%) rotate(1.5deg)}}
+.actor.flip.walk img{animation:bobf .32s ease-in-out infinite alternate}
+@keyframes bobf{from{transform:scaleX(-1) translateY(0) rotate(-1.5deg)}to{transform:scaleX(-1) translateY(-2.5%) rotate(1.5deg)}}
+.actor.jump img{animation:jmp .45s ease-in-out infinite alternate}
+@keyframes jmp{to{transform:translateY(-7%)}}
+.actor.flip.jump img{animation:jmpf .45s ease-in-out infinite alternate}
+@keyframes jmpf{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-7%)}}
+.actor.shy img{animation:shy 2.4s ease-in-out infinite}
+@keyframes shy{50%{transform:rotate(-2deg) translateX(-1%)}}
+.bub{position:absolute;background:#fff;color:#1d1d1d;border:3px solid #2a1a12;border-radius:18px;padding:.55em .85em;font:700 clamp(11px,2.1vw,24px)/1.2 'Comic Sans MS','Chalkboard SE','Marker Felt',sans-serif;max-width:34%;transform:translate(-50%,0) scale(.3);opacity:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;z-index:5;text-align:center}
+.bub.on{transform:translate(-50%,0) scale(1);opacity:1}
+.bub:after{content:'';position:absolute;top:60%;border:9px solid transparent}.bub[data-side=l]:after{left:-20px;border-right:12px solid #2a1a12}.bub[data-side=r]:after{right:-20px;border-left:12px solid #2a1a12}
+.stamp{position:absolute;right:4%;top:17%;border:3px solid #b8203a;color:#b8203a;font:700 clamp(9px,1.6vw,18px) 'Courier New',monospace;letter-spacing:.15em;padding:.4em .7em;transform:rotate(7deg) scale(2);opacity:0;transition:all .25s cubic-bezier(.2,1.6,.4,1);background:#fffaf0dd;max-width:44%;z-index:6}
+.stamp.on{transform:rotate(7deg) scale(1);opacity:1}
+.date{position:absolute;left:3%;top:6%;font:clamp(9px,1.5vw,16px) 'Courier New',monospace;letter-spacing:.25em;color:#fff;background:#000a;padding:.4em .8em;border-left:3px solid #e50914;opacity:0;transition:opacity .6s;z-index:6}
+.date.on{opacity:1}
+.subs{position:absolute;left:0;right:0;bottom:0;padding:.5em 8% .7em;background:linear-gradient(0deg,#000c,#0000);text-align:center;font:600 clamp(11px,2.2vw,26px)/1.3 Helvetica,Arial;text-shadow:0 0 4px #000,0 2px 6px #000,0 0 2px #000;z-index:8;min-height:1em}
+.card{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transition:opacity .8s;z-index:7;text-align:center;pointer-events:none}
+.card.on{opacity:1}
+.card .a{font:clamp(9px,1.6vw,18px) 'Courier New',monospace;letter-spacing:.4em;color:#e50914}
+.card .b{font:900 clamp(22px,6vw,72px) Impact,sans-serif;margin:.15em 0}
+.card .c{font:clamp(11px,2vw,22px) Helvetica;color:#ccc}
+.phone{position:absolute;left:50%;top:46%;width:34%;aspect-ratio:9/16;transform:translate(-50%,-50%) translateY(120%);background:#111;border-radius:2.2vw;border:.6vw solid #222;box-shadow:0 20px 50px #000a;transition:transform .7s cubic-bezier(.2,1.2,.4,1);z-index:6;overflow:hidden;padding:4% 4%}
+.phone.on{transform:translate(-50%,-50%)}
+.phone .hd{font:600 clamp(8px,1.4vw,15px) Helvetica;text-align:center;color:#ddd;border-bottom:1px solid #333;padding-bottom:6%;margin-bottom:8%}
+.phone .tm{font:clamp(7px,1.1vw,12px) Helvetica;color:#888;text-align:center;margin:4% 0}
+.phone .msg{background:#2b2b2b;color:#fff;border-radius:1.4vw;padding:6% 7%;font:clamp(10px,1.9vw,19px)/1.35 Helvetica;max-width:88%;opacity:0;transform:translateY(20%);transition:all .4s}
+.phone .msg.on{opacity:1;transform:none}
+.phone .typing{display:inline-block;background:#2b2b2b;border-radius:1.4vw;padding:4% 6%;font-size:clamp(10px,1.8vw,20px);letter-spacing:.2em;color:#aaa}
+.heart{position:absolute;font-size:clamp(16px,3vw,40px);z-index:6;animation:hf 2.2s ease-out forwards;pointer-events:none}
+@keyframes hf{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-260%) scale(1.2) rotate(20deg);opacity:0}}
+.ui{position:absolute;top:8px;right:8px;display:flex;gap:8px;z-index:20}
+.ui button{background:#0008;border:1px solid #fff4;color:#fff;border-radius:99px;font-size:16px;width:40px;height:40px}
+.rot{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:#aaa;z-index:21}
+@media (orientation:landscape){.rot{display:none}}
+.end{position:absolute;inset:0;background:#000d;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center}
+.end.on{display:flex}
+.start{position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:#000}
+.start button{background:#e50914;color:#fff;border:0;border-radius:99px;font:700 18px Helvetica;padding:14px 30px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .3s;z-index:60}
+.toast.on{opacity:1}
+</style></head><body>
+<div class="home" id="home"></div>
+<div class="pl" id="pl"><div class="stage" id="stage"><div class="cam" id="cam"><canvas id="bg" width="1600" height="900"></canvas><div id="actors"></div></div><div class="date" id="date"></div><div class="stamp" id="stamp"></div><div class="phone" id="phone"></div><div class="card" id="card"></div><div class="subs" id="subs"></div><div class="ui"><button id="mu" title="Geluid">🔊</button><button id="sk" title="Volgende scène">⏭</button><button id="cl" title="Sluiten">✕</button></div><div class="end" id="end"></div><div class="start" id="start"><button id="go">▶ Afspelen</button></div></div><div class="rot">🔄 Draai je gsm voor beeldvullend</div></div>
+<div class="toast" id="toast"></div>
+<script>window.IMG23={};</script><script src="n23s.js?v=1"></script><script src="n23n.js?v=1"></script>
+<script>
+const IMG=window.IMG23;
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+let P={w:{}};try{P=JSON.parse(localStorage.getItem('nflix'))||P}catch(e){}
+const saveP=()=>{try{localStorage.setItem('nflix',JSON.stringify(P))}catch(e){}};
+
+// ================= ACHTERGRONDEN (waterverf-stijl) =================
+const bgc=$('bg'),g=bgc.getContext('2d');const W=1600,H=900;
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+function paper(c1,c2){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.fillRect(0,0,W,H);for(let i=0;i<2500;i++){g.fillStyle='rgba(255,255,255,'+(rnd()*.05)+')';g.fillRect(rnd()*W,rnd()*H,2,2);g.fillStyle='rgba(0,0,0,'+(rnd()*.04)+')';g.fillRect(rnd()*W,rnd()*H,2,2)}}
+function wash(x,y,w,h,col,a=.85){g.save();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.moveTo(x+rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+rnd()*6);g.lineTo(x+w-rnd()*6,y+h-rnd()*6);g.lineTo(x+rnd()*6,y+h-rnd()*6);g.closePath();g.fill();g.globalAlpha=a*.25;for(let i=0;i<14;i++){g.beginPath();g.arc(x+rnd()*w,y+rnd()*h,20+rnd()*60,0,7);g.fill()}g.restore()}
+function line(pts,w=5,c='#2a1a12'){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+rnd()*2,p[1]+rnd()*2):g.moveTo(p[0],p[1]));g.stroke()}
+function box(x,y,w,h,col,ol=5){wash(x,y,w,h,col,1);line([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],ol)}
+function glow(x,y,r,col,a=.5){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.save();g.globalAlpha=a;g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2);g.restore()}
+function floor(col,y=690){wash(0,y,W,H-y,col,1);line([[0,y],[W,y]],5);for(let i=0;i<10;i++)line([[rnd()*W,y+20+rnd()*(H-y-30)],[rnd()*W,y+20+rnd()*(H-y-30)]],2,'rgba(42,26,18,.25)')}
+function window_(x,y,w,h,sky){box(x,y,w,h,sky);for(let i=0;i<14;i++){g.fillStyle='#fff';g.globalAlpha=.7;g.beginPath();g.arc(x+rnd()*w,y+rnd()*h*.7,1.5+rnd()*2,0,7);g.fill()}g.globalAlpha=1;line([[x+w/2,y],[x+w/2,y+h]],5);line([[x,y+h/2],[x+w,y+h/2]],5)}
+function lamp(x,y){line([[x,0],[x,y]],3);g.fillStyle='#f2c14e';g.beginPath();g.moveTo(x-40,y+40);g.lineTo(x+40,y+40);g.lineTo(x+18,y);g.lineTo(x-18,y);g.closePath();g.fill();line([[x-40,y+40],[x+40,y+40],[x+18,y],[x-18,y],[x-40,y+40]],4);glow(x,y+70,260,'#ffd58a',.55)}
+function text(t,x,y,sz,col='#2a1a12',font='Georgia'){g.fillStyle=col;g.font='700 '+sz+'px '+font;g.textAlign='center';g.fillText(t,x,y)}
+function candle(x,y){box(x-10,y,20,50,'#fffaf0',3);g.fillStyle='#ffb52e';g.beginPath();g.ellipse(x,y-12,7,14,0,0,7);g.fill();glow(x,y-12,90,'#ffcf7a',.6)}
+const BG={
+ cafe(){paper('#7a4a32','#5a3322');wash(0,0,W,120,'#4a2a1c',1);window_(120,150,300,260,'#1c2b4a');window_(1180,150,300,260,'#1c2b4a');box(560,120,480,90,'#2c6b4a');text('CAFÉ DE TOREVEN',800,180,40,'#f2c14e');lamp(700,0+180);lamp(1000,180);
+  box(80,470,520,220,'#8a5a3a');for(let i=0;i<5;i++)box(110+i*95,420,30,50,['#b8203a','#f2c14e','#2c6b4a','#fffaf0','#8f2f58'][i],3);floor('#4a2a1c');box(1150,560,240,22,'#a0704a');line([[1180,582],[1180,690]],6);line([[1360,582],[1360,690]],6)},
+ street(){paper('#14203d','#24345e');for(let i=0;i<60;i++){g.fillStyle='#fff';g.globalAlpha=.6*rnd();g.beginPath();g.arc(rnd()*W,rnd()*420,1+rnd()*2,0,7);g.fill()}g.globalAlpha=1;g.fillStyle='#f6e9c8';g.beginPath();g.arc(1380,120,50,0,7);g.fill();
+  box(900,230,620,460,'#5a3a5a');box(1080,430,160,260,'#ffd58a');glow(1160,560,300,'#ffcf7a',.5);text('SOUPER TROUPER',1210,300,44,'#f2c14e');for(let i=0;i<6;i++){g.fillStyle=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4];g.beginPath();g.arc(930+i*100,380,10,0,7);g.fill()}
+  box(120,260,420,430,'#3a3a5a');window_(190,330,120,120,'#ffd58a');window_(360,330,120,120,'#1c2b4a');line([[700,690],[700,250]],8);glow(700,250,220,'#ffe7a8',.6);g.fillStyle='#ffe7a8';g.beginPath();g.arc(700,250,22,0,7);g.fill();
+  floor('#2e2e3e');// fiets
+  g.lineWidth=6;g.strokeStyle='#2a1a12';[[560,650],[680,650]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,40,0,7);g.stroke()});line([[560,650],[610,600],[680,650],[640,590],[610,600]],6);line([[640,590],[660,575]],6)},
+ cere(){paper('#c9a6c9','#a47aa8');wash(0,0,W,60,'#8a5a8f',1);for(let i=0;i<3;i++){wash(200+i*450,120,260,200,'#fff1e6',.35)}window_(640,110,320,240,'#f7c2a0');
+  floor('#7a4f7a',640);for(let i=0;i<5;i++){g.fillStyle=['#e7b45a','#b8203a','#2c6b4a','#d98ab0','#4f8ef0'][i];g.beginPath();g.ellipse(180+i*300,760,110,34,0,0,7);g.fill();line([[70+i*300,760],[290+i*300,760]],4)}
+  for(let i=0;i<7;i++)candle(120+i*230,600);},
+ party(){paper('#1a1026','#2a1840');for(let i=0;i<9;i++)glow(rnd()*W,rnd()*500,300,['#e23b4f','#4f8ef0','#3fbf6f','#f2c14e','#b06cf0'][i%5],.55);
+  for(let i=0;i<20;i++){const x=i*85;line([[x,40+Math.sin(i)*20],[x+85,40+Math.sin(i+1)*20]],3,'#f2c14e');g.fillStyle=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4];g.beginPath();g.moveTo(x+20,45);g.lineTo(x+60,45);g.lineTo(x+40,95);g.closePath();g.fill()}
+  text('18',800,320,180,'#f2c14e','Impact');g.save();g.translate(800,140);g.fillStyle='#ccc';g.beginPath();g.arc(0,0,60,0,7);g.fill();g.restore();for(let i=0;i<30;i++){g.fillStyle='#fff';g.globalAlpha=.8;g.fillRect(760+rnd()*80,100+rnd()*80,8,8)}g.globalAlpha=1;
+  floor('#2a1a3a',690);for(let i=0;i<16;i++){const x=(i%8)*200,y=690+Math.floor(i/8)*105;g.globalAlpha=.35;g.fillStyle=['#e23b4f','#4f8ef0','#3fbf6f','#f2c14e'][(i+Math.floor(i/8))%4];g.fillRect(x,y,200,105);g.globalAlpha=1}},
+ blur(){paper('#2a2a2a','#111');for(let i=0;i<12;i++)glow(rnd()*W,rnd()*H,240,['#e23b4f','#f2c14e','#4f8ef0'][i%3],.25)},
+ dark(){g.fillStyle='#000';g.fillRect(0,0,W,H)}
+};
+function paint(name,s=7){seed=s;g.clearRect(0,0,W,H);(BG[name]||BG.dark)()}
+
+// ================= SPEECH (kerstman) =================
+let MUTE=false,voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));voice=v.find(v=>/be/i.test(v.lang)&&/male|xander|frank|arnaud|bart|man/i.test(v.name))||v.find(v=>/xander|frank|bart|arnaud|man|male/i.test(v.name))||v.find(v=>/be/i.test(v.lang))||v[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){return new Promise(res=>{if(MUTE||!('speechSynthesis' in window)||!t)return res(false);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'...'));u.lang=voice?voice.lang:'nl-BE';if(voice)u.voice=voice;u.pitch=.45;u.rate=.88;u.volume=1;let done=false;const f=()=>{if(!done){done=true;res(true)}};u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,Math.max(4000,t.length*120))}catch(e){res(false)}})}
+
+// ================= SPELER =================
+let RUN=0,PAUSE=false,SKIP=null;
+const sleep=ms=>new Promise(r=>{const t=setTimeout(r,ms);SKIP&&SKIP.push(()=>{clearTimeout(t);r()})});
+function actor(id){let a=$('ac_'+id);if(!a){a=document.createElement('div');a.className='actor';a.id='ac_'+id;a.innerHTML='<img src="'+IMG[id]+'">';$('actors').appendChild(a)}return a}
+function place(id,o){const a=actor(id);a.style.transition='none';a.style.height=(o.h||72)+'%';a.style.left=o.x+'%';a.style.bottom=(o.y||13)+'%';a.style.transform='translateX(-50%)';a.classList.toggle('flip',!!o.flip);a.style.display=o.hide?'none':'block';a.className='actor'+(o.flip?' flip':'')+(o.cls?' '+o.cls:'')}
+function walk(id,x,dur=2,o={}){const a=actor(id);a.classList.add('walk');if(o.flip!==undefined)a.classList.toggle('flip',o.flip);a.style.transition='left '+dur+'s linear';void a.offsetWidth;a.style.left=x+'%';setTimeout(()=>a.classList.remove('walk'),dur*1000)}
+function cls(id,c,on=true){actor(id).classList.toggle(c,on)}
+function bubble(id,txt,ms=2600){const a=actor(id);const b=document.createElement('div');b.className='bub';b.innerHTML=txt;const st=$('stage').getBoundingClientRect(),ar=a.getBoundingClientRect();const cx=(ar.left+ar.width/2-st.left)/st.width*100;const top=Math.max(2,(ar.top-st.top)/st.height*100-2);const side=cx<50?1:-1;b.style.left=Math.min(82,Math.max(18,cx+side*16))+'%';b.style.top=top+'%';b.dataset.side=side>0?'l':'r';$('stage').appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));chime(1046,.05);setTimeout(()=>{b.classList.remove('on');setTimeout(()=>b.remove(),300)},ms)}
+function hearts(x,y,n=6){for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','💗'][i%3];h.style.left=(x+(Math.random()-.5)*8)+'%';h.style.top=y+'%';$('stage').appendChild(h);setTimeout(()=>h.remove(),2300)},i*180)}
+function dateTag(t){$('date').textContent=t||'';$('date').classList.toggle('on',!!t)}
+function stamp(t){const s=$('stamp');if(!t){s.classList.remove('on');return}s.innerHTML=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on');chime(220,.15)}
+function card(a,b,c){const e=$('card');if(!a&&!b){e.classList.remove('on');return}e.innerHTML='<div class="a">'+(a||'')+'</div><div class="b">'+(b||'')+'</div><div class="c">'+(c||'')+'</div>';e.classList.add('on')}
+function phone(from,msgs,time){const p=$('phone');if(!from){p.classList.remove('on');return}p.innerHTML='<div class="hd">'+from+'</div><div class="tm">'+(time||'')+'</div><div id="pm"></div>';p.classList.add('on')}
+async function phoneMsg(t,typing=1200){const pm=$('pm');if(!pm)return;const ty=document.createElement('div');ty.className='typing';ty.textContent='•••';pm.appendChild(ty);await sleep(typing);ty.remove();const m=document.createElement('div');m.className='msg';m.textContent=t;pm.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));chime(880,.12)}
+function cam(scale=1,x=0,y=0,dur=6){const c=$('cam');c.style.transition='transform '+dur+'s ease-in-out';c.style.transform='scale('+scale+') translate('+x+'%,'+y+'%)'}
+function camReset(){const c=$('cam');c.style.transition='none';c.style.transform='none'}
+async function narr(t){$('subs').innerHTML=t?'🎅 '+t:'';const t0=Date.now();const spoke=await say(t);const min=Math.max(2200,t.split(' ').length*330);const el=Date.now()-t0;if(el<min)await sleep(min-el);await sleep(350)}
+let AC=null;function chime(f=660,d=.2){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(.0001,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.18,AC.currentTime+.02);gn.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d+.3);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d+.35)}catch(e){}}
+function intro(){chime(392,.25);setTimeout(()=>chime(523,.25),180);setTimeout(()=>chime(659,.5),360)}
+function clearStage(){$('actors').innerHTML='';document.querySelectorAll('.bub,.heart').forEach(e=>e.remove());dateTag('');stamp('');phone();camReset();$('subs').innerHTML=''}
+
+// ================= AFLEVERINGEN =================
+const EPS=[
+{id:1,t:'Die andere Nander',d:'September 2024. Een café, een feestje en een jongen die liever niet mee naar binnen gaat. Niemand had kunnen voorspellen wat er daarna zou gebeuren.',col:'linear-gradient(135deg,#8a3a5a,#2a0f1d)',len:'± 3 min',
+ run:async()=>{
+  card('THE NANDER ARCHIVES','AFLEVERING 1','Die andere Nander');intro();await narr('Ho ho ho. Kom maar dichterbij zitten. Ik ga jullie een verhaal vertellen.');card();
+  // café
+  paint('cafe',3);place('s',{x:28,h:70});place('n',{x:115,h:72,flip:true});dateTag('13.09.2024 · CAFÉ DE TOREVEN');cam(1.05,0,0,14);
+  await narr('Het begon in september twintig vierentwintig, in Café De Toreven.');
+  walk('n',70,2.4,{flip:true});await narr('Daar verscheen een stille jongen. Hij was er alleen omdat zijn broer Tolle hem had meegesleurd.');
+  cls('n','shy');bubble('s','Hoi! Jij bent de broer van Tolle?',2800);await sleep(2600);bubble('n','Ja… ik doe dit normaal niet echt.',2800);await sleep(2400);
+  await narr('Sterre merkte al snel dat hij nogal introvert was. Misschien omdat ze zichzelf daarin herkende.');
+  // straat
+  clearStage();paint('street',5);place('s',{x:20,h:62});place('n',{x:32,h:64});dateTag('DIEZELFDE AVOND');
+  await narr('Ze fietsten samen naar het feest.');bubble('s','Kom je mee naar binnen?',2400);await sleep(2300);bubble('n','Nee, ik ga naar huis.',2200);await sleep(1600);
+  walk('n',-15,3,{flip:true});await narr('Hij weigerde. Wat, achteraf gezien, heel typisch Nander was.');
+  stamp('STATUS:<br>AT THE TIME CONSIDERED INSIGNIFICANT');await narr('En dat was het dan. Gewoon Tolle zijn broer.');stamp();
+  // tijdsprong
+  clearStage();card('','16 MAANDEN LATER…','');await sleep(2600);card();
+  // ceremonie
+  paint('cere',11);place('s',{x:25,h:66});place('n',{x:76,h:68,flip:true});dateTag('25.01.2026 · MASTENHOF 7');cam(1.04,0,0,16);
+  await narr('Januari twintig zesentwintig. Een cacaoceremonie.');
+  await narr('Tijdens de ceremonie merkte Sterre iets op. Die jongen… keek hij naar haar? Of beeldde ze het zich in?');
+  cls('n','shy');await sleep(800);walk('s',58,2.2);await sleep(2300);
+  bubble('s','Hoe gaat het met je?',2400);await sleep(2300);cls('n','shy',false);bubble('n','Euhm… met mij?',2200);await sleep(2300);bubble('s','Nee, die andere Nander. 😄',2800);await sleep(2600);
+  await narr('Ze praatten. Tot andere mensen hen steeds weer onderbraken.');
+  // telefoon 21:00
+  clearStage();paint('blur',2);phone('Nander','', '21:00');dateTag('EXACT 21:00');await sleep(700);
+  await phoneMsg('Hopelijk vond je het een beetje leuk vandaag. Super tof om ook jonge mensen te zien bij zo\'n activiteiten. Tolle en ik zijn vaak alleen');
+  await narr('Toen kreeg ze een berichtje. Om exact negen uur.');stamp('ACTUAL SIGNIFICANCE:<br>FIRST CONTACT ESTABLISHED');await sleep(2200);
+  // feestje
+  clearStage();paint('party',9);place('s',{x:40,h:66});place('n',{x:85,h:68,flip:true});dateTag('14.02.2026 · TOLLE WORDT 18');cls('s','jump');
+  await narr('Een paar weken later, op het verjaardagsfeestje van Tolle.');cls('s','jump',false);
+  await narr('Iedereen danste. Behalve hij. Hij stond aan de zijkant.');walk('s',70,1.6);await sleep(1700);bubble('s','Kom! Ik leer je de pasjes!',2400);await sleep(1500);
+  walk('s',35,2,{flip:false});walk('n',52,2,{flip:true});await sleep(2100);cls('s','jump');cls('n','jump');hearts(45,40,5);
+  await narr('Hij had eigenlijk niet echt een keuze.');
+  stamp('CASE STATUS:<br>SUBJECT PROBABLY OUT OF MY LEAGUE');await narr('Sterre dacht: hij is natuurlijk veel te knap voor mij. Ik beeld me dingen in.');cls('s','jump',false);cls('n','jump',false);stamp('LATER INVESTIGATION:<br>COMPLETELY INACCURATE');await sleep(2600);
+  // favoriete kleur
+  clearStage();paint('blur',4);phone('Nander','','zaterdag 21 februari · 13:27');dateTag('21.02.2026 · 13:27');await narr('Precies één week later. Zomaar. Zonder enige aanleiding.');
+  await phoneMsg('Wat is je favoriete kleur?',1600);await sleep(1600);
+  await narr('Eén simpele vraag. En toch zou alles daarna anders worden.');
+  clearStage();card('WORDT VERVOLGD','AFLEVERING 2','Officially not a date');await narr('Wordt vervolgd. Ho ho ho.');await sleep(800)}},
+{id:2,t:'Officially not a date',d:'Een lezing, een tafel die bijna valt, een pingpongtafel in de zon en een cake van vijf uur lang. Dan stelt iemand eindelijk de vraag.',col:'linear-gradient(135deg,#d97a2b,#5a2410)',len:'binnenkort',soon:true},
+{id:3,t:'Us now',d:'Een schooldans, een kamp, 11.000 kilometer en een surprise om zeven uur \'s ochtends. En dan, op een koude decemberavond, staat er iemand aan de deur…',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'binnenkort',soon:true}
+];
+
+async function play(ep){const my=++RUN;SKIP=[];clearStage();$('end').classList.remove('on');$('pl').classList.add('on');$('start').style.display='flex';
+ $('go').onclick=async()=>{$('start').style.display='none';try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  if('speechSynthesis' in window&&!MUTE){const u=new SpeechSynthesisUtterance(' ');speechSynthesis.speak(u)}
+  try{await ep.run()}catch(e){console.error(e)}if(my!==RUN)return;P.w[ep.id]=1;saveP();showEnd(ep)}}
+function showEnd(ep){const nx=EPS.find(e=>e.id===ep.id+1);const e=$('end');e.innerHTML='<div style="font:900 28px Impact;color:#e50914">NANDERFLIX</div><div>Aflevering '+ep.id+' bekeken ✔</div>'+(nx&&!nx.soon?'<button class="pbtn" id="nxe">▶ Volgende aflevering</button>':'<div style="color:#aaa;font-size:13px">'+(nx?'De volgende aflevering komt binnenkort…':'')+'</div>')+'<button class="sbtn" id="bk">Terug naar overzicht</button>';e.classList.add('on');
+ $('bk').onclick=closePl;if($('nxe'))$('nxe').onclick=()=>play(nx)}
+function closePl(){RUN++;if(SKIP)SKIP.forEach(f=>f());try{speechSynthesis.cancel()}catch(e){}$('pl').classList.remove('on');clearStage();card();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});home()}
+$('cl').onclick=closePl;
+$('sk').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}const s=SKIP;SKIP=[];s.forEach(f=>f())};
+$('mu').onclick=()=>{MUTE=!MUTE;$('mu').textContent=MUTE?'🔇':'🔊';if(MUTE)try{speechSynthesis.cancel()}catch(e){}};
+
+// ================= HOME =================
+function heroArt(c){const x=c.getContext('2d');c.width=800;c.height=1000;const gr=x.createLinearGradient(0,0,0,1000);gr.addColorStop(0,'#5a2a3a');gr.addColorStop(1,'#1a0a10');x.fillStyle=gr;x.fillRect(0,0,800,1000);for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.beginPath();x.arc(Math.random()*800,Math.random()*600,Math.random()*2.5,0,7);x.fill()}const r=x.createRadialGradient(400,520,0,400,520,420);r.addColorStop(0,'rgba(229,9,20,.45)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,800,1000)}
+function home(){const watched=EPS.filter(e=>P.w[e.id]).length;
+ $('home').innerHTML='<div class="logo">NANDERFLIX<small>Profiel: Nander</small></div><div class="hero"><canvas id="ha"></canvas><img src="'+IMG.s+'" style="left:22%"><img src="'+IMG.n+'" style="left:50%"><div class="shade"></div><div class="t">THE NANDER<br>ARCHIVES</div><div class="m">2026 · Animatieserie · Romantiek, Komedie · 98% match</div><div class="bt"><button class="pbtn" id="hp">▶ '+(watched?'Verder kijken':'Afspelen')+'</button><button class="sbtn" id="hi">ⓘ Info</button></div></div>'+
+ '<p class="desc">Een stille jongen. Een meisje dat hem aanspreekt. Een berichtje om exact 21:00. Een animatieserie gebaseerd op ware gebeurtenissen, verteld door de kerstman zelf.</p>'+
+ '<h4>Seizoen 1</h4><div class="row">'+EPS.map(e=>'<button class="ep'+(e.soon?' lock':'')+'" data-e="'+e.id+'" style="background:'+e.col+'"><i>AFL. '+e.id+' · '+e.len+'</i><b>'+e.t+'</b>'+(e.soon?'<span class="lk">🔒</span>':'')+(P.w[e.id]?'<div class="pb" style="width:100%"></div>':'')+'</button>').join('')+'</div>'+
+ EPS.map(e=>'<p class="desc"><b style="color:#fff">'+e.id+'. '+e.t+'</b><br>'+e.d+'</p>').join('');
+ heroArt($('ha'));
+ const first=EPS.find(e=>!P.w[e.id]&&!e.soon)||EPS[0];$('hp').onclick=()=>play(first);$('hi').onclick=()=>toast('Gebaseerd op The Nander Archives, versie 1.0');
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=EPS.find(q=>q.id==b.dataset.e);if(e.soon)return toast('Deze aflevering komt binnenkort 👀');play(e)})}
+home();
+</script></body></html>
