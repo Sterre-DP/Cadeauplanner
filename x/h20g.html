@@ -69,6 +69,19 @@ input[type=text],input[type=number],select{width:100%;font:15px Arial;padding:10
 .tm .tb h4{margin:14px 0 4px;font-size:13px;color:#111827}
 .tm .tf{padding:12px 16px;border-top:1px solid #e5e7eb}
 .tm .tf button{width:100%;padding:12px;border:0;border-radius:4px;background:#2b3a55;color:#fff;font:700 14px Arial}
+.hud2{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin:8px 2px}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0;touch-action:manipulation}
+.hole{position:relative;height:96px;overflow:hidden;border-radius:10px;background:linear-gradient(#0d2614,#06120a)}
+.hole .chim{position:absolute;left:18%;right:18%;bottom:0;height:34px;background:repeating-linear-gradient(0deg,#7a2f22 0 10px,#5a1f15 10px 12px),#7a2f22;border-top:6px solid #ddd;border-radius:4px 4px 0 0;z-index:2}
+.hole .pop{position:absolute;left:0;right:0;bottom:-60px;text-align:center;font-size:46px;transition:bottom .12s;z-index:1}
+.hole.up .pop{bottom:26px}.hole.hit .pop{transform:scale(1.3) rotate(-20deg)}
+.pipes{display:grid;grid-template-columns:26px repeat(5,1fr) 26px;gap:3px;align-items:center;margin:12px 0}
+.pipes .side{font-size:20px;text-align:center}.pt{aspect-ratio:1;cursor:pointer;transition:transform .12s}.pt:active{transform:scale(.92)}.pt svg{width:100%;height:100%;display:block}
+.pipes.win{filter:drop-shadow(0 0 12px #7CFC00)}
+.sn,.bs{display:block;margin:6px auto;border:2px solid #2f6b2f;border-radius:8px;touch-action:none}
+.arr{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin-top:8px}
+.arr button{height:52px;border-radius:10px;border:2px solid #2f6b2f;background:#0d2614;color:#7CFC00;font-size:20px}
+.hpbar{height:12px;border:2px solid #7CFC00;border-radius:6px;overflow:hidden;margin:4px 0 6px}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d4d,#ffb84d);transition:width .15s}
 </style></head><body>
 <div class="gov" id="gov"></div>
 <div class="tm" id="tmd"><div class="bx"><div class="th"><span>Algemene voorwaarden<br><small id="pg">Pagina 1 van 847</small></span><span id="tx" style="font-size:22px;cursor:pointer">✕</span></div><div class="tb" id="tbd"></div><div class="tf"><button id="tok">Ik heb alles gelezen (echt waar)</button></div></div></div>
@@ -125,38 +138,85 @@ function terms(){const m=$('tmd'),b=$('tbd');b.innerHTML=TERMS.map(t=>'<h4>'+t[0
 const HK=$('hk'),HI=$('hki');let T=0,timer=null;
 function hacked(){document.body.classList.remove('g1');document.body.classList.add('g2');buzz([100,50,100,50,300]);
  setTimeout(()=>{document.body.classList.remove('g2');st.p=3;st.m=0;save();HK.classList.add('on');intro()},1600)}
-function startClock(){if(timer)return;if(!st.end)st.end=Date.now()+8*60*1000;save();timer=setInterval(tick,250);tick()}
+function startClock(){if(timer)return;if(!st.end)st.end=Date.now()+12*60*1000;save();timer=setInterval(tick,250);tick()}
 function tick(){const ms=st.end-Date.now();const c=document.getElementById('clk');if(ms<=0){clearInterval(timer);timer=null;return boom()}if(c){const s=Math.ceil(ms/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}}
-function boom(){HI.innerHTML='<div class="grinch">😈</div><h3>TE LAAT.</h3><p>De Grinch heeft kerst gestolen…</p><p>…grapje. Hij is gewoon even koffie gaan halen. Je krijgt nog 8 minuten.</p><button class="gb" id="rt">&gt; OPNIEUW PROBEREN</button>';$('rt').onclick=()=>{st.end=Date.now()+8*60*1000;save();startClock();mission()}}
-function hdr(){return '<div class="bar"><span>GRINCH-OS v6.6.6</span><span>MISSIE '+(st.m+1)+'/3</span></div><div class="clock" id="clk">08:00</div><div class="bar" style="justify-content:center;opacity:.7">tot kerst definitief geannuleerd wordt</div>'}
+function boom(){HI.innerHTML='<div class="grinch">😈</div><h3>TE LAAT.</h3><p>De Grinch heeft kerst gestolen…</p><p>…grapje. Hij is gewoon even koffie gaan halen. Je krijgt nog 12 minuten.</p><button class="gb" id="rt">&gt; OPNIEUW PROBEREN</button>';$('rt').onclick=()=>{st.end=Date.now()+12*60*1000;save();startClock();mission()}}
+function hdr(){return '<div class="bar"><span>GRINCH-OS v6.6.6</span><span>MISSIE '+(st.m+1)+'/4</span></div><div class="clock" id="clk">12:00</div><div class="bar" style="justify-content:center;opacity:.7">tot kerst definitief geannuleerd wordt</div>'}
 function type(el,txt,cb){let i=0;el.innerHTML='';const iv=setInterval(()=>{el.innerHTML=txt.slice(0,++i).replace(/\n/g,'<br>')+'<span class="cur">█</span>';if(i>=txt.length){clearInterval(iv);el.innerHTML=el.innerHTML.replace('<span class="cur">█</span>','');cb&&cb()}},18)}
 function intro(){HI.innerHTML='<div class="grinch">😈</div><div class="term" id="tt"></div>';
- type($('tt'),'> VERBINDING OVERGENOMEN\n> GEBRUIKER: '+NAME.toUpperCase()+'\n\nHA. HA. HA.\nIk ben de Grinch en ik heb dit systeem gehackt.\nAlle cadeaus van 2026 worden binnen 8 minuten gewist.\n\nTenzij jij mijn 3 beveiligingen kraakt.\nWat je niet gaat lukken.\n',()=>{HI.insertAdjacentHTML('beforeend','<button class="gb" id="go">&gt; HET SYSTEEM REDDEN</button>');$('go').onclick=()=>{startClock();mission()}})}
-function mission(){[m1,m2,m3][st.m]()}
-function next(){st.m++;save();buzz([40,30,80]);if(st.m>=3)return won();HI.innerHTML=hdr()+'<h3 class="ok">✔ BEVEILIGING '+st.m+' GEKRAAKT</h3><p>De Grinch is boos. "Geluk," moppert hij. "De volgende krijg je nooit."</p><button class="gb" id="hnx">&gt; VOLGENDE</button>';$('hnx').onclick=mission;tick()}
-// M1: mastermind met kerstsymbolen
-function m1(){const S=['🎄','🎁','⛄','⭐','🦌','🔔'];let code=st.code||(st.code=Array.from({length:4},()=>S[Math.floor(Math.random()*6)]),save(),st.code);let cur=[],hist=[];const MAX=10;
- const r=()=>{HI.innerHTML=hdr()+'<h3>BEVEILIGING 1 · HET WACHTWOORD</h3><p>Het wachtwoord bestaat uit 4 symbolen (een symbool kan meerdere keren voorkomen). Na elke poging zie je:<br>🟢 = juist symbool op de juiste plek<br>🟡 = juist symbool, verkeerde plek</p><div class="slots">'+[0,1,2,3].map(i=>'<span>'+(cur[i]||'')+'</span>').join('')+'</div><div class="mm">'+S.map(s=>'<button data-s="'+s+'">'+s+'</button>').join('')+'<button data-x="1" style="font-size:18px;color:#7CFC00">⌫</button><button data-ok="1" style="font-size:16px;color:#7CFC00">OK</button></div><p style="font-size:12px;opacity:.8">Pogingen: '+hist.length+'/'+MAX+'</p>'+hist.slice().reverse().map(h=>'<div class="guess">'+h.g.join('')+'<span class="fb">'+'🟢'.repeat(h.a)+'🟡'.repeat(h.b)+(h.a+h.b?'':'—')+'</span></div>').join('');tick();
-  HI.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(cur.length<4){cur.push(b.dataset.s);buzz(10);r()}});
-  HI.querySelector('[data-x]').onclick=()=>{cur.pop();r()};
-  HI.querySelector('[data-ok]').onclick=()=>{if(cur.length<4)return shake(HI.querySelector('.slots'));let a=0,b=0;const cr=[],gr=[];cur.forEach((s,i)=>{if(s===code[i])a++;else{cr.push(code[i]);gr.push(s)}});gr.forEach(s=>{const k=cr.indexOf(s);if(k>=0){b++;cr.splice(k,1)}});hist.push({g:cur,a,b});cur=[];
-   if(a===4)return next();if(hist.length>=MAX){HI.insertAdjacentHTML('beforeend','');st.code=null;save();HI.innerHTML=hdr()+'<h3>✖ TOEGANG GEWEIGERD</h3><p>De Grinch heeft het wachtwoord veranderd. Probeer opnieuw.</p><button class="gb" id="rt">&gt; OPNIEUW</button>';$('rt').onclick=m1;return}r()}};r()}
-// M2: kabels (stroop)
-function m2(){const C=[['ROOD','#ff3b3b'],['GROEN','#3bff6a'],['BLAUW','#3b8bff'],['GEEL','#ffe23b'],['ROZE','#ff5fd2']];
- let L=C.map((c,i)=>({w:c[0],col:C[(i+2)%5][1]})).sort(()=>Math.random()-.5);
- let R=C.map((c,i)=>({w:C[(i+3)%5][0],col:c[1]})).sort(()=>Math.random()-.5);let sel=null,done=0,err=0;
- const r=()=>{HI.innerHTML=hdr()+'<h3>BEVEILIGING 2 · DE KABELS</h3><p>Verbind elke kabel links met de <b>kleur</b> rechts die het <b>woord</b> links zegt. Niet de kleur van de letters! Kijk goed: rechts staat ook een vals woord.</p><p style="font-size:12px;opacity:.8">Fouten: '+err+'/3</p><div class="wires">'+L.map((l,i)=>'<div class="l'+(l.d?' done':'')+(sel===i?' sel':'')+'" data-l="'+i+'" style="color:'+l.col+'">'+l.w+'</div><div style="display:grid;place-items:center">'+(l.d?'━━':'')+'</div><div class="r'+(R[i].d?' done':'')+'" data-r="'+i+'" style="background:'+R[i].col+';color:#000">'+R[i].w+'</div>').join('')+'</div>';tick();
-  HI.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(L[i].d)return;sel=i;buzz(10);r()});
-  HI.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(sel==null)return;const j=+b.dataset.r;if(R[j].d)return;const want=C.find(c=>c[0]===L[sel].w)[1];
-   if(R[j].col===want){L[sel].d=1;R[j].d=1;sel=null;done++;buzz(30);if(done===5)return next();r()}else{err++;sel=null;if(err>=3){HI.innerHTML=hdr()+'<h3>✖ KORTSLUITING</h3><p>Zzzzt. 3 foute kabels. De Grinch lacht je uit. Opnieuw.</p><button class="gb" id="rt">&gt; OPNIEUW</button>';$('rt').onclick=m2;buzz(300);return}r();shake(HI.querySelector('.wires'))}})};r()}
-// M3: firewall
-function m3(){const NEED=25;let n=0,run=false,tm=[];
- HI.innerHTML=hdr()+'<h3>BEVEILIGING 3 · DE FIREWALL</h3><p>Grinch-virussen 🦠 vallen het systeem aan. Tik er '+NEED+' weg. Raak je een cadeau 🎁, dan gaan er 3 virussen bij. Ze worden steeds sneller.</p><p id="sc" style="font-size:16px">🦠 0/'+NEED+'</p><div class="fw" id="fw"><button class="gb" id="sb" style="width:60%;margin:40% 20% 0">&gt; START</button></div>';tick();
- const fw=$('fw');$('sb').onclick=()=>{fw.innerHTML='';run=true;spawn()};
- function spawn(){if(!run)return;const gift=Math.random()<.3,e=document.createElement('div');e.className='o';e.textContent=gift?'🎁':'🦠';e.style.left=(10+Math.random()*80)+'%';e.style.top=(10+Math.random()*80)+'%';fw.appendChild(e);
-  const speed=Math.max(550,1150-n*25);const life=setTimeout(()=>e.remove(),speed);
-  e.onpointerdown=ev=>{ev.preventDefault();clearTimeout(life);e.remove();if(gift){n=Math.max(0,n-3);buzz(200);shake(fw)}else{n++;buzz(15)}$('sc').textContent='🦠 '+n+'/'+NEED;if(n>=NEED){run=false;tm.forEach(clearTimeout);next()}};
-  tm.push(setTimeout(spawn,Math.max(260,520-n*10)))}}
+ type($('tt'),'> VERBINDING OVERGENOMEN\n> GEBRUIKER: '+NAME.toUpperCase()+'\n\nHA. HA. HA.\nIk ben de Grinch en ik heb dit systeem gehackt.\nAlle cadeaus van 2026 worden binnen 12 minuten gewist.\n\nTenzij jij mijn 4 beveiligingen kraakt.\nWat je niet gaat lukken.\n',()=>{HI.insertAdjacentHTML('beforeend','<button class="gb" id="go">&gt; HET SYSTEEM REDDEN</button>');$('go').onclick=()=>{startClock();mission()}})}
+function mission(){[m1,m2,m3,m4][st.m]()}
+function next(){st.m++;save();buzz([40,30,80]);if(st.m>=4)return won();HI.innerHTML=hdr()+'<h3 class="ok">✔ BEVEILIGING '+st.m+' GEKRAAKT</h3><p>De Grinch is boos. "Geluk," moppert hij. "De volgende krijg je nooit."</p><button class="gb" id="hnx">&gt; VOLGENDE</button>';$('hnx').onclick=mission;tick()}
+// M1: whack-a-grinch
+function m1(){const NEED=15,TIME=30;let n=0,t=TIME,run=false,tm=[];
+ HI.innerHTML=hdr()+'<h3>BEVEILIGING 1 · MEP DE GRINCH</h3><p>De Grinch kruipt uit de schouwen. Mep hem '+NEED+' keer binnen '+TIME+' seconden. Raak de kerstman 🎅 niet: dat kost je 2 punten!</p><div class="hud2"><span id="sc">😈 0/'+NEED+'</span><span id="tl">⏱ '+TIME+'</span></div><div class="holes" id="ho">'+Array.from({length:9},(_,i)=>'<div class="hole" data-i="'+i+'"><div class="pop"></div><div class="chim"></div></div>').join('')+'</div><button class="gb" id="sb">&gt; START</button>';tick();
+ const H=[...HI.querySelectorAll('.hole')];
+ H.forEach(h=>h.onpointerdown=e=>{e.preventDefault();if(!run)return;const p=h.querySelector('.pop');if(!h.classList.contains('up'))return;const who=p.dataset.w;h.classList.remove('up');h.classList.add('hit');setTimeout(()=>h.classList.remove('hit'),250);if(who==='g'){n++;buzz(20)}else{n=Math.max(0,n-2);buzz(200);shake($('ho'))}$('sc').textContent='😈 '+n+'/'+NEED;if(n>=NEED){end(true)}});
+ function pop(){if(!run)return;const free=H.filter(h=>!h.classList.contains('up'));if(free.length){const h=free[Math.floor(Math.random()*free.length)],p=h.querySelector('.pop'),santa=Math.random()<.22;p.textContent=santa?'🎅':'😈';p.dataset.w=santa?'s':'g';h.classList.add('up');const life=Math.max(520,950-n*25);tm.push(setTimeout(()=>h.classList.remove('up'),life))}tm.push(setTimeout(pop,Math.max(330,620-n*15)))}
+ function end(ok){run=false;tm.forEach(clearTimeout);H.forEach(h=>h.classList.remove('up'));if(ok)return next();HI.insertAdjacentHTML('beforeend','');$('sb').style.display='block';$('sb').textContent='> NOG EENS';$('sc').textContent='Te traag! 😈 lacht je uit.'}
+ $('sb').onclick=()=>{$('sb').style.display='none';n=0;t=TIME;run=true;$('sc').textContent='😈 0/'+NEED;pop();const iv=setInterval(()=>{if(!run||!$('tl')){clearInterval(iv);return}t--;$('tl').textContent='⏱ '+t;if(t<=0){clearInterval(iv);end(false)}},1000);tm.push(iv)}}
+// M2: stroomkabels draaien
+function m2(){const N=5,R=s=>((s<<1)|(s>>3))&15;let g;
+ function gen(){const inR=Math.floor(Math.random()*N),outR=Math.floor(Math.random()*N);let path=null;
+  const dfs=(x,y,seen,p)=>{if(path)return;p.push([x,y]);if(x===N-1&&y===outR&&p.length>=N+2){path=p.slice();return}const d=[[1,0],[0,1],[0,-1],[-1,0]].sort(()=>Math.random()-.5);for(const[dx,dy]of d){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N||seen.has(nx+','+ny))continue;seen.add(nx+','+ny);dfs(nx,ny,seen,p);if(path)return;seen.delete(nx+','+ny)}p.pop()};
+  dfs(0,inR,new Set(['0,'+inR]),[]);
+  const B={N:1,E:2,S:4,W:8};const dirOf=(a,b)=>b[0]>a[0]?'E':b[0]<a[0]?'W':b[1]>a[1]?'S':'N';const opp={N:'S',S:'N',E:'W',W:'E'};
+  g=Array.from({length:N},()=>Array.from({length:N},()=>({m:Math.random()<.5?5:3})));
+  path.forEach((c,i)=>{let m=0;const prev=i?dirOf(c,path[i-1]):'W',nx=i<path.length-1?dirOf(c,path[i+1]):'E';m=B[prev]|B[nx];g[c[1]][c[0]].m=m});
+  for(const row of g)for(const c of row){c.sol=c.m;const k=1+Math.floor(Math.random()*3);for(let i=0;i<k;i++)c.m=R(c.m)}
+  return{inR,outR}}
+ const{inR,outR}=gen();let moves=0;
+ function powered(){const on=new Set();const q=[];if(g[inR][0].m&8){q.push([0,inR]);on.add('0,'+inR)}const D=[[1,0,2,8],[-1,0,8,2],[0,1,4,1],[0,-1,1,4]];
+  while(q.length){const[x,y]=q.shift();for(const[dx,dy,a,b]of D){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N)continue;if((g[y][x].m&a)&&(g[ny][nx].m&b)&&!on.has(nx+','+ny)){on.add(nx+','+ny);q.push([nx,ny])}}}return on}
+ function tileSVG(m,lit){const c=lit?'#b6ff7a':'#2f6b2f',w=lit?9:7;let s='<svg viewBox="0 0 60 60"><rect x="1" y="1" width="58" height="58" rx="6" fill="#0d2614" stroke="#1a3d20"/>';const L={1:'30,30 30,0',2:'30,30 60,30',4:'30,30 30,60',8:'30,30 0,30'};for(const k of[1,2,4,8])if(m&k)s+='<polyline points="'+L[k]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(lit?' filter="url(#gl)"':'')+'/>';s+='<circle cx="30" cy="30" r="'+(lit?7:5)+'" fill="'+c+'"/></svg>';return s}
+ function r(){const on=powered();const done=on.has((N-1)+','+outR)&&(g[outR][N-1].m&2);
+  HI.innerHTML=hdr()+'<h3>BEVEILIGING 2 · DE STROOM</h3><p>De Grinch heeft de stroom van de kerstboom afgesneden. Tik op de stukjes kabel om ze te draaien, tot de stroom van ⚡ tot 🎄 loopt.</p><svg width="0" height="0"><filter id="gl"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><div class="pipes">'+g.map((row,y)=>'<div class="side">'+(y===inR?'⚡':'')+'</div>'+row.map((c,x)=>'<div class="pt" data-x="'+x+'" data-y="'+y+'">'+tileSVG(c.m,on.has(x+','+y))+'</div>').join('')+'<div class="side">'+(y===outR?'🎄':'')+'</div>').join('')+'</div><p style="font-size:12px;opacity:.8;text-align:center">Draaibewegingen: '+moves+'</p>';tick();
+  if(done){buzz([40,30,80]);HI.querySelector('.pipes').classList.add('win');setTimeout(next,1200);return}
+  HI.querySelectorAll('.pt').forEach(t=>t.onclick=()=>{const c=g[+t.dataset.y][+t.dataset.x];c.m=R(c.m);moves++;buzz(10);r()})}
+ r()}
+// M3: hack-slang
+function m3(){const N=14,NEED=10;let snake,dir,nd,food,n,iv,run=false;
+ HI.innerHTML=hdr()+'<h3>BEVEILIGING 3 · DE HACK-SLANG</h3><p>Stuur de kerstslinger door het systeem en eet '+NEED+' datapakjes 🎁. Raak de muur of jezelf niet! Swipe over het scherm of gebruik de pijltjes.</p><div class="hud2"><span id="sc">🎁 0/'+NEED+'</span><span id="lv"></span></div><canvas id="sn" class="sn"></canvas><div class="arr"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button class="gb" id="sb" style="margin:0;padding:6px">START</button><button data-d="r">▶</button><span></span><button data-d="d">▼</button><span></span></div>';tick();
+ const cv=$('sn'),W=Math.min(HI.clientWidth-8,340),T=Math.floor(W/N),d=devicePixelRatio||1;cv.width=T*N*d;cv.height=T*N*d;cv.style.width=T*N+'px';cv.style.height=T*N+'px';const x=cv.getContext('2d');x.scale(d,d);
+ const place=()=>{do{food=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(snake.some(s=>s[0]===food[0]&&s[1]===food[1]))};
+ function reset(){snake=[[5,7],[4,7],[3,7]];dir=[1,0];nd=[1,0];n=0;place();$('sc').textContent='🎁 0/'+NEED;draw()}
+ function draw(){x.fillStyle='#06120a';x.fillRect(0,0,N*T,N*T);x.strokeStyle='#0f2a16';for(let i=0;i<=N;i++){x.beginPath();x.moveTo(i*T,0);x.lineTo(i*T,N*T);x.moveTo(0,i*T);x.lineTo(N*T,i*T);x.stroke()}
+  x.font=(T*.85)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText('🎁',food[0]*T+T/2,food[1]*T+T/2+1);
+  const C=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'];snake.forEach((s,i)=>{x.fillStyle=i?C[i%4]:'#b6ff7a';x.shadowColor=x.fillStyle;x.shadowBlur=i?6:12;x.beginPath();x.arc(s[0]*T+T/2,s[1]*T+T/2,T*(i?.38:.45),0,7);x.fill()});x.shadowBlur=0}
+ function step(){if(!cv.isConnected){clearInterval(iv);run=false;return}dir=nd;const h=[snake[0][0]+dir[0],snake[0][1]+dir[1]];
+  if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||snake.some(s=>s[0]===h[0]&&s[1]===h[1])){clearInterval(iv);run=false;buzz(300);shake(cv);$('sc').textContent='💥 Crash! Opnieuw.';$('sb').textContent='OPNIEUW';$('sb').disabled=false;return}
+  snake.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){n++;buzz(25);$('sc').textContent='🎁 '+n+'/'+NEED;if(n>=NEED){clearInterval(iv);run=false;draw();return setTimeout(next,500)}place();clearInterval(iv);iv=setInterval(step,Math.max(105,200-n*9))}else snake.pop();draw()}
+ const turn=k=>{const v={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[k];if(v[0]===-dir[0]&&v[1]===-dir[1])return;nd=v};
+ HI.querySelectorAll('[data-d]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();turn(b.dataset.d)});
+ let sx,sy;cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});cv.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+ cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+ window.onkeydown=e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(k&&run){e.preventDefault();turn(k)}};
+ reset();$('sb').onclick=()=>{if(run)return;reset();run=true;$('sb').disabled=true;iv=setInterval(step,200)}}
+// M4: eindbaas
+function m4(){const HP=25;
+ HI.innerHTML=hdr()+'<h3>EINDBAAS · DE GRINCH ZELF</h3><p>Sleep je kerstboom heen en weer. Hij schiet vanzelf sterretjes ✨. Ontwijk de sneeuwballen ❄️. Je hebt 3 levens.</p><div class="hud2"><span id="lv">❤️❤️❤️</span><span id="hp"></span></div><div class="hpbar"><i id="hb"></i></div><canvas id="bs" class="bs"></canvas><button class="gb" id="sb">&gt; VECHT!</button>';tick();
+ const cv=$('bs'),W=Math.min(HI.clientWidth-8,360),H=Math.round(W*1.25),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);
+ let px=W/2,hp=HP,lives=3,shots=[],balls=[],gx=W/2,t0=0,lastShot=0,lastBall=0,run=false,raf,inv=0,stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.3]);
+ const upd=()=>{$('hb').style.width=(hp/HP*100)+'%';$('lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)};upd();
+ const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(20,Math.min(W-20,e.clientX-r.left))};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mv(e)});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
+ function frame(ts){if(!run||!cv.isConnected){run=false;return}if(!t0)t0=ts;const t=(ts-t0)/1000;
+  gx=W/2+Math.sin(t*1.3)*(W*.36)+Math.sin(t*3.1)*20;const gy=60+Math.sin(t*2)*10;
+  if(ts-lastShot>300){shots.push([px,H-60]);lastShot=ts}
+  const rate=Math.max(380,900-(HP-hp)*22);if(ts-lastBall>rate){balls.push([gx,gy+20,(px-gx)/90+(Math.random()-.5)*1.2,2.2+Math.random()*1.5+(HP-hp)*.06]);lastBall=ts}
+  shots=shots.filter(s=>{s[1]-=7;if(Math.hypot(s[0]-gx,s[1]-gy)<30){hp--;buzz(10);upd();return false}return s[1]>-10});
+  balls=balls.filter(b=>{b[0]+=b[2];b[1]+=b[3];if(ts>inv&&Math.hypot(b[0]-px,b[1]-(H-40))<24){lives--;inv=ts+1200;buzz(250);upd();shake(cv);if(lives<=0){run=false;return false}return false}return b[1]<H+20});
+  // tekenen
+  x.fillStyle='#06120a';x.fillRect(0,0,W,H);x.fillStyle='#b6ff7a55';stars.forEach(s=>{x.fillRect(s[0],(s[1]+t*20*s[2])%H,s[2],s[2])});
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';
+  x.font='52px serif';x.save();x.shadowColor='#7CFC00';x.shadowBlur=18;x.fillText('😈',gx,gy);x.restore();
+  x.font='18px serif';shots.forEach(s=>x.fillText('✨',s[0],s[1]));x.font='22px serif';balls.forEach(b=>x.fillText('❄️',b[0],b[1]));
+  x.globalAlpha=ts<inv&&Math.floor(ts/100)%2?0.3:1;x.font='40px serif';x.fillText('🎄',px,H-40);x.globalAlpha=1;
+  if(hp<=0){run=false;cancelAnimationFrame(raf);buzz([100,50,100,50,300]);return setTimeout(next,600)}
+  if(!run){$('sb').style.display='block';$('sb').textContent='> NOG EENS';x.fillStyle='#ff4d4d';x.font='bold 26px Courier New';x.fillText('GAME OVER',W/2,H/2);return}
+  raf=requestAnimationFrame(frame)}
+ $('sb').onclick=()=>{$('sb').style.display='none';hp=HP;lives=3;shots=[];balls=[];t0=0;inv=0;upd();run=true;raf=requestAnimationFrame(frame)};
+ x.fillStyle='#06120a';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.font='52px serif';x.fillText('😈',W/2,70);x.font='40px serif';x.fillText('🎄',W/2,H-40)}
 function won(){clearInterval(timer);timer=null;HI.innerHTML='<div class="grinch">😭</div><div class="term" id="tt"></div>';
  type($('tt'),'> FIREWALL HERSTELD\n> GRINCH VERWIJDERD\n\nNEEEEEE…\nHoe kan iemand zo slim zijn?!\nIk ga terug naar mijn berg.\nVrolijk kerstfeest. Bah.\n',()=>{setTimeout(()=>{HK.classList.remove('on');st.p=4;save();final()},900)})}
 function final(){confetti();setTimeout(confetti,800);buzz([80,50,80,50,200]);document.body.style.background='#0b1f15';
