@@ -84,9 +84,8 @@ h4{margin:0 16px 8px;font-size:17px}
 <div class="home" id="home"></div>
 <div class="pl" id="pl"><div class="stage" id="stage"><div class="cam" id="cam"><canvas id="bg" width="1600" height="900"></canvas><div id="actors"></div></div><div class="date" id="date"></div><div class="stamp" id="stamp"></div><div class="phone" id="phone"></div><div class="card" id="card"></div><div class="subs" id="subs"></div><div class="ui"><button id="mu" title="Geluid">🔊</button><button id="sk" title="Volgende scène">⏭</button><button id="cl" title="Sluiten">✕</button></div><div class="end" id="end"></div><div class="start" id="start"><button id="go">▶ Afspelen</button></div></div><div class="rot">🔄 Draai je gsm voor beeldvullend</div></div>
 <div class="toast" id="toast"></div>
-<script>window.IMG23={};</script><script src="n23s.js?v=1"></script><script src="n23n.js?v=1"></script>
 <script>
-const IMG=window.IMG23;
+const IMG={s:'n23-sterre.png',n:'n23-nander.png'};
 const $=id=>document.getElementById(id);
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
 let P={w:{}};try{P=JSON.parse(localStorage.getItem('nflix'))||P}catch(e){}
