@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1f15"><meta name="robots" content="noindex">
+<title>Ontsnap op kerstochtend 🗝️</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html{background:#0b1f15}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 70%) no-repeat;color:#fff;font-family:Georgia,'Times New Roman',serif;text-align:center;overflow:hidden;touch-action:none}
+main{max-width:460px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;font:12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#f2c14e;padding:0 4px 6px}
+.stage{position:relative}
+canvas{display:block;border-radius:10px;box-shadow:0 10px 28px #000a;border:3px solid #4a2f1c;background:#000}
+.dlg{position:absolute;left:8px;right:8px;bottom:8px;background:#fffaf0;color:#3a2414;border:3px double #4a2f1c;border-radius:12px;padding:12px 14px 26px;font-size:16px;line-height:1.4;text-align:left;display:none;box-shadow:0 6px 18px #000a;max-height:70%;overflow:auto}
+.dlg.on{display:block}
+.dlg .who{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#b8203a;margin-bottom:4px}
+.dlg .nx{position:absolute;right:12px;bottom:6px;font:12px ui-monospace,Menlo,monospace;color:#b8203a;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.inv{display:flex;gap:6px;margin:8px 0 6px;min-height:50px;flex-wrap:wrap;justify-content:center}
+.slot{width:46px;height:46px;border-radius:10px;background:#ffffff14;border:2px solid #ffffff33;display:grid;place-items:center;font-size:24px;cursor:pointer;position:relative}
+.slot.sel{border-color:#f2c14e;background:#f2c14e33;transform:translateY(-3px)}
+.slot.empty{opacity:.35}
+.hint{font-size:12px;opacity:.8;min-height:16px;font-style:italic}
+.ctl{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:380px;margin-top:6px}
+.pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
+.pad button,.abtn{border:0;border-radius:14px;background:#fffaf0;color:#4a2f1c;font-size:24px;box-shadow:0 4px 0 #c9b99a;touch-action:none}
+.pad button:active,.pad button.dn,.abtn:active{transform:translateY(3px);box-shadow:0 1px 0 #c9b99a}
+.abtn{width:96px;height:96px;border-radius:50%;background:#f2c14e;color:#3a2414;font:700 17px Georgia,serif;box-shadow:0 6px 0 #a8741a;line-height:1.1}
+.ov{position:fixed;inset:0;background:#0b1f15ee;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.on{display:flex}
+.card{background:#fffaf0;color:#3a2414;border:3px double #4a2f1c;border-radius:16px;padding:20px 16px;max-width:360px;width:100%;text-align:center;box-shadow:0 14px 30px #000b}
+.card h2{margin:0 0 6px;font-size:22px}
+.card p{margin:6px 0;font-size:15px}
+.wheels{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.wh{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wh button{width:52px;height:36px;border:0;border-radius:8px;background:#4a2f1c;color:#fff;font-size:18px}
+.wh .v{width:52px;height:58px;border-radius:10px;background:#1d1d1d;color:#f2c14e;font:700 32px ui-monospace,Menlo,monospace;display:grid;place-items:center;box-shadow:inset 0 0 10px #000}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.b{border:0;border-radius:99px;padding:11px 22px;font:700 16px Georgia,serif;background:#f2c14e;color:#3a2414;box-shadow:0 4px 0 #a8741a;cursor:pointer}
+.b.g{background:#e9dfcc;box-shadow:0 4px 0 #b9ab90}
+.balls{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.ball{width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:inset -6px -8px 12px #0006,0 4px 10px #0005;cursor:pointer}
+.ball:active{transform:scale(.92)}
+.seq{min-height:30px;display:flex;gap:6px;justify-content:center}
+.seq i{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 4px #0005}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.big{font-size:64px;margin:6px 0}
+.small{font-size:12px;opacity:.7}
+.lnk{background:none;border:0;color:#fff9;text-decoration:underline;font-size:12px;margin-top:6px}
+</style></head><body><main>
+<div class="top"><span id="rn">SLAAPKAMER</span><span id="tm">⏱ 00:00</span></div>
+<div class="stage"><canvas id="cv"></canvas><div class="dlg" id="dlg"><div class="who" id="who"></div><div id="dt"></div><div class="nx">tik ▸</div></div></div>
+<div class="inv" id="inv"></div>
+<div class="hint" id="ht">Tik op een voorwerp in je zak om het te selecteren. Tik daarna op een ander om ze te combineren.</div>
+<div class="ctl">
+ <div class="pad"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><span></span><button data-d="r">▶</button><span></span><button data-d="d">▼</button><span></span></div>
+ <button class="abtn" id="ab">Bekijk<br>✋</button>
+</div>
+</main>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<script>
+// ===================== PAS HIER AAN =====================
+const PRIZE='Je bent ontsnapt! 🏆<br><br>Je prijs: een hele avond verwend worden.<br>Jij kiest het eten, de film en hoeveel knuffels.';
+const CODES={slaap:'231',koelkast:'TOFU',kluis:'1009',ballen:['r','g','b','o']};
+// ========================================================
+const W=9,H=11,cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let T=40;
+function size(){const maxW=Math.min(innerWidth-20,440),maxH=innerHeight-300;T=Math.floor(Math.min(maxW/W,maxH/H));const d=devicePixelRatio||1;cv.width=W*T*d;cv.height=H*T*d;cv.style.width=W*T+'px';cv.style.height=H*T+'px';cx.setTransform(d,0,0,d,0,0);draw()}
+// Kamers: # muur, . vloer, = tapijt, letters a-z deur
+const ROOMS={
+ slaap:{name:'Slaapkamer',floor:'#7a5a3f',floor2:'#6f5139',wall:'#3e5c4a',map:[
+ '#########','#.......#','#.......#','#==.....#','#==.....#','#.......#','#.......#','#.......#','#.......#','#.......#','####a####']},
+ gang:{name:'Gang',floor:'#8c7b67',floor2:'#82715e',wall:'#5a3d3d',map:[
+ '####b####','#.......#','#.......#','#.......#','c.......d','#.......#','#.......#','#.......#','#.......#','#.......#','#########']},
+ keuken:{name:'Keuken',floor:'#d9d2c3',floor2:'#c9c0ae',wall:'#4f6b7a',map:[
+ '#########','#.......#','#.......#','#.......#','#.......#','#.......e','#.......#','#.......#','#.......#','#.......#','#########']},
+ woon:{name:'Woonkamer',floor:'#9a6b4a',floor2:'#8f6243',wall:'#7a2f35',map:[
+ '#########','#.......#','#.......#','#..===..#','#..===..#','f.......#','#.......#','#.......#','#.......#','#.......#','####g####']},
+ zolder:{name:'Zolder',floor:'#5b4a3a',floor2:'#524233',wall:'#2e2620',map:[
+ '#########','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#########']}
+};
+// deuren: room+letter -> doel
+const DOORS={
+ 'slaap:a':{to:'gang',x:4,y:1,lock:'deurSlaap'},
+ 'gang:b':{to:'slaap',x:4,y:9},
+ 'gang:c':{to:'keuken',x:7,y:5},
+ 'gang:d':{to:'woon',x:1,y:5,lock:'deurWoon'},
+ 'keuken:e':{to:'gang',x:1,y:4},
+ 'woon:f':{to:'gang',x:7,y:4},
+ 'woon:g':{exit:true,lock:'voordeur'}
+};
+const ITEMS={zaklamp:{e:'🔦',n:'Zaklamp (leeg)'},batterij:{e:'🔋',n:'Batterijen'},lamp:{e:'🔦',n:'Zaklamp (werkt!)'},sleutel:{e:'🔑',n:'Gouden sleutel'},briefje:{e:'📜',n:'Briefje'},schroevendraaier:{e:'🪛',n:'Schroevendraaier'},foto:{e:'🖼️',n:'Fotootje'}};
+let S={room:'slaap',x:4,y:5,f:'d',inv:[],flags:{},t:0,won:false};
+try{const s=JSON.parse(localStorage.getItem('esc20'));if(s)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem('esc20',JSON.stringify(S))}catch(e){}};
+const has=i=>S.inv.includes(i),give=i=>{if(!has(i))S.inv.push(i);renderInv();save()},take=i=>{S.inv=S.inv.filter(x=>x!==i);renderInv();save()};
+const F=S.flags;
+// ---------- voorwerpen ----------
+const OBJ=[
+ // SLAAPKAMER
+ {r:'slaap',x:1,y:1,e:'🛏️',w:2,act(){if(!F.kussen){F.kussen=1;give('briefje');say('Onder je kussen ligt een opgevouwen briefje. Je steekt het in je zak.')}else say('Je bed. Nog warm. Geen tijd om terug te kruipen.')}},
+ {r:'slaap',x:7,y:1,e:'🕯️',act:()=>say('Een brandende kaars.')},
+ {r:'slaap',x:6,y:8,e:'🕯️',act:()=>say('Nog een kaars. Gezellig, maar niet nuttig.')},
+ {r:'slaap',x:4,y:1,e:'🧦',act:()=>say('Een kerstsok aan de muur. Leeg, jammer.')},
+ {r:'slaap',x:5,y:1,e:'🧦',act:()=>say('Nog een kerstsok.')},
+ {r:'slaap',x:1,y:6,e:'🧦',act:()=>say('Een verloren sok op de grond. Ook een kerstsok!')},
+ {r:'slaap',x:7,y:4,e:'⭐',act:()=>say('Een glinsterende ster aan het raam.')},
+ {r:'slaap',x:1,y:9,e:'🗄️',act(){if(!F.kast){F.kast=1;give('schroevendraaier');say('In de kast ligt tussen je truien een schroevendraaier. Handig, misschien.')}else say('Truien, truien en nog eens truien.')}},
+ {r:'slaap',x:7,y:9,e:'🪴',act:()=>say('Een plant. Hij heeft water nodig, maar jij hebt een uitweg nodig.')},
+ {r:'slaap',x:4,y:10,door:1,act(){if(F.deurSlaap)return;lockNum('De deur zit op slot','Een cijferslot met 3 cijfers.',CODES.slaap,()=>{F.deurSlaap=1;say('Klik! De deur gaat open. 🎉')})}},
+ // GANG
+ {r:'gang',x:7,y:1,e:'🧥',act(){if(!F.jas){F.jas=1;give('zaklamp');say('In de zak van je jas zit een zaklamp. Je klikt hem aan… niks. Geen batterijen.')}else say('Je winterjas. Lege zakken nu.')}},
+ {r:'gang',x:1,y:1,e:'🪴',act:()=>say('Aan de plant hangt een labeltje: "De koelkast opent alleen voor iets wat jij altijd tegen mij zegt."')},
+ {r:'gang',x:7,y:9,e:'🪜',act(){if(!F.luik){if(has('schroevendraaier')){F.luik=1;take('schroevendraaier');say('Het zolderluik zit dichtgeschroefd. Met de schroevendraaier krijg je het los. De ladder staat klaar!')}else say('Een ladder naar het zolderluik. Het luik is dichtgeschroefd met 4 schroeven.')}else goRoom('zolder',4,8)}},
+ {r:'gang',x:1,y:8,e:'👢',act:()=>say('Laarzen vol sneeuw. Iemand is vannacht buiten geweest…')},
+ {r:'gang',x:4,y:4,e:'🖼️',act:()=>say('Een schilderij van een rendier. Het kijkt je streng aan.')},
+ {r:'gang',x:8,y:4,door:1,act(){if(F.deurWoon)return;if(has('sleutel')){F.deurWoon=1;take('sleutel');say('Je steekt de gouden sleutel in het slot. Hij past! De deur naar de woonkamer gaat open. 🎄')}else say('De deur naar de woonkamer. Er zit een sierlijk <b>gouden</b> slot op.')}},
+ // KEUKEN
+ {r:'keuken',x:1,y:1,e:'🧊',w:1,act(){if(F.koelkast)return say('De koelkast is leeg op wat oude spruitjes na. Bah.');say('Op de koelkast hangen magneetletters: <b>U · F · O · T</b>.<br>Er zit een letterslot op de deur.',()=>lockTxt('Koelkast','Een slot met 4 letters.',CODES.koelkast,()=>{F.koelkast=1;give('batterij');say('De koelkast gaat open! Tussen de spruitjes liggen… batterijen? Rare plek. Je neemt ze mee.')}))}},
+ {r:'keuken',x:3,y:1,e:'🍲',act:()=>say('Het ruikt hier naar speculaas en chocomelk.')},
+ {r:'keuken',x:5,y:1,e:'☕',act:()=>say('Twee mokken. Eentje met een hartje erop.')},
+ {r:'keuken',x:7,y:1,e:'🧁',act:()=>say('Kerstcupcakes! Je eet er snel eentje. Mmm. Maar je zit nog altijd vast.')},
+ {r:'keuken',x:4,y:5,e:'🍽️',w:1,act:()=>say('De keukentafel. Er ligt een kookboek open: "Recept voor geluk: 1 kerstochtend, 2 personen, oneindig veel knuffels."')},
+ {r:'keuken',x:2,y:8,e:'🐈',act:()=>say('Een kat die hier niet hoort te zijn. Ze miauwt en kijkt naar boven, naar de zolder.')},
+ // ZOLDER (donker)
+ {r:'zolder',x:4,y:9,e:'🪜',act:()=>goRoom('gang',6,9)},
+ {r:'zolder',x:1,y:1,e:'📦',act:()=>say('Een doos met oude kerstballen.')},
+ {r:'zolder',x:2,y:4,e:'📦',act:()=>say('Een doos vol kerstlichtjes in één grote knoop.')},
+ {r:'zolder',x:6,y:2,e:'📦',act:()=>say('Een doos met "NIET OPENEN" erop. Je opent hem toch. Leeg.')},
+ {r:'zolder',x:7,y:6,e:'📦',act:()=>say('Een doos met oude foto\'s. Geen tijd voor nostalgie.')},
+ {r:'zolder',x:5,y:5,e:'🧸',act(){if(!F.knuffel){F.knuffel=1;give('sleutel');say('Een rendierknuffel. In zijn buik voel je iets hards… Je trekt aan een naadje: een <b>gouden sleutel</b>!')}else say('Het arme rendier mist nu een stukje vulling.')}},
+ {r:'zolder',x:1,y:8,e:'📜',act:()=>say('Een oud kaartje, geschreven met goudinkt:<br><i>"Eerst de kleur van de liefde,<br>dan die van de dennen,<br>dan de nacht,<br>en als laatste wat blinkt."</i>')},
+ {r:'zolder',x:7,y:9,e:'🕸️',act:()=>say('Spinnenwebben. Brrr.')},
+ // WOONKAMER
+ {r:'woon',x:6,y:1,e:'🎄',w:1,act(){if(F.ballen)return say(F.pakje?'De kerstboom. Er ligt niets meer onder.':'Onder de boom ligt een pakje met jouw naam!',()=>{if(!F.pakje){F.pakje=1;give('foto');say('In het pakje zit een fotootje van jullie twee. Op de achterkant staat:<br><i>"De kluis vraagt de dag dat jij geboren bent. (DD MM)"</i>')}});say('In de boom hangen vier grote kerstballen: rood, groen, blauw en goud. Onderaan de boom zit een klein slotje met dezelfde kleuren.',()=>lockCol(()=>{F.ballen=1;say('Je hoort een klikje onder de boom. Er schuift een pakje tevoorschijn met jouw naam erop!')}))}},
+ {r:'woon',x:1,y:1,e:'🔥',act:()=>say('De open haard knettert. Lekker warm.')},
+ {r:'woon',x:2,y:7,e:'🛋️',w:1,act:()=>say('De zetel. Tussen de kussens: 2 euro en een chipje. Niet nuttig.')},
+ {r:'woon',x:7,y:7,e:'📺',act:()=>say('Er speelt een kerstfilm. Je hebt geen tijd!')},
+ {r:'woon',x:7,y:9,e:'🔒',act(){if(F.kluis)return say('De kluis is leeg.');lockNum('De kluis','Een zware kluis met 4 cijfers.',CODES.kluis,()=>{F.kluis=1;F.voordeur=1;say('De kluis zwaait open! Erin ligt de sleutel van de voordeur. Je bent er bijna… 🚪')})}},
+ {r:'woon',x:4,y:10,door:1,act(){if(!F.voordeur)say('De voordeur. Op slot. Het slot is groot en zwaar. De sleutel moet hier ergens zijn…')}}
+];
+// ---------- tekenen ----------
+function tile(r,x,y){return ROOMS[r].map[y][x]}
+function objAt(r,x,y){return OBJ.find(o=>o.r===r&&!o.door&&x>=o.x&&x<o.x+(o.w?2:1)&&y===o.y)}
+function draw(){const R=ROOMS[S.room];document.getElementById('rn').textContent=R.name.toUpperCase();
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=R.map[y][x];
+  if(t==='#'){cx.fillStyle=R.wall;cx.fillRect(x*T,y*T,T,T);cx.fillStyle='#00000030';cx.fillRect(x*T,y*T+T-4,T,4);cx.fillStyle='#ffffff10';cx.fillRect(x*T,y*T,T,3)}
+  else if(/[a-z]/.test(t)){cx.fillStyle='#6b3f22';cx.fillRect(x*T,y*T,T,T);const L=DOORS[S.room+':'+t];const locked=L&&L.lock&&!F[L.lock];cx.fillStyle=locked?'#3a2414':'#c79a5c';cx.fillRect(x*T+4,y*T+4,T-8,T-8);cx.font=Math.floor(T*.55)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';cx.fillText(locked?'🔒':(L&&L.exit?'🚪':''),x*T+T/2,y*T+T/2+1)}
+  else{cx.fillStyle=t==='='?'#9b2335':((x+y)%2?R.floor:R.floor2);cx.fillRect(x*T,y*T,T,T);if(t==='='){cx.fillStyle='#ffffff18';cx.fillRect(x*T+3,y*T+3,T-6,T-6)}}}
+ cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#000';
+ for(const o of OBJ){if(o.r!==S.room||o.door)continue;const fs=o.w?T*1.5:T*.78;cx.font=Math.floor(fs)+'px serif';cx.fillText(o.e,o.x*T+(o.w?T:T/2),o.y*T+T/2+2)}
+ // speler
+ cx.fillStyle='#000';cx.font=Math.floor(T*.85)+'px serif';cx.fillText('🧑‍🎄',S.x*T+T/2,S.y*T+T/2+2);
+ const fx={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[S.f];cx.fillStyle='#f2c14e';cx.beginPath();cx.arc(S.x*T+T/2+fx[0]*T*.45,S.y*T+T/2+fx[1]*T*.45,T*.08,0,7);cx.fill();
+ // donker
+ if(S.room==='zolder'){const g=cx.createRadialGradient(S.x*T+T/2,S.y*T+T/2,has('lamp')?T*1.6:T*.2,S.x*T+T/2,S.y*T+T/2,has('lamp')?T*4.6:T*.9);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.96)');cx.fillStyle=g;cx.fillRect(0,0,W*T,H*T)}
+}
+// ---------- beweging ----------
+const busy=()=>dlgOn||document.getElementById('ov').classList.contains('on');
+function move(d){if(busy())return;S.f=d;const[dx,dy]={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[d];const nx=S.x+dx,ny=S.y+dy;if(nx<0||ny<0||nx>=W||ny>=H){draw();return}
+ const t=tile(S.room,nx,ny);
+ if(/[a-z]/.test(t)){const D=DOORS[S.room+':'+t];if(D.lock&&!F[D.lock]){const o=OBJ.find(o=>o.r===S.room&&o.door&&o.x===nx&&o.y===ny);if(o)o.act();else say('Op slot.');draw();return}
+  if(D.exit)return finish();goRoom(D.to,D.x,D.y);return}
+ if(t==='#'||objAt(S.room,nx,ny)){draw();return}
+ S.x=nx;S.y=ny;save();draw()}
+function goRoom(r,x,y){S.room=r;S.x=x;S.y=y;save();draw();if(r==='zolder'&&!has('lamp')&&!F.donker){F.donker=1;say('Het is pikdonker op de zolder. Je ziet bijna niets. Was er maar licht…')}}
+function act(){if(busy())return;const[dx,dy]={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[S.f];const nx=S.x+dx,ny=S.y+dy;
+ let o=OBJ.find(o=>o.r===S.room&&o.door&&o.x===nx&&o.y===ny)||objAt(S.room,nx,ny);
+ if(!o){for(const[a,b]of[[0,-1],[0,1],[-1,0],[1,0]]){o=objAt(S.room,S.x+a,S.y+b)||OBJ.find(q=>q.r===S.room&&q.door&&q.x===S.x+a&&q.y===S.y+b);if(o)break}}
+ if(!o)return say('Hier is niks. Ga naast iets staan en kijk ernaar.');
+ if(S.room==='zolder'&&!has('lamp')&&o.e!=='🪜')return say('Te donker om iets te zien. Je voelt alleen stof.');
+ o.act();save();draw()}
+// ---------- dialoog ----------
+let dlgOn=false,dlgNext=null;const dlg=document.getElementById('dlg');
+function say(t,next){dlgOn=true;document.getElementById('who').textContent=ROOMS[S.room].name.toUpperCase();document.getElementById('dt').innerHTML=t;dlg.classList.add('on');dlgNext=next||null;buzz(15)}
+dlg.onclick=()=>{dlg.classList.remove('on');dlgOn=false;const n=dlgNext;dlgNext=null;if(n)n();draw()};
+// ---------- zak ----------
+let sel=null;
+function renderInv(){const el=document.getElementById('inv');if(!sel)document.getElementById('ht').textContent=S.inv.length?'Tik op een voorwerp om het te selecteren, en daarna op een ander om ze te combineren.':'Je zakken zijn nog leeg.';const slots=S.inv.map(i=>'<div class="slot'+(sel===i?' sel':'')+'" data-i="'+i+'">'+ITEMS[i].e+'</div>');while(slots.length<5)slots.push('<div class="slot empty"></div>');el.innerHTML=slots.join('');
+ el.querySelectorAll('[data-i]').forEach(s=>s.onclick=()=>{const i=s.dataset.i;if(busy())return;
+  if(sel&&sel!==i){combine(sel,i);sel=null;renderInv();return}
+  if(sel===i){sel=null;renderInv();return}
+  sel=i;renderInv();document.getElementById('ht').textContent=ITEMS[i].n+(i==='briefje'?' · tik nog eens om te lezen':i==='foto'?' · tik nog eens om te bekijken':' · tik op een ander voorwerp om te combineren');
+  if(i==='briefje'||i==='foto'){s.onclick=null;setTimeout(()=>{document.querySelector('[data-i="'+i+'"]').onclick=()=>{sel=null;renderInv();read(i)}},0)}})}
+function read(i){if(i==='briefje')say('Het briefje, in jouw handschrift?!<br><i>"Het slot van de deur onthoudt wat er in deze kamer is: eerst de kaarsen, dan de sokken, dan de sterren."</i>');if(i==='foto')say('Het fotootje van jullie twee. Achterop:<br><i>"De kluis vraagt de dag dat jij geboren bent. (DD MM)"</i>')}
+function combine(a,b){const k=[a,b].sort().join('+');if(k==='batterij+zaklamp'){take('batterij');take('zaklamp');give('lamp');say('Je steekt de batterijen in de zaklamp. Klik… licht! 🔦')}else say('Dat gaat niet samen.')}
+// ---------- sloten ----------
+const ov=document.getElementById('ov'),card=document.getElementById('card');
+function close(){ov.classList.remove('on');draw()}
+function wheels(title,sub,vals,alpha,check){let v=vals.slice();
+ const chars=alpha?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'0123456789';
+ const r=()=>{card.innerHTML='<h2>'+title+'</h2><p>'+sub+'</p><div class="wheels">'+v.map((c,i)=>'<div class="wh"><button data-u="'+i+'">▲</button><div class="v">'+chars[c]+'</div><button data-dn="'+i+'">▼</button></div>').join('')+'</div><div class="row"><button class="b g" id="cx">Terug</button><button class="b" id="ok">Probeer</button></div>';
+  card.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{v[b.dataset.u]=(v[b.dataset.u]+1)%chars.length;buzz(8);r()});
+  card.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{v[b.dataset.dn]=(v[b.dataset.dn]+chars.length-1)%chars.length;buzz(8);r()});
+  card.querySelector('#cx').onclick=close;
+  card.querySelector('#ok').onclick=()=>{const s=v.map(c=>chars[c]).join('');if(check(s)){close();confetti(30)}else{card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');buzz(200)}}};
+ r();ov.classList.add('on')}
+function lockNum(t,s,code,ok){wheels(t,s,Array(code.length).fill(0),false,x=>{if(x===code){ok();return true}})}
+function lockTxt(t,s,code,ok){wheels(t,s,Array(code.length).fill(0),true,x=>{if(x===code){ok();return true}})}
+function lockCol(ok){const C={r:'#d42a3c',g:'#2f9e5b',b:'#2f5fd6',o:'#e8b630'};let seq=[];
+ const r=()=>{card.innerHTML='<h2>Kleurenslot</h2><p>Tik de kerstballen in de juiste volgorde.</p><div class="balls">'+Object.keys(C).map(k=>'<div class="ball" data-k="'+k+'" style="background:'+C[k]+'"></div>').join('')+'</div><div class="seq">'+seq.map(k=>'<i style="background:'+C[k]+'"></i>').join('')+'</div><div class="row"><button class="b g" id="cx">Terug</button></div>';
+  card.querySelectorAll('.ball').forEach(b=>b.onclick=()=>{seq.push(b.dataset.k);buzz(15);if(seq.length===4){if(seq.join('')===CODES.ballen.join('')){close();confetti(30);ok();return}card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');buzz(200);seq=[];setTimeout(r,350);return}r()});
+  card.querySelector('#cx').onclick=close};
+ r();ov.classList.add('on')}
+// ---------- einde ----------
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function finish(){S.won=true;save();confetti(80);setTimeout(()=>confetti(80),900);buzz([80,50,80,50,200]);
+ card.innerHTML='<div class="small">ESCAPE ROOM · DAG 20</div><div class="big">🎉</div><h2>Ontsnapt in '+fmt(S.t)+'!</h2><p style="font-size:17px;line-height:1.5">'+PRIZE+'</p><p class="small">Neem een screenshot als bewijs.</p><button class="lnk" style="color:#4a2f1c" id="rs">Opnieuw spelen</button>';
+ ov.classList.add('on');card.querySelector('#rs').onclick=()=>{localStorage.removeItem('esc20');location.reload()}}
+function intro(){card.innerHTML='<div class="small">DAG 20 · ESCAPE ROOM</div><div class="big">🗝️</div><h2>Ontsnap op kerstochtend</h2><p>Je wordt wakker op kerstochtend. Alle deuren zitten op slot.</p><p>Loop rond met de pijltjes. Ga naast iets staan en tik op <b>Bekijk</b>. Wat je vindt, steek je in je zak. Soms moet je dingen combineren.</p><p><b>Vind de weg naar buiten.</b></p><div class="row"><button class="b" id="go">Start</button></div>';
+ ov.classList.add('on');card.querySelector('#go').onclick=()=>{S.started=1;save();close()}}
+function confetti(n){const C=['#b8203a','#f2c14e','#fff','#2c6b4a','#8f2f58'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%5];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+function buzz(p){if(navigator.vibrate)navigator.vibrate(p)}
+// ---------- besturing ----------
+let rep=null;
+document.querySelectorAll('.pad button').forEach(b=>{const d=b.dataset.d;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');move(d);clearInterval(rep);rep=setInterval(()=>move(d),170)});
+ const stop=()=>{b.classList.remove('dn');clearInterval(rep)};b.addEventListener('pointerup',stop);b.addEventListener('pointerleave',stop);b.addEventListener('pointercancel',stop)});
+document.getElementById('ab').addEventListener('click',()=>{if(dlgOn){dlg.click();return}act()});
+addEventListener('keydown',e=>{const k={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(k){e.preventDefault();move(k)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(dlgOn)dlg.click();else act()}});
+setInterval(()=>{if(S.started&&!S.won&&!document.hidden){S.t++;document.getElementById('tm').textContent='⏱ '+fmt(S.t);if(S.t%5===0)save()}},1000);
+addEventListener('resize',size);
+renderInv();size();document.getElementById('tm').textContent='⏱ '+fmt(S.t);
+if(S.won)finish();else if(!S.started)intro();
+</script></body></html>
