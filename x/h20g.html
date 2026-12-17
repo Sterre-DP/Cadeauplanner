@@ -60,8 +60,18 @@ input[type=text],input[type=number],select{width:100%;font:15px Arial;padding:10
 .win h2{margin:6px 0}.win .k{font:11px 'Courier New';letter-spacing:.3em;color:#b8203a}
 .cf{position:fixed;top:-20px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0002 2px 3px);z-index:11;display:none}.hk.on~.scan{display:block}
+.tm{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.tm.on{display:flex}
+.tm .bx{background:#fff;width:100%;max-width:460px;max-height:86vh;border-radius:14px 14px 0 0;display:flex;flex-direction:column}
+.tm .th{padding:14px 16px;border-bottom:1px solid #e5e7eb;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.tm .th small{font-weight:400;color:#6b7280;font-size:11px}
+.tm .tb{overflow:auto;padding:12px 16px;font-size:12.5px;line-height:1.55;color:#374151}
+.tm .tb h4{margin:14px 0 4px;font-size:13px;color:#111827}
+.tm .tf{padding:12px 16px;border-top:1px solid #e5e7eb}
+.tm .tf button{width:100%;padding:12px;border:0;border-radius:4px;background:#2b3a55;color:#fff;font:700 14px Arial}
 </style></head><body>
 <div class="gov" id="gov"></div>
+<div class="tm" id="tmd"><div class="bx"><div class="th"><span>Algemene voorwaarden<br><small id="pg">Pagina 1 van 847</small></span><span id="tx" style="font-size:22px;cursor:pointer">✕</span></div><div class="tb" id="tbd"></div><div class="tf"><button id="tok">Ik heb alles gelezen (echt waar)</button></div></div></div>
 <div class="hk" id="hk"><div class="in" id="hki"></div></div><div class="scan"></div>
 <div class="win" id="win"><div class="c" id="winc"></div></div>
 <script>
@@ -81,12 +91,36 @@ function g0(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte �
  $('nx').onclick=()=>{if(!$('bs').value){$('er').textContent='Gelieve uw burgerlijke staat te selecteren.';return}if($('bs').value!=='Bezet'){$('er').textContent='Dit antwoord is volgens onze gegevens onjuist. 🤨';return}st.p=1;save();g1()}}
 function g1(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Cadeaus</div>'+steps(1)+'<div class="f"><h2>Vak II · Ontvangen cadeaus</h2><p class="nt">Vermeld alle cadeaus ontvangen tussen 1 en 24 december, inclusief chocolade, bonnen en knuffels.</p><label>Aantal ontvangen adventscadeautjes</label><input type="number" id="n1" inputmode="numeric"><div class="hint">Tip: tel ze even na. Wij weten het al.</div><label>Geschatte waarde in euro</label><input type="number" id="n2" inputmode="numeric"><label>Aantal gegeven knuffels in 2026</label><input type="number" id="n3" inputmode="numeric"><div class="hint">Een schatting volstaat. Afronden naar boven is toegestaan.</div><div class="err" id="er"></div><button class="btn" id="nx">Volgende</button></div><div class="legal">Bij twijfel kunt u contact opnemen met onze helpdesk, bereikbaar op werkdagen tussen 03:00 en 03:05.</div>';
  $('nx').onclick=()=>{if(!$('n1').value||!$('n2').value||!$('n3').value){$('er').textContent='Alle velden zijn verplicht.';return}st.p=2;save();g2()}}
-function g2(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Verklaring</div>'+steps(2)+'<div class="f"><h2>Vak III · Verklaring op eer</h2><p class="nt">Gelieve onderstaande verklaring zorgvuldig te lezen.</p><label class="chk"><input type="checkbox" id="c1"> Ik verklaar dit jaar braaf geweest te zijn.</label><label class="chk"><input type="checkbox" id="c2"> Ik heb geen koekjes van de kerstman opgegeten.</label><label class="chk"><input type="checkbox" id="c3"> Ik ga akkoord met de voorwaarden (847 pagina\'s).</label><div class="err" id="er"></div><button class="btn" id="nx">Aangifte indienen</button></div><div class="legal">Door op "indienen" te klikken bevestigt u dat alle gegevens correct zijn.</div>';
+function g2(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Verklaring</div>'+steps(2)+'<div class="f"><h2>Vak III · Verklaring op eer</h2><p class="nt">Gelieve onderstaande verklaring zorgvuldig te lezen.</p><label class="chk"><input type="checkbox" id="c1"> Ik verklaar dit jaar braaf geweest te zijn.</label><label class="chk"><input type="checkbox" id="c2"> Ik heb geen koekjes van de kerstman opgegeten.</label><label class="chk"><input type="checkbox" id="c3"> <span>Ik ga akkoord met de <a href="#" id="vw" style="color:#2b3a55;font-weight:700">algemene voorwaarden</a> (847 pagina\'s).</span></label><div class="err" id="er"></div><button class="btn" id="nx">Aangifte indienen</button></div><div class="legal">Door op "indienen" te klikken bevestigt u dat alle gegevens correct zijn.</div>';
  document.body.classList.add('g1');buzz(30);
+ $('vw').onclick=e=>{e.preventDefault();e.stopPropagation();terms()};
  const b=$('nx');let runs=0;
  const flee=e=>{if(runs<4){e.preventDefault();runs++;b.style.transform='translate('+((Math.random()-.5)*160)+'px,'+(-30-Math.random()*90)+'px) rotate('+((Math.random()-.5)*20)+'deg)';b.textContent=['Aangifte indienen','Aangifte ind1en3n','A4NG1FT3 !!!','ERROR 404 KERST'][runs-1]||'???';buzz(40)}};
  b.addEventListener('pointerdown',flee);
  b.onclick=()=>{if(runs<4)return;if(!$('c1').checked||!$('c2').checked||!$('c3').checked){$('er').textContent='U moet alle vakjes aanvinken.';return}hacked()}}
+
+// ---------- algemene voorwaarden ----------
+const TERMS=[
+['Artikel 1 · Toepassingsgebied','Deze voorwaarden zijn van toepassing op alle cadeaus, pakjes, presentjes, attenties, verrassingen en dingen-die-je-niet-had-verwacht, ontvangen of gegeven tussen 1 december en 24 december, alsook op alle knuffels, ongeacht hun duur of intensiteit.'],
+['Artikel 2 · Definities','2.1 "Cadeau": elk voorwerp met een strik. 2.2 "Strik": elk lint dat er feestelijk uitziet. 2.3 "Knuffel": een omhelzing van minimaal 3 seconden. Knuffels korter dan 3 seconden worden beschouwd als "begroeting" en zijn vrijgesteld. 2.4 "Lief": de persoon die deze aangifte waarschijnlijk heeft geregeld.'],
+['Artikel 3 · Aangifteplicht','Elke belastingplichtige is verplicht alle ontvangen adventscadeautjes te melden, inclusief chocoladeletters, ook als die al zijn opgegeten. Het argument "het was maar een kleintje" wordt niet aanvaard.'],
+['Artikel 4 · Tarieven','4.1 Per ontvangen cadeau is een belasting van 1 dankjewel verschuldigd. 4.2 Voor cadeaus met een persoonlijke boodschap geldt een verhoogd tarief van 1 dankjewel + 1 kus. 4.3 Zelfgemaakte cadeaus vallen onder het speciaal tarief "aww".'],
+['Artikel 5 · Vrijstellingen','Vrijgesteld van belasting zijn: (a) sokken, (b) cadeaus die je eigenlijk zelf al had, (c) bonnen die nooit worden ingeleverd, (d) de laatste koekjes uit de doos, die moreel gezien sowieso van iedereen zijn.'],
+['Artikel 6 · Braafheid','6.1 De belastingplichtige verklaart het hele jaar braaf te zijn geweest. 6.2 Eén keer per jaar niet braaf zijn is toegestaan op voorwaarde dat het grappig was. 6.3 De kerstman houdt een lijst bij. Hij controleert die twee keer. Dit is geen dreiging, dit is gewoon hoe hij werkt.'],
+['Artikel 7 · Koekjes','Het is uitdrukkelijk verboden koekjes te eten die voor de kerstman zijn klaargezet. De kerstman merkt dit altijd. De kerstman vergeeft het ook altijd, maar hij onthoudt het.'],
+['Artikel 8 · Rendieren','8.1 Elk rendier moet over een geldig rijksregisternummer beschikken. 8.2 Rendieren mogen niet op het dak parkeren tussen 23:00 en 06:00, behalve op 24 december. 8.3 Rendieren met een rode neus hebben voorrang.'],
+['Artikel 9 · Ochtendverrassingen','Het onaangekondigd verschijnen aan iemands slaapkamerdeur om 07:00 \'s ochtends is toegestaan, op voorwaarde dat dit gepaard gaat met het woord "Surprise!" en een knuffel van minimaal 10 seconden.'],
+['Artikel 10 · Praatduur','Gesprekken langer dan 5 uur dienen niet aangegeven te worden. Gesprekken die doorlopen tot 02:00 \'s nachts worden beschouwd als normaal en gezond.'],
+['Artikel 11 · Tafels','Personen die ooit bijna een tafel hebben laten vallen, mogen geen tafels meer verplaatsen. Deze maatregel is definitief.'],
+['Artikel 12 · Kleuren','Het stellen van de vraag "Wat is je favoriete kleur?" zonder enige verdere aanleiding wordt erkend als een geldige openingszin, en kan leiden tot een relatie.'],
+['Artikel 13 · Koeien','Het aaien van koeien tijdens een roadtrip is toegestaan, doch niet gegarandeerd.'],
+['Artikel 14 · Geschillen','Bij geschillen is uitsluitend de rechtbank van de Noordpool bevoegd. Zittingen vinden plaats op 25 december om 03:00. Aanwezigheid is verplicht. Kledij: pyjama.'],
+['Artikel 15 · Slotbepaling','Door deze voorwaarden te lezen, bevestigt u dat u de eerste persoon ooit bent die algemene voorwaarden effectief heeft gelezen. Proficiat. U ontvangt hiervoor niets.'],
+['Artikel 16 t.e.m. 847','[ De overige 831 pagina\'s zijn wegens papierbesparing niet opgenomen in deze online versie. Een papieren exemplaar kan worden aangevraagd bij de kerstman. Levertermijn: 1 jaar. ]']
+];
+function terms(){const m=$('tmd'),b=$('tbd');b.innerHTML=TERMS.map(t=>'<h4>'+t[0]+'</h4><p style="margin:0">'+t[1]+'</p>').join('')+'<p style="text-align:center;color:#9ca3af;margin:18px 0 4px">— einde van pagina 1 tot en met 847 —</p>';b.scrollTop=0;m.classList.add('on');
+ b.onscroll=()=>{const f=b.scrollTop/Math.max(1,b.scrollHeight-b.clientHeight);$('pg').textContent='Pagina '+Math.max(1,Math.round(f*847))+' van 847'};
+ $('tx').onclick=$('tok').onclick=()=>{m.classList.remove('on');const c=$('c3');if(c)c.checked=true}}
 // ---------- hack ----------
 const HK=$('hk'),HI=$('hki');let T=0,timer=null;
 function hacked(){document.body.classList.remove('g1');document.body.classList.add('g2');buzz([100,50,100,50,300]);
