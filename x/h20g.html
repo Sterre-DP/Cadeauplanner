@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f3f4f6"><meta name="robots" content="noindex">
+<title>Kerstbelasting · aangifte 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#1f2937;transition:background .4s}
+.gov{max-width:460px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 0 1px #e5e7eb}
+.gh{background:#2b3a55;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:10px}
+.gh .lg{width:34px;height:34px;border-radius:4px;background:#fff;color:#2b3a55;display:grid;place-items:center;font:700 13px Arial}
+.gh b{display:block;font-size:14px}.gh small{font-size:11px;opacity:.8}
+.crumb{font-size:11px;color:#6b7280;padding:10px 16px;border-bottom:1px solid #e5e7eb}
+.steps{display:flex;gap:4px;padding:12px 16px 0}.steps i{flex:1;height:4px;background:#e5e7eb;border-radius:2px}.steps i.on{background:#2b3a55}
+.f{padding:16px}
+.f h2{font-size:18px;margin:4px 0 4px}.f .nt{font-size:12px;color:#6b7280;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+input[type=text],input[type=number],select{width:100%;font:15px Arial;padding:10px;border:1px solid #cbd5e1;border-radius:4px;background:#fff}
+.hint{font-size:11px;color:#6b7280;margin-top:3px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:14px;font-weight:400}
+.btn{display:block;width:100%;margin-top:22px;padding:13px;border:0;border-radius:4px;background:#2b3a55;color:#fff;font:700 15px Arial;position:relative;transition:transform .15s}
+.legal{font-size:10px;color:#9ca3af;padding:14px 16px 30px;line-height:1.4}
+.err{color:#b91c1c;font-size:12px;margin-top:6px;min-height:14px}
+/* glitch */
+.g1 .f h2,.g1 .nt{animation:jit .25s infinite}
+@keyframes jit{0%{transform:translate(0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px);color:#16a34a}75%{transform:translate(-1px,-2px)}}
+.g2{filter:hue-rotate(80deg) contrast(1.3)}
+.g2 .gov{animation:shk .12s infinite}
+@keyframes shk{50%{transform:translate(3px,-2px) skewX(2deg)}}
+/* hack mode */
+.hk{position:fixed;inset:0;background:#06120a;color:#7CFC00;font-family:'Courier New',ui-monospace,monospace;display:none;flex-direction:column;z-index:10;overflow:auto}
+.hk.on{display:flex}
+.hk .in{max-width:460px;width:100%;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 30px}
+.hk .bar{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;opacity:.9}
+.hk .clock{font-size:28px;color:#ff4d4d;font-weight:700;text-align:center;margin:10px 0 4px;text-shadow:0 0 10px #f00}
+.hk h3{margin:10px 0 6px;font-size:18px;color:#b6ff7a}
+.hk p{font-size:14px;line-height:1.45;margin:6px 0}
+.term{white-space:pre-wrap;font-size:13px;line-height:1.4;min-height:120px}
+.cur{animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
+.gb{background:none;border:2px solid #7CFC00;color:#7CFC00;font:700 15px 'Courier New',monospace;padding:11px 18px;border-radius:4px;margin-top:12px;width:100%}
+.gb:active{background:#7CFC0033}
+.grinch{font-size:64px;text-align:center;filter:drop-shadow(0 0 12px #7CFC00);animation:fl 2s infinite}@keyframes fl{50%{transform:translateY(-6px) rotate(-4deg)}}
+.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mm button{font-size:30px;padding:8px 0;background:#0d2614;border:2px solid #2f6b2f;border-radius:8px}
+.guess{display:flex;gap:6px;align-items:center;justify-content:center;margin:4px 0;font-size:24px}
+.guess .fb{font-size:13px;margin-left:10px;min-width:70px;text-align:left}
+.slots{display:flex;gap:8px;justify-content:center;margin:8px 0}.slots span{width:50px;height:50px;border:2px dashed #2f6b2f;border-radius:8px;display:grid;place-items:center;font-size:28px}
+.wires{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px 0;margin:14px 0;position:relative}
+.wires .l,.wires .r{padding:12px 8px;border:2px solid #2f6b2f;border-radius:8px;font:700 15px 'Courier New';background:#0d2614;text-align:center}
+.wires .l.sel{border-color:#fff;background:#1f4a28}
+.wires .done{opacity:.35;border-style:dashed}
+.fw{position:relative;height:52vh;max-height:420px;border:2px solid #2f6b2f;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,#06120a 0 3px,#081a0e 3px 4px);touch-action:manipulation;margin-top:10px}
+.fw .o{position:absolute;font-size:36px;transform:translate(-50%,-50%);line-height:1;cursor:pointer}
+.ok{color:#fff}.shake{animation:sh2 .35s}@keyframes sh2{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* win */
+.win{position:fixed;inset:0;background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 70%);color:#fff;display:none;align-items:center;justify-content:center;z-index:20;padding:18px;font-family:Georgia,serif;text-align:center}
+.win.on{display:flex}
+.win .c{background:#fffaf0;color:#3a2414;border:3px double #4a2f1c;border-radius:16px;padding:22px 18px;max-width:360px}
+.win h2{margin:6px 0}.win .k{font:11px 'Courier New';letter-spacing:.3em;color:#b8203a}
+.cf{position:fixed;top:-20px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0002 2px 3px);z-index:11;display:none}.hk.on~.scan{display:block}
+</style></head><body>
+<div class="gov" id="gov"></div>
+<div class="hk" id="hk"><div class="in" id="hki"></div></div><div class="scan"></div>
+<div class="win" id="win"><div class="c" id="winc"></div></div>
+<script>
+// ================= PAS HIER AAN =================
+const PRIZE='Uw terugbetaling: <b>10 kussen</b>,<br>uit te betalen vanavond, cash. 💋';
+const NAME='Nander Covents';
+// =================================================
+const $=id=>document.getElementById(id);
+let st={p:0,m:0};try{st=JSON.parse(localStorage.getItem('h20'))||st}catch(e){}
+const save=()=>{try{localStorage.setItem('h20',JSON.stringify(st))}catch(e){}};
+const buzz=p=>{if(navigator.vibrate)navigator.vibrate(p)};
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');buzz(150)}
+const GOV_H='<div class="gh"><div class="lg">FDK</div><div><b>Federale Dienst Kerstbelasting</b><small>Online aangifte · aanslagjaar 2026</small></div></div>';
+function steps(n){return '<div class="steps">'+[0,1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>'}
+// ---------- saaie app ----------
+function g0(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Persoonsgegevens</div>'+steps(0)+'<div class="f"><h2>Aangifte kerstbelasting 2026</h2><p class="nt">Elke inwoner is verplicht jaarlijks aangifte te doen van ontvangen en gegeven cadeaus. Het invullen duurt ongeveer 45 minuten.</p><label>Naam belastingplichtige</label><input type="text" value="'+NAME+'" readonly><label>Rijksregisternummer van uw rendier</label><input type="text" id="rr" placeholder="bv. RD-0000-00"><div class="hint">Te vinden op de achterkant van uw rendier.</div><label>Burgerlijke staat</label><select id="bs"><option value="">— kies —</option><option>Alleenstaand</option><option>Bezet</option><option>Het is ingewikkeld</option><option>Getrouwd met mijn werk</option></select><div class="err" id="er"></div><button class="btn" id="nx">Volgende</button></div><div class="legal">Overeenkomstig artikel 24.12 van het Kerstwetboek kan een onvolledige aangifte leiden tot een boete van 3 speculaasjes per dag vertraging. Deze site gebruikt koekjes.</div>';
+ $('nx').onclick=()=>{if(!$('bs').value){$('er').textContent='Gelieve uw burgerlijke staat te selecteren.';return}if($('bs').value!=='Bezet'){$('er').textContent='Dit antwoord is volgens onze gegevens onjuist. 🤨';return}st.p=1;save();g1()}}
+function g1(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Cadeaus</div>'+steps(1)+'<div class="f"><h2>Vak II · Ontvangen cadeaus</h2><p class="nt">Vermeld alle cadeaus ontvangen tussen 1 en 24 december, inclusief chocolade, bonnen en knuffels.</p><label>Aantal ontvangen adventscadeautjes</label><input type="number" id="n1" inputmode="numeric"><div class="hint">Tip: tel ze even na. Wij weten het al.</div><label>Geschatte waarde in euro</label><input type="number" id="n2" inputmode="numeric"><label>Aantal gegeven knuffels in 2026</label><input type="number" id="n3" inputmode="numeric"><div class="hint">Een schatting volstaat. Afronden naar boven is toegestaan.</div><div class="err" id="er"></div><button class="btn" id="nx">Volgende</button></div><div class="legal">Bij twijfel kunt u contact opnemen met onze helpdesk, bereikbaar op werkdagen tussen 03:00 en 03:05.</div>';
+ $('nx').onclick=()=>{if(!$('n1').value||!$('n2').value||!$('n3').value){$('er').textContent='Alle velden zijn verplicht.';return}st.p=2;save();g2()}}
+function g2(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Verklaring</div>'+steps(2)+'<div class="f"><h2>Vak III · Verklaring op eer</h2><p class="nt">Gelieve onderstaande verklaring zorgvuldig te lezen.</p><label class="chk"><input type="checkbox" id="c1"> Ik verklaar dit jaar braaf geweest te zijn.</label><label class="chk"><input type="checkbox" id="c2"> Ik heb geen koekjes van de kerstman opgegeten.</label><label class="chk"><input type="checkbox" id="c3"> Ik ga akkoord met de voorwaarden (847 pagina\'s).</label><div class="err" id="er"></div><button class="btn" id="nx">Aangifte indienen</button></div><div class="legal">Door op "indienen" te klikken bevestigt u dat alle gegevens correct zijn.</div>';
+ document.body.classList.add('g1');buzz(30);
+ const b=$('nx');let runs=0;
+ const flee=e=>{if(runs<4){e.preventDefault();runs++;b.style.transform='translate('+((Math.random()-.5)*160)+'px,'+(-30-Math.random()*90)+'px) rotate('+((Math.random()-.5)*20)+'deg)';b.textContent=['Aangifte indienen','Aangifte ind1en3n','A4NG1FT3 !!!','ERROR 404 KERST'][runs-1]||'???';buzz(40)}};
+ b.addEventListener('pointerdown',flee);
+ b.onclick=()=>{if(runs<4)return;if(!$('c1').checked||!$('c2').checked||!$('c3').checked){$('er').textContent='U moet alle vakjes aanvinken.';return}hacked()}}
+// ---------- hack ----------
+const HK=$('hk'),HI=$('hki');let T=0,timer=null;
+function hacked(){document.body.classList.remove('g1');document.body.classList.add('g2');buzz([100,50,100,50,300]);
+ setTimeout(()=>{document.body.classList.remove('g2');st.p=3;st.m=0;save();HK.classList.add('on');intro()},1600)}
+function startClock(){if(timer)return;if(!st.end)st.end=Date.now()+8*60*1000;save();timer=setInterval(tick,250);tick()}
+function tick(){const ms=st.end-Date.now();const c=document.getElementById('clk');if(ms<=0){clearInterval(timer);timer=null;return boom()}if(c){const s=Math.ceil(ms/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}}
+function boom(){HI.innerHTML='<div class="grinch">😈</div><h3>TE LAAT.</h3><p>De Grinch heeft kerst gestolen…</p><p>…grapje. Hij is gewoon even koffie gaan halen. Je krijgt nog 8 minuten.</p><button class="gb" id="rt">&gt; OPNIEUW PROBEREN</button>';$('rt').onclick=()=>{st.end=Date.now()+8*60*1000;save();startClock();mission()}}
+function hdr(){return '<div class="bar"><span>GRINCH-OS v6.6.6</span><span>MISSIE '+(st.m+1)+'/3</span></div><div class="clock" id="clk">08:00</div><div class="bar" style="justify-content:center;opacity:.7">tot kerst definitief geannuleerd wordt</div>'}
+function type(el,txt,cb){let i=0;el.innerHTML='';const iv=setInterval(()=>{el.innerHTML=txt.slice(0,++i).replace(/\n/g,'<br>')+'<span class="cur">█</span>';if(i>=txt.length){clearInterval(iv);el.innerHTML=el.innerHTML.replace('<span class="cur">█</span>','');cb&&cb()}},18)}
+function intro(){HI.innerHTML='<div class="grinch">😈</div><div class="term" id="tt"></div>';
+ type($('tt'),'> VERBINDING OVERGENOMEN\n> GEBRUIKER: '+NAME.toUpperCase()+'\n\nHA. HA. HA.\nIk ben de Grinch en ik heb dit systeem gehackt.\nAlle cadeaus van 2026 worden binnen 8 minuten gewist.\n\nTenzij jij mijn 3 beveiligingen kraakt.\nWat je niet gaat lukken.\n',()=>{HI.insertAdjacentHTML('beforeend','<button class="gb" id="go">&gt; HET SYSTEEM REDDEN</button>');$('go').onclick=()=>{startClock();mission()}})}
+function mission(){[m1,m2,m3][st.m]()}
+function next(){st.m++;save();buzz([40,30,80]);if(st.m>=3)return won();HI.innerHTML=hdr()+'<h3 class="ok">✔ BEVEILIGING '+st.m+' GEKRAAKT</h3><p>De Grinch is boos. "Geluk," moppert hij. "De volgende krijg je nooit."</p><button class="gb" id="hnx">&gt; VOLGENDE</button>';$('hnx').onclick=mission;tick()}
+// M1: mastermind met kerstsymbolen
+function m1(){const S=['🎄','🎁','⛄','⭐','🦌','🔔'];let code=st.code||(st.code=Array.from({length:4},()=>S[Math.floor(Math.random()*6)]),save(),st.code);let cur=[],hist=[];const MAX=10;
+ const r=()=>{HI.innerHTML=hdr()+'<h3>BEVEILIGING 1 · HET WACHTWOORD</h3><p>Het wachtwoord bestaat uit 4 symbolen (een symbool kan meerdere keren voorkomen). Na elke poging zie je:<br>🟢 = juist symbool op de juiste plek<br>🟡 = juist symbool, verkeerde plek</p><div class="slots">'+[0,1,2,3].map(i=>'<span>'+(cur[i]||'')+'</span>').join('')+'</div><div class="mm">'+S.map(s=>'<button data-s="'+s+'">'+s+'</button>').join('')+'<button data-x="1" style="font-size:18px;color:#7CFC00">⌫</button><button data-ok="1" style="font-size:16px;color:#7CFC00">OK</button></div><p style="font-size:12px;opacity:.8">Pogingen: '+hist.length+'/'+MAX+'</p>'+hist.slice().reverse().map(h=>'<div class="guess">'+h.g.join('')+'<span class="fb">'+'🟢'.repeat(h.a)+'🟡'.repeat(h.b)+(h.a+h.b?'':'—')+'</span></div>').join('');tick();
+  HI.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(cur.length<4){cur.push(b.dataset.s);buzz(10);r()}});
+  HI.querySelector('[data-x]').onclick=()=>{cur.pop();r()};
+  HI.querySelector('[data-ok]').onclick=()=>{if(cur.length<4)return shake(HI.querySelector('.slots'));let a=0,b=0;const cr=[],gr=[];cur.forEach((s,i)=>{if(s===code[i])a++;else{cr.push(code[i]);gr.push(s)}});gr.forEach(s=>{const k=cr.indexOf(s);if(k>=0){b++;cr.splice(k,1)}});hist.push({g:cur,a,b});cur=[];
+   if(a===4)return next();if(hist.length>=MAX){HI.insertAdjacentHTML('beforeend','');st.code=null;save();HI.innerHTML=hdr()+'<h3>✖ TOEGANG GEWEIGERD</h3><p>De Grinch heeft het wachtwoord veranderd. Probeer opnieuw.</p><button class="gb" id="rt">&gt; OPNIEUW</button>';$('rt').onclick=m1;return}r()}};r()}
+// M2: kabels (stroop)
+function m2(){const C=[['ROOD','#ff3b3b'],['GROEN','#3bff6a'],['BLAUW','#3b8bff'],['GEEL','#ffe23b'],['ROZE','#ff5fd2']];
+ let L=C.map((c,i)=>({w:c[0],col:C[(i+2)%5][1]})).sort(()=>Math.random()-.5);
+ let R=C.map((c,i)=>({w:C[(i+3)%5][0],col:c[1]})).sort(()=>Math.random()-.5);let sel=null,done=0,err=0;
+ const r=()=>{HI.innerHTML=hdr()+'<h3>BEVEILIGING 2 · DE KABELS</h3><p>Verbind elke kabel links met de <b>kleur</b> rechts die het <b>woord</b> links zegt. Niet de kleur van de letters! Kijk goed: rechts staat ook een vals woord.</p><p style="font-size:12px;opacity:.8">Fouten: '+err+'/3</p><div class="wires">'+L.map((l,i)=>'<div class="l'+(l.d?' done':'')+(sel===i?' sel':'')+'" data-l="'+i+'" style="color:'+l.col+'">'+l.w+'</div><div style="display:grid;place-items:center">'+(l.d?'━━':'')+'</div><div class="r'+(R[i].d?' done':'')+'" data-r="'+i+'" style="background:'+R[i].col+';color:#000">'+R[i].w+'</div>').join('')+'</div>';tick();
+  HI.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(L[i].d)return;sel=i;buzz(10);r()});
+  HI.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(sel==null)return;const j=+b.dataset.r;if(R[j].d)return;const want=C.find(c=>c[0]===L[sel].w)[1];
+   if(R[j].col===want){L[sel].d=1;R[j].d=1;sel=null;done++;buzz(30);if(done===5)return next();r()}else{err++;sel=null;if(err>=3){HI.innerHTML=hdr()+'<h3>✖ KORTSLUITING</h3><p>Zzzzt. 3 foute kabels. De Grinch lacht je uit. Opnieuw.</p><button class="gb" id="rt">&gt; OPNIEUW</button>';$('rt').onclick=m2;buzz(300);return}r();shake(HI.querySelector('.wires'))}})};r()}
+// M3: firewall
+function m3(){const NEED=25;let n=0,run=false,tm=[];
+ HI.innerHTML=hdr()+'<h3>BEVEILIGING 3 · DE FIREWALL</h3><p>Grinch-virussen 🦠 vallen het systeem aan. Tik er '+NEED+' weg. Raak je een cadeau 🎁, dan gaan er 3 virussen bij. Ze worden steeds sneller.</p><p id="sc" style="font-size:16px">🦠 0/'+NEED+'</p><div class="fw" id="fw"><button class="gb" id="sb" style="width:60%;margin:40% 20% 0">&gt; START</button></div>';tick();
+ const fw=$('fw');$('sb').onclick=()=>{fw.innerHTML='';run=true;spawn()};
+ function spawn(){if(!run)return;const gift=Math.random()<.3,e=document.createElement('div');e.className='o';e.textContent=gift?'🎁':'🦠';e.style.left=(10+Math.random()*80)+'%';e.style.top=(10+Math.random()*80)+'%';fw.appendChild(e);
+  const speed=Math.max(550,1150-n*25);const life=setTimeout(()=>e.remove(),speed);
+  e.onpointerdown=ev=>{ev.preventDefault();clearTimeout(life);e.remove();if(gift){n=Math.max(0,n-3);buzz(200);shake(fw)}else{n++;buzz(15)}$('sc').textContent='🦠 '+n+'/'+NEED;if(n>=NEED){run=false;tm.forEach(clearTimeout);next()}};
+  tm.push(setTimeout(spawn,Math.max(260,520-n*10)))}}
+function won(){clearInterval(timer);timer=null;HI.innerHTML='<div class="grinch">😭</div><div class="term" id="tt"></div>';
+ type($('tt'),'> FIREWALL HERSTELD\n> GRINCH VERWIJDERD\n\nNEEEEEE…\nHoe kan iemand zo slim zijn?!\nIk ga terug naar mijn berg.\nVrolijk kerstfeest. Bah.\n',()=>{setTimeout(()=>{HK.classList.remove('on');st.p=4;save();final()},900)})}
+function final(){confetti();setTimeout(confetti,800);buzz([80,50,80,50,200]);document.body.style.background='#0b1f15';
+ $('win').classList.add('on');$('winc').innerHTML='<div class="k">FEDERALE DIENST KERSTBELASTING</div><div style="font-size:54px">🎄</div><h2>Aangifte verwerkt!</h2><p>Dankzij uw heldhaftige tussenkomst is kerst gered.</p><p>Te betalen kerstbelasting: <b>€ 0,00</b></p><p style="font-size:18px;line-height:1.5">'+PRIZE+'</p><p style="font-size:12px;opacity:.7">Neem een screenshot als bewijs van terugbetaling.</p><button style="background:none;border:0;text-decoration:underline;font-size:11px;color:#3a2414" id="rs">Opnieuw spelen</button>';
+ $('rs').onclick=()=>{localStorage.removeItem('h20');location.reload()}}
+function confetti(){const C=['#b8203a','#f2c14e','#fff','#2c6b4a','#8f2f58'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%5];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+// start
+if(st.p>=4)final();else if(st.p===3){HK.classList.add('on');if(st.end){startClock();mission()}else intro()}else [g0,g1,g2][st.p]();
+</script></body></html>
