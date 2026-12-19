@@ -23,36 +23,55 @@ input[type=text],input[type=number],select{width:100%;font:15px Arial;padding:10
 .legal{font-size:10px;color:#9ca3af;padding:14px 16px 30px;line-height:1.4}
 .err{color:#b91c1c;font-size:12px;margin-top:6px;min-height:14px}
 /* glitch */
-.g1 .f h2,.g1 .nt{animation:jit .25s infinite}
 @keyframes jit{0%{transform:translate(0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px);color:#16a34a}75%{transform:translate(-1px,-2px)}}
-.g2{filter:hue-rotate(80deg) contrast(1.3)}
-.g2 .gov{animation:shk .12s infinite}
 @keyframes shk{50%{transform:translate(3px,-2px) skewX(2deg)}}
 /* hack mode */
-.hk{position:fixed;inset:0;background:#06120a;color:#7CFC00;font-family:'Courier New',ui-monospace,monospace;display:none;flex-direction:column;z-index:10;overflow:auto}
-.hk.on{display:flex}
-.hk .in{max-width:460px;width:100%;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 30px}
-.hk .bar{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;opacity:.9}
-.hk .clock{font-size:28px;color:#ff4d4d;font-weight:700;text-align:center;margin:10px 0 4px;text-shadow:0 0 10px #f00}
-.hk h3{margin:10px 0 6px;font-size:18px;color:#b6ff7a}
-.hk p{font-size:14px;line-height:1.45;margin:6px 0}
-.term{white-space:pre-wrap;font-size:13px;line-height:1.4;min-height:120px}
-.cur{animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
-.gb{background:none;border:2px solid #7CFC00;color:#7CFC00;font:700 15px 'Courier New',monospace;padding:11px 18px;border-radius:4px;margin-top:12px;width:100%}
-.gb:active{background:#7CFC0033}
-.grinch{font-size:64px;text-align:center;filter:drop-shadow(0 0 12px #7CFC00);animation:fl 2s infinite}@keyframes fl{50%{transform:translateY(-6px) rotate(-4deg)}}
-.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.mm button{font-size:30px;padding:8px 0;background:#0d2614;border:2px solid #2f6b2f;border-radius:8px}
-.guess{display:flex;gap:6px;align-items:center;justify-content:center;margin:4px 0;font-size:24px}
-.guess .fb{font-size:13px;margin-left:10px;min-width:70px;text-align:left}
-.slots{display:flex;gap:8px;justify-content:center;margin:8px 0}.slots span{width:50px;height:50px;border:2px dashed #2f6b2f;border-radius:8px;display:grid;place-items:center;font-size:28px}
-.wires{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px 0;margin:14px 0;position:relative}
-.wires .l,.wires .r{padding:12px 8px;border:2px solid #2f6b2f;border-radius:8px;font:700 15px 'Courier New';background:#0d2614;text-align:center}
-.wires .l.sel{border-color:#fff;background:#1f4a28}
-.wires .done{opacity:.35;border-style:dashed}
-.fw{position:relative;height:52vh;max-height:420px;border:2px solid #2f6b2f;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,#06120a 0 3px,#081a0e 3px 4px);touch-action:manipulation;margin-top:10px}
-.fw .o{position:absolute;font-size:36px;transform:translate(-50%,-50%);line-height:1;cursor:pointer}
-.ok{color:#fff}.shake{animation:sh2 .35s}@keyframes sh2{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.hk{position:fixed;inset:0;color:#d8ffe6;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:none;z-index:10;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#0d2a18,#020805 70%)}
+.hk.on{display:block}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.35;z-index:0;pointer-events:none}
+.hk .in{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 40px}
+.hud{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{font:800 15px 'Courier New',monospace;letter-spacing:.12em;color:#3cff8a;text-shadow:0 0 12px #3cff8a88}.brand span{color:#ff3b5c}
+.timer{position:relative;width:74px;height:74px}.timer svg{width:100%;height:100%;transform:rotate(-90deg)}.timer .trk{fill:none;stroke:#ffffff14;stroke-width:7}.timer .rng{fill:none;stroke:#3cff8a;stroke-width:7;stroke-linecap:round;stroke-dasharray:276;filter:drop-shadow(0 0 6px currentColor);transition:stroke-dashoffset .25s}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font:700 16px 'Courier New',monospace;color:#fff}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid #3cff8a55}.dots i.ok{background:#3cff8a;box-shadow:0 0 10px #3cff8a}.dots i.cur{border-color:#ffd84a;box-shadow:0 0 10px #ffd84a;animation:pl 1s infinite}@keyframes pl{50%{opacity:.4}}
+.mt{margin:4px 2px 12px}.mt span{display:block;font:700 11px 'Courier New',monospace;letter-spacing:.25em;color:#3cff8a}.mt b{display:block;font-size:26px;font-weight:800;letter-spacing:-.01em;margin:2px 0;color:#fff}.mt em{display:block;font-style:normal;font-size:14px;color:#a9d8bb;line-height:1.4}
+.pan{background:linear-gradient(180deg,rgba(14,40,24,.72),rgba(4,14,8,.8));border:1px solid rgba(60,255,138,.28);border-radius:18px;padding:16px;box-shadow:0 0 0 1px rgba(60,255,138,.06) inset,0 18px 40px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+.pan.center{text-align:center}
+.ttl{font:800 12px 'Courier New',monospace;letter-spacing:.28em;color:#3cff8a;margin-bottom:8px}.ttl.red{color:#ff3b5c}
+.pan p{font-size:15px;line-height:1.5;margin:6px 0}.dim{color:#86b89a}
+.term{white-space:pre-wrap;font:15px/1.55 'Courier New',monospace;color:#d8ffe6;min-height:180px}
+.cur{animation:bl 1s infinite;color:#3cff8a}@keyframes bl{50%{opacity:0}}
+.gb{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#1fd46f,#3cff8a);color:#031a0b;font:800 16px system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 0 24px rgba(60,255,138,.45),0 4px 0 #0b7a3a;cursor:pointer}
+.gb:active{transform:translateY(3px);box-shadow:0 0 18px rgba(60,255,138,.45),0 1px 0 #0b7a3a}
+.hero{display:flex;justify-content:center;margin:4px 0 10px}
+.gav{position:relative}.gav svg{display:block;width:100%;height:100%}.gav.big{width:130px;height:195px;filter:drop-shadow(0 0 22px rgba(60,255,138,.55));animation:fl 2.6s ease-in-out infinite}.gav.sm{width:46px;height:69px;flex:0 0 46px}
+.gav.sad{filter:drop-shadow(0 0 10px rgba(60,255,138,.3)) saturate(.5);animation:none;transform:rotate(-6deg)}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.geye{animation:gb 4s infinite;transform-origin:100px 118px}@keyframes gb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.gq{display:flex;gap:12px;align-items:center;text-align:left;background:#0006;border-radius:12px;padding:10px 12px;margin:10px 0}.gq p{margin:0;font-style:italic;color:#c8f5d8}
+.okbig svg{width:70px;height:70px;margin:4px auto 6px;display:block}.okbig circle{fill:none;stroke:#3cff8a;stroke-width:4;filter:drop-shadow(0 0 8px #3cff8a)}.okbig path{fill:none;stroke:#3cff8a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .2s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:#0008;border:1px solid rgba(60,255,138,.18);border-radius:12px;padding:8px 12px}.stats small{display:block;font:700 10px 'Courier New',monospace;letter-spacing:.2em;color:#6fbf8e}.stats b{font:800 20px system-ui,sans-serif;color:#fff}
+.pipes~.stats,.cv~.stats{margin:12px 0 0}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;touch-action:manipulation}
+.hole{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 70%,#000 45%,#0b2416 70%,#1b4a2c);box-shadow:inset 0 6px 18px #000,0 0 0 3px rgba(60,255,138,.25),0 0 18px rgba(60,255,138,.15)}
+.hole .pop{position:absolute;left:12%;right:12%;bottom:-100%;height:92%;transition:bottom .14s cubic-bezier(.2,1.4,.4,1)}.hole .pop svg{width:100%;height:100%}
+.hole.up .pop{bottom:2%}.hole.hit{box-shadow:inset 0 6px 18px #000,0 0 0 3px #3cff8a,0 0 30px #3cff8a}.hole.bad{box-shadow:inset 0 6px 18px #000,0 0 0 3px #ff3b5c,0 0 30px #ff3b5c}
+.pipes{display:grid;grid-template-columns:30px repeat(5,1fr) 30px;gap:4px;align-items:center}
+.pipes .side svg{width:100%;display:block}.pipes .side.lit svg{filter:drop-shadow(0 0 10px #3cff8a)}
+.pt{aspect-ratio:1;cursor:pointer;transition:transform .12s}.pt:active{transform:rotate(25deg) scale(.94)}.pt svg{width:100%;height:100%;display:block}
+.pipes.win{filter:drop-shadow(0 0 14px #3cff8a)}
+.cv{display:block;margin:0 auto;border-radius:14px;border:1px solid rgba(60,255,138,.3);touch-action:none;box-shadow:0 0 24px rgba(60,255,138,.15)}
+.boss{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bn{font:800 12px 'Courier New',monospace;letter-spacing:.2em;color:#ff3b5c;white-space:nowrap}
+.hpbar{flex:1;height:12px;border-radius:6px;background:#0008;border:1px solid #ff3b5c55;overflow:hidden}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b5c,#ffb84d);box-shadow:0 0 12px #ff3b5c;transition:width .15s}
+.hearts{color:#ff3b5c;letter-spacing:2px;text-shadow:0 0 8px #ff3b5c}.hearts s{text-decoration:none;color:#ffffff22;text-shadow:none}
+.glitch{position:fixed;inset:0;z-index:30;pointer-events:none;display:none;background:#020805}
+.glitch.on{display:block;animation:gfade 1.5s forwards}
+.glitch:before,.glitch:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(60,255,138,.12) 3px 4px)}
+.glitch:after{background:linear-gradient(transparent 0 40%,rgba(255,59,92,.25) 40% 43%,transparent 43% 70%,rgba(60,255,138,.3) 70% 72%,transparent 72%);animation:gsl .18s steps(3) infinite}
+.glitch b{position:absolute;left:0;right:0;top:44%;text-align:center;font:800 22px 'Courier New',monospace;letter-spacing:.3em;color:#3cff8a;text-shadow:3px 0 #ff3b5c,-3px 0 #4fb3ff;animation:gsl .12s steps(2) infinite}
+@keyframes gsl{50%{transform:translate(-6px,3px)}}@keyframes gfade{0%{opacity:0}10%{opacity:1}100%{opacity:1}}
+.gov.out{animation:gout 1.4s forwards}@keyframes gout{0%{filter:none}30%{filter:contrast(1.4) saturate(0)}60%{transform:skewX(4deg) translateX(-8px);filter:invert(1) hue-rotate(90deg)}100%{opacity:0}}
 /* win */
 .win{position:fixed;inset:0;background:radial-gradient(ellipse at top,#1d4a33,#0b1f15 70%);color:#fff;display:none;align-items:center;justify-content:center;z-index:20;padding:18px;font-family:Georgia,serif;text-align:center}
 .win.on{display:flex}
@@ -85,7 +104,7 @@ input[type=text],input[type=number],select{width:100%;font:15px Arial;padding:10
 </style></head><body>
 <div class="gov" id="gov"></div>
 <div class="tm" id="tmd"><div class="bx"><div class="th"><span>Algemene voorwaarden<br><small id="pg">Pagina 1 van 847</small></span><span id="tx" style="font-size:22px;cursor:pointer">✕</span></div><div class="tb" id="tbd"></div><div class="tf"><button id="tok">Ik heb alles gelezen (echt waar)</button></div></div></div>
-<div class="hk" id="hk"><div class="in" id="hki"></div></div><div class="scan"></div>
+<div class="hk" id="hk"><canvas id="rain"></canvas><div class="in" id="hki"></div></div><div class="glitch" id="glitch"><b>SYSTEM BREACH</b></div>
 <div class="win" id="win"><div class="c" id="winc"></div></div>
 <script>
 // ================= PAS HIER AAN =================
@@ -105,7 +124,6 @@ function g0(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte �
 function g1(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Cadeaus</div>'+steps(1)+'<div class="f"><h2>Vak II · Ontvangen cadeaus</h2><p class="nt">Vermeld alle cadeaus ontvangen tussen 1 en 24 december, inclusief chocolade, bonnen en knuffels.</p><label>Aantal ontvangen adventscadeautjes</label><input type="number" id="n1" inputmode="numeric"><div class="hint">Tip: tel ze even na. Wij weten het al.</div><label>Geschatte waarde in euro</label><input type="number" id="n2" inputmode="numeric"><label>Aantal gegeven knuffels in 2026</label><input type="number" id="n3" inputmode="numeric"><div class="hint">Een schatting volstaat. Afronden naar boven is toegestaan.</div><div class="err" id="er"></div><button class="btn" id="nx">Volgende</button></div><div class="legal">Bij twijfel kunt u contact opnemen met onze helpdesk, bereikbaar op werkdagen tussen 03:00 en 03:05.</div>';
  $('nx').onclick=()=>{if(!$('n1').value||!$('n2').value||!$('n3').value){$('er').textContent='Alle velden zijn verplicht.';return}st.p=2;save();g2()}}
 function g2(){$('gov').innerHTML=GOV_H+'<div class="crumb">Start › Aangifte › Verklaring</div>'+steps(2)+'<div class="f"><h2>Vak III · Verklaring op eer</h2><p class="nt">Gelieve onderstaande verklaring zorgvuldig te lezen.</p><label class="chk"><input type="checkbox" id="c1"> Ik verklaar dit jaar braaf geweest te zijn.</label><label class="chk"><input type="checkbox" id="c2"> Ik heb geen koekjes van de kerstman opgegeten.</label><label class="chk"><input type="checkbox" id="c3"> <span>Ik ga akkoord met de <a href="#" id="vw" style="color:#2b3a55;font-weight:700">algemene voorwaarden</a> (847 pagina\'s).</span></label><div class="err" id="er"></div><button class="btn" id="nx">Aangifte indienen</button></div><div class="legal">Door op "indienen" te klikken bevestigt u dat alle gegevens correct zijn.</div>';
- document.body.classList.add('g1');buzz(30);
  $('vw').onclick=e=>{e.preventDefault();e.stopPropagation();terms()};
  const b=$('nx');let runs=0;
  const flee=e=>{if(runs<4){e.preventDefault();runs++;b.style.transform='translate('+((Math.random()-.5)*160)+'px,'+(-30-Math.random()*90)+'px) rotate('+((Math.random()-.5)*20)+'deg)';b.textContent=['Aangifte indienen','Aangifte ind1en3n','A4NG1FT3 !!!','ERROR 404 KERST'][runs-1]||'???';buzz(40)}};
@@ -135,100 +153,114 @@ function terms(){const m=$('tmd'),b=$('tbd');b.innerHTML=TERMS.map(t=>'<h4>'+t[0
  b.onscroll=()=>{const f=b.scrollTop/Math.max(1,b.scrollHeight-b.clientHeight);$('pg').textContent='Pagina '+Math.max(1,Math.round(f*847))+' van 847'};
  $('tx').onclick=$('tok').onclick=()=>{m.classList.remove('on');const c=$('c3');if(c)c.checked=true}}
 // ---------- hack ----------
-const HK=$('hk'),HI=$('hki');let T=0,timer=null;
-function hacked(){document.body.classList.remove('g1');document.body.classList.add('g2');buzz([100,50,100,50,300]);
- setTimeout(()=>{document.body.classList.remove('g2');st.p=3;st.m=0;save();HK.classList.add('on');intro()},1600)}
+const HK=$('hk'),HI=$('hki');let timer=null;
+const OLs='stroke="#0b1f12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const GR=`<svg viewBox="0 0 200 300" class="gsv"><defs><radialGradient id="ge"><stop offset="0" stop-color="#f4ffb0"/><stop offset="1" stop-color="#3cff8a"/></radialGradient><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21402c"/><stop offset="1" stop-color="#0a140e"/></linearGradient></defs><g ${OLs}><path d="M30 300 q-10 -140 30 -200 q40 -70 80 0 q40 60 30 200z" fill="url(#gc)"/><path d="M48 120 q52 -120 104 0 q-10 40 -52 44 q-42 -4 -52 -44z" fill="#050a07"/><path d="M30 200 l-26 30 l8 4 l-4 14 l14 -8 l8 10 l6 -20z" fill="#2f5a3c"/><path d="M170 200 l26 30 l-8 4 l4 14 l-14 -8 l-8 10 l-6 -20z" fill="#2f5a3c"/></g><g class="geye"><ellipse cx="80" cy="118" rx="15" ry="9" fill="url(#ge)" transform="rotate(14 80 118)"/><ellipse cx="120" cy="118" rx="15" ry="9" fill="url(#ge)" transform="rotate(-14 120 118)"/><circle cx="83" cy="119" r="4" fill="#050a07"/><circle cx="117" cy="119" r="4" fill="#050a07"/></g><path d="M74 146 q26 18 52 0 q-26 7 -52 0z" fill="#f4ffb0"/></svg>`;
+const SANTA=`<svg viewBox="0 0 220 230"><g stroke="#2a1a12" stroke-width="5" stroke-linejoin="round"><circle cx="110" cy="120" r="56" fill="#f2c7a0"/><path d="M52 130 q0 90 58 96 q58 -6 58 -96 q-22 32 -58 30 q-36 2 -58 -30z" fill="#fff"/><path d="M54 84 q56 -90 122 -10 l22 44 l-12 6 l-14 -28 q-44 -22 -118 0z" fill="#c62a36"/><rect x="48" y="76" width="124" height="24" rx="12" fill="#fff"/><circle cx="198" cy="126" r="14" fill="#fff"/></g><circle cx="90" cy="122" r="8" fill="#1a1a1a"/><circle cx="130" cy="122" r="8" fill="#1a1a1a"/><ellipse cx="110" cy="140" rx="11" ry="9" fill="#e98a7a" stroke="#2a1a12" stroke-width="3"/></svg>`;
+function hacked(){buzz([100,50,100,50,300]);$('gov').classList.add('out');const gl=$('glitch');gl.classList.add('on');setTimeout(()=>{gl.classList.remove('on');st.p=3;st.m=0;save();HK.classList.add('on');startRain();intro()},1500)}
+// matrix-regen
+let rainOn=false;function startRain(){if(rainOn)return;rainOn=true;const c=$('rain'),x=c.getContext('2d');const fit=()=>{c.width=innerWidth;c.height=innerHeight};fit();addEventListener('resize',fit);const fs=16;let cols=[];const CH='01✦❄☆*#ⓖ<>/';
+ (function f(){if(cols.length!==Math.ceil(c.width/fs))cols=Array.from({length:Math.ceil(c.width/fs)},()=>Math.random()*-50);x.fillStyle='rgba(3,10,6,.12)';x.fillRect(0,0,c.width,c.height);x.font=fs+'px Courier New';
+  cols.forEach((y,i)=>{const ch=CH[Math.floor(Math.random()*CH.length)];x.fillStyle=Math.random()<.04?'#d8ffe6':'rgba(60,255,138,.55)';x.fillText(ch,i*fs,y*fs);cols[i]=y*fs>c.height&&Math.random()>.975?0:y+1});setTimeout(()=>requestAnimationFrame(f),55)})()}
 function startClock(){if(timer)return;if(!st.end)st.end=Date.now()+12*60*1000;save();timer=setInterval(tick,250);tick()}
-function tick(){const ms=st.end-Date.now();const c=document.getElementById('clk');if(ms<=0){clearInterval(timer);timer=null;return boom()}if(c){const s=Math.ceil(ms/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}}
-function boom(){HI.innerHTML='<div class="grinch">😈</div><h3>TE LAAT.</h3><p>De Grinch heeft kerst gestolen…</p><p>…grapje. Hij is gewoon even koffie gaan halen. Je krijgt nog 12 minuten.</p><button class="gb" id="rt">&gt; OPNIEUW PROBEREN</button>';$('rt').onclick=()=>{st.end=Date.now()+12*60*1000;save();startClock();mission()}}
-function hdr(){return '<div class="bar"><span>GRINCH-OS v6.6.6</span><span>MISSIE '+(st.m+1)+'/4</span></div><div class="clock" id="clk">12:00</div><div class="bar" style="justify-content:center;opacity:.7">tot kerst definitief geannuleerd wordt</div>'}
-function type(el,txt,cb){let i=0;el.innerHTML='';const iv=setInterval(()=>{el.innerHTML=txt.slice(0,++i).replace(/\n/g,'<br>')+'<span class="cur">█</span>';if(i>=txt.length){clearInterval(iv);el.innerHTML=el.innerHTML.replace('<span class="cur">█</span>','');cb&&cb()}},18)}
-function intro(){HI.innerHTML='<div class="grinch">😈</div><div class="term" id="tt"></div>';
- type($('tt'),'> VERBINDING OVERGENOMEN\n> GEBRUIKER: '+NAME.toUpperCase()+'\n\nHA. HA. HA.\nIk ben de Grinch en ik heb dit systeem gehackt.\nAlle cadeaus van 2026 worden binnen 12 minuten gewist.\n\nTenzij jij mijn 4 beveiligingen kraakt.\nWat je niet gaat lukken.\n',()=>{HI.insertAdjacentHTML('beforeend','<button class="gb" id="go">&gt; HET SYSTEEM REDDEN</button>');$('go').onclick=()=>{startClock();mission()}})}
-function mission(){[m1,m2,m3,m4][st.m]()}
-function next(){st.m++;save();buzz([40,30,80]);if(st.m>=4)return won();HI.innerHTML=hdr()+'<h3 class="ok">✔ BEVEILIGING '+st.m+' GEKRAAKT</h3><p>De Grinch is boos. "Geluk," moppert hij. "De volgende krijg je nooit."</p><button class="gb" id="hnx">&gt; VOLGENDE</button>';$('hnx').onclick=mission;tick()}
-// M1: whack-a-grinch
+function tick(){const ms=st.end-Date.now();if(ms<=0){clearInterval(timer);timer=null;return boom()}const c=$('clk'),r=$('ring');if(c){const s=Math.ceil(ms/1000);c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}if(r){const f=ms/(12*60*1000);r.style.strokeDashoffset=(1-f)*276;r.style.stroke=f<.25?'#ff3b5c':'#3cff8a'}}
+function boom(){HI.innerHTML='<div class="hero"><div class="gav big">'+GR+'</div></div><div class="pan"><div class="ttl red">SYSTEEM VERLOREN</div><p>De Grinch heeft kerst gestolen…</p><p class="dim">…grapje. Hij is koffie gaan halen. Je krijgt nog 12 minuten.</p><button class="gb" id="rt">Opnieuw proberen</button></div>';$('rt').onclick=()=>{st.end=Date.now()+12*60*1000;save();startClock();mission()}}
+function hdr(title,sub){return '<div class="hud"><div class="brand">GRINCH<span>//</span>OS</div><div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" id="ring" class="rng"/></svg><b id="clk">12:00</b></div><div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<st.m?'ok':i===st.m?'cur':'')+'"></i>').join('')+'</div></div><div class="mt"><span>BEVEILIGING '+(st.m+1)+' / 4</span><b>'+title+'</b><em>'+sub+'</em></div>'}
+function type(el,txt,cb){let i=0;el.innerHTML='';const iv=setInterval(()=>{if(!el.isConnected){clearInterval(iv);return}el.innerHTML=txt.slice(0,++i).replace(/\n/g,'<br>')+'<span class="cur">▍</span>';if(i>=txt.length){clearInterval(iv);el.innerHTML=el.innerHTML.replace('<span class="cur">▍</span>','');cb&&cb()}},20)}
+function intro(){HI.innerHTML='<div class="hero"><div class="gav big">'+GR+'</div></div><div class="pan"><div class="ttl">INKOMEND BERICHT</div><div class="term" id="tt"></div></div>';
+ type($('tt'),'Verbinding overgenomen.\nGebruiker: '+NAME+'.\n\nHa. Ha. Ha.\nIk ben de Grinch. Ik heb dit systeem gehackt.\nAlle cadeaus van 2026 worden over 12 minuten gewist.\n\nTenzij jij mijn 4 beveiligingen kraakt.\nWat je niet gaat lukken.',()=>{$('tt').parentElement.insertAdjacentHTML('beforeend','<button class="gb" id="go">Het systeem redden</button>');$('go').onclick=()=>{startClock();mission()}})}
+function mission(){window.scrollTo(0,0);[m1,m2,m3,m4][st.m]()}
+const TAUNT=['"Geluk. Puur geluk."','"Oké. Maar de volgende krijg je NOOIT."','"Hmpf. Ik had je onderschat. Nu kom ík zelf."'];
+function next(){st.m++;save();buzz([40,30,80]);if(st.m>=4)return won();HI.innerHTML=hdr('Beveiliging gekraakt','')+'<div class="pan center"><div class="okbig"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M18 31 l8 8 l16 -18"/></svg></div><div class="ttl">TOEGANG VERKREGEN</div><div class="gq"><div class="gav sm">'+GR+'</div><p>'+TAUNT[st.m-1]+'</p></div><button class="gb" id="hnx">Volgende beveiliging</button></div>';$('hnx').onclick=mission;tick()}
+// M1: mep de Grinch
 function m1(){const NEED=15,TIME=30;let n=0,t=TIME,run=false,tm=[];
- HI.innerHTML=hdr()+'<h3>BEVEILIGING 1 · MEP DE GRINCH</h3><p>De Grinch kruipt uit de schouwen. Mep hem '+NEED+' keer binnen '+TIME+' seconden. Raak de kerstman 🎅 niet: dat kost je 2 punten!</p><div class="hud2"><span id="sc">😈 0/'+NEED+'</span><span id="tl">⏱ '+TIME+'</span></div><div class="holes" id="ho">'+Array.from({length:9},(_,i)=>'<div class="hole" data-i="'+i+'"><div class="pop"></div><div class="chim"></div></div>').join('')+'</div><button class="gb" id="sb">&gt; START</button>';tick();
+ HI.innerHTML=hdr('Mep de Grinch','Tik de Grinch '+NEED+' keer binnen '+TIME+' s. Raak je de kerstman: −2.')+'<div class="pan"><div class="stats"><div><small>GERAAKT</small><b id="sc">0/'+NEED+'</b></div><div><small>TIJD</small><b id="tl">'+TIME+'</b></div></div><div class="holes" id="ho">'+Array.from({length:9},(_,i)=>'<div class="hole" data-i="'+i+'"><div class="pop"></div></div>').join('')+'</div><button class="gb" id="sb">Start</button></div>';tick();
  const H=[...HI.querySelectorAll('.hole')];
- H.forEach(h=>h.onpointerdown=e=>{e.preventDefault();if(!run)return;const p=h.querySelector('.pop');if(!h.classList.contains('up'))return;const who=p.dataset.w;h.classList.remove('up');h.classList.add('hit');setTimeout(()=>h.classList.remove('hit'),250);if(who==='g'){n++;buzz(20)}else{n=Math.max(0,n-2);buzz(200);shake($('ho'))}$('sc').textContent='😈 '+n+'/'+NEED;if(n>=NEED){end(true)}});
- function pop(){if(!run)return;const free=H.filter(h=>!h.classList.contains('up'));if(free.length){const h=free[Math.floor(Math.random()*free.length)],p=h.querySelector('.pop'),santa=Math.random()<.22;p.textContent=santa?'🎅':'😈';p.dataset.w=santa?'s':'g';h.classList.add('up');const life=Math.max(520,950-n*25);tm.push(setTimeout(()=>h.classList.remove('up'),life))}tm.push(setTimeout(pop,Math.max(330,620-n*15)))}
- function end(ok){run=false;tm.forEach(clearTimeout);H.forEach(h=>h.classList.remove('up'));if(ok)return next();HI.insertAdjacentHTML('beforeend','');$('sb').style.display='block';$('sb').textContent='> NOG EENS';$('sc').textContent='Te traag! 😈 lacht je uit.'}
- $('sb').onclick=()=>{$('sb').style.display='none';n=0;t=TIME;run=true;$('sc').textContent='😈 0/'+NEED;pop();const iv=setInterval(()=>{if(!run||!$('tl')){clearInterval(iv);return}t--;$('tl').textContent='⏱ '+t;if(t<=0){clearInterval(iv);end(false)}},1000);tm.push(iv)}}
-// M2: stroomkabels draaien
+ H.forEach(h=>h.onpointerdown=e=>{e.preventDefault();if(!run||!h.classList.contains('up'))return;const who=h.querySelector('.pop').dataset.w;h.classList.remove('up');h.classList.add(who==='g'?'hit':'bad');setTimeout(()=>h.classList.remove('hit','bad'),300);if(who==='g'){n++;buzz(20)}else{n=Math.max(0,n-2);buzz(200);shake($('ho'))}$('sc').textContent=n+'/'+NEED;if(n>=NEED)end(true)});
+ function pop(){if(!run)return;const free=H.filter(h=>!h.classList.contains('up'));if(free.length){const h=free[Math.floor(Math.random()*free.length)],p=h.querySelector('.pop'),santa=Math.random()<.22;p.innerHTML=santa?SANTA:GR;p.dataset.w=santa?'s':'g';h.classList.add('up');tm.push(setTimeout(()=>h.classList.remove('up'),Math.max(560,980-n*25)))}tm.push(setTimeout(pop,Math.max(340,640-n*15)))}
+ function end(ok){run=false;tm.forEach(x=>{clearTimeout(x);clearInterval(x)});H.forEach(h=>h.classList.remove('up'));if(ok)return next();$('sb').style.display='block';$('sb').textContent='Nog eens';$('sc').textContent='te traag'}
+ $('sb').onclick=()=>{$('sb').style.display='none';n=0;t=TIME;run=true;$('sc').textContent='0/'+NEED;$('tl').textContent=t;pop();const iv=setInterval(()=>{if(!run||!$('tl')){clearInterval(iv);return}t--;$('tl').textContent=t;if(t<=0){clearInterval(iv);end(false)}},1000);tm.push(iv)}}
+// M2: stroom
 function m2(){const N=5,R=s=>((s<<1)|(s>>3))&15;let g;
  function gen(){const inR=Math.floor(Math.random()*N),outR=Math.floor(Math.random()*N);let path=null;
   const dfs=(x,y,seen,p)=>{if(path)return;p.push([x,y]);if(x===N-1&&y===outR&&p.length>=N+2){path=p.slice();return}const d=[[1,0],[0,1],[0,-1],[-1,0]].sort(()=>Math.random()-.5);for(const[dx,dy]of d){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N||seen.has(nx+','+ny))continue;seen.add(nx+','+ny);dfs(nx,ny,seen,p);if(path)return;seen.delete(nx+','+ny)}p.pop()};
   dfs(0,inR,new Set(['0,'+inR]),[]);
-  const B={N:1,E:2,S:4,W:8};const dirOf=(a,b)=>b[0]>a[0]?'E':b[0]<a[0]?'W':b[1]>a[1]?'S':'N';const opp={N:'S',S:'N',E:'W',W:'E'};
+  const B={N:1,E:2,S:4,W:8};const dirOf=(a,b)=>b[0]>a[0]?'E':b[0]<a[0]?'W':b[1]>a[1]?'S':'N';
   g=Array.from({length:N},()=>Array.from({length:N},()=>({m:Math.random()<.5?5:3})));
-  path.forEach((c,i)=>{let m=0;const prev=i?dirOf(c,path[i-1]):'W',nx=i<path.length-1?dirOf(c,path[i+1]):'E';m=B[prev]|B[nx];g[c[1]][c[0]].m=m});
+  path.forEach((c,i)=>{const prev=i?dirOf(c,path[i-1]):'W',nx=i<path.length-1?dirOf(c,path[i+1]):'E';g[c[1]][c[0]].m=B[prev]|B[nx]});
   for(const row of g)for(const c of row){c.sol=c.m;const k=1+Math.floor(Math.random()*3);for(let i=0;i<k;i++)c.m=R(c.m)}
   return{inR,outR}}
  const{inR,outR}=gen();let moves=0;
  function powered(){const on=new Set();const q=[];if(g[inR][0].m&8){q.push([0,inR]);on.add('0,'+inR)}const D=[[1,0,2,8],[-1,0,8,2],[0,1,4,1],[0,-1,1,4]];
   while(q.length){const[x,y]=q.shift();for(const[dx,dy,a,b]of D){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=N||ny>=N)continue;if((g[y][x].m&a)&&(g[ny][nx].m&b)&&!on.has(nx+','+ny)){on.add(nx+','+ny);q.push([nx,ny])}}}return on}
- function tileSVG(m,lit){const c=lit?'#b6ff7a':'#2f6b2f',w=lit?9:7;let s='<svg viewBox="0 0 60 60"><rect x="1" y="1" width="58" height="58" rx="6" fill="#0d2614" stroke="#1a3d20"/>';const L={1:'30,30 30,0',2:'30,30 60,30',4:'30,30 30,60',8:'30,30 0,30'};for(const k of[1,2,4,8])if(m&k)s+='<polyline points="'+L[k]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(lit?' filter="url(#gl)"':'')+'/>';s+='<circle cx="30" cy="30" r="'+(lit?7:5)+'" fill="'+c+'"/></svg>';return s}
+ function tileSVG(m,lit){const c=lit?'#7dffb2':'#1f5a35';let s='<svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="10" fill="'+(lit?'#0f2e1c':'#08160e')+'" stroke="'+(lit?'#3cff8a66':'#16341f')+'"/>';const L={1:'M30 30 V0',2:'M30 30 H60',4:'M30 30 V60',8:'M30 30 H0'};for(const k of[1,2,4,8])if(m&k)s+='<path d="'+L[k]+'" stroke="'+c+'" stroke-width="'+(lit?8:7)+'" stroke-linecap="round"'+(lit?' filter="url(#gl)"':'')+'/>';s+='<circle cx="30" cy="30" r="'+(lit?8:6)+'" fill="'+c+'"/></svg>';return s}
+ const SRC='<svg viewBox="0 0 40 40"><path d="M23 3 L9 22 h10 l-3 15 l15 -21 h-10z" fill="#ffd84a" stroke="#a87a00" stroke-width="2" filter="url(#gl)"/></svg>',TREE='<svg viewBox="0 0 40 46"><path d="M20 2 L32 18 h-6 l9 12 h-7 l8 10 H4 l8 -10 H5 l9 -12 H8z" fill="#3cff8a" stroke="#0b5a2a" stroke-width="2"/><rect x="17" y="40" width="6" height="5" fill="#8a5a2a"/></svg>';
  function r(){const on=powered();const done=on.has((N-1)+','+outR)&&(g[outR][N-1].m&2);
-  HI.innerHTML=hdr()+'<h3>BEVEILIGING 2 · DE STROOM</h3><p>De Grinch heeft de stroom van de kerstboom afgesneden. Tik op de stukjes kabel om ze te draaien, tot de stroom van ⚡ tot 🎄 loopt.</p><svg width="0" height="0"><filter id="gl"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><div class="pipes">'+g.map((row,y)=>'<div class="side">'+(y===inR?'⚡':'')+'</div>'+row.map((c,x)=>'<div class="pt" data-x="'+x+'" data-y="'+y+'">'+tileSVG(c.m,on.has(x+','+y))+'</div>').join('')+'<div class="side">'+(y===outR?'🎄':'')+'</div>').join('')+'</div><p style="font-size:12px;opacity:.8;text-align:center">Draaibewegingen: '+moves+'</p>';tick();
-  if(done){buzz([40,30,80]);HI.querySelector('.pipes').classList.add('win');setTimeout(next,1200);return}
+  HI.innerHTML=hdr('De stroom','Draai de kabels tot de stroom van de bliksem tot de kerstboom loopt.')+'<div class="pan"><svg width="0" height="0" style="position:absolute"><filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><div class="pipes'+(done?' win':'')+'">'+g.map((row,y)=>'<div class="side">'+(y===inR?SRC:'')+'</div>'+row.map((c,x)=>'<div class="pt" data-x="'+x+'" data-y="'+y+'">'+tileSVG(c.m,on.has(x+','+y))+'</div>').join('')+'<div class="side'+(done?' lit':'')+'">'+(y===outR?TREE:'')+'</div>').join('')+'</div><div class="stats"><div><small>DRAAIBEWEGINGEN</small><b>'+moves+'</b></div><div><small>STATUS</small><b>'+(done?'STROOM ✓':'GEEN STROOM')+'</b></div></div></div>';tick();
+  if(done){buzz([40,30,80]);setTimeout(next,1300);return}
   HI.querySelectorAll('.pt').forEach(t=>t.onclick=()=>{const c=g[+t.dataset.y][+t.dataset.x];c.m=R(c.m);moves++;buzz(10);r()})}
  r()}
-// M3: kerstslinger (.io-stijl)
-function m3(){const NEED=5;let n=0,run=false,raf;
- HI.innerHTML=hdr()+'<h3>BEVEILIGING 3 · DE KERSTSLINGER</h3><p>Stuur de kerstslinger met je vinger: hij volgt je vinger over het scherm. Eet '+NEED+' datapakjes 🎁. Pas op voor de Grinch-virussen 🦠: die maken je slinger korter!</p><div class="hud2"><span id="sc">🎁 0/'+NEED+'</span><span></span></div><canvas id="sn" class="sn"></canvas><button class="gb" id="sb">&gt; START</button>';tick();
- const cv=$('sn'),W=Math.min(HI.clientWidth-8,360),H=Math.round(W*1.2),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);
- let hx,hy,ang,tx,ty,trail,len,gifts,bugs,hitT=0;
- const rp=()=>[30+Math.random()*(W-60),30+Math.random()*(H-60)];
- function reset(){hx=W/2;hy=H/2;ang=-Math.PI/2;tx=hx;ty=hy-50;trail=[];len=14;n=0;gifts=[rp(),rp()];bugs=[rp(),rp()].map(p=>({x:p[0],y:p[1],vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4}));$('sc').textContent='🎁 0/'+NEED}
+// tekenhulpjes canvas
+function drawGift(x,cx,cy,s,c){x.save();x.translate(cx,cy);x.shadowColor=c;x.shadowBlur=14;x.fillStyle=c;x.fillRect(-s/2,-s/2+3,s,s-3);x.shadowBlur=0;x.fillStyle='#fff3';x.fillRect(-s/2,-s/2+3,s,4);x.fillStyle='#ffd84a';x.fillRect(-2.5,-s/2+3,5,s-3);x.fillRect(-s/2,-1,s,5);x.beginPath();x.ellipse(-5,-s/2+1,6,4,-.5,0,7);x.ellipse(5,-s/2+1,6,4,.5,0,7);x.fill();x.restore()}
+function drawVirus(x,cx,cy,r,t){x.save();x.translate(cx,cy);x.rotate(t);x.shadowColor='#b6ff3c';x.shadowBlur=16;x.strokeStyle='#b6ff3c';x.lineWidth=3;for(let i=0;i<8;i++){const a=i*Math.PI/4;x.beginPath();x.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7);x.lineTo(Math.cos(a)*r*1.25,Math.sin(a)*r*1.25);x.stroke();x.beginPath();x.arc(Math.cos(a)*r*1.3,Math.sin(a)*r*1.3,2.5,0,7);x.fillStyle='#b6ff3c';x.fill()}x.fillStyle='#2c5a12';x.beginPath();x.arc(0,0,r*.8,0,7);x.fill();x.stroke();x.fillStyle='#d8ff8a';x.beginPath();x.arc(-r*.25,-r*.2,r*.16,0,7);x.arc(r*.25,-r*.2,r*.16,0,7);x.fill();x.restore()}
+function drawTree(x,cx,cy,s){x.save();x.translate(cx,cy);x.shadowColor='#3cff8a';x.shadowBlur=18;x.fillStyle='#2fe07a';x.beginPath();x.moveTo(0,-s);[[.45,-.35],[.25,-.35],[.6,.25],[.32,.25],[.75,.8],[-.75,.8],[-.32,.25],[-.6,.25],[-.25,-.35],[-.45,-.35]].forEach(([a,b])=>x.lineTo(a*s,b*s));x.closePath();x.fill();x.shadowBlur=0;x.fillStyle='#8a5a2a';x.fillRect(-s*.12,s*.8,s*.24,s*.25);['#ff3b5c','#ffd84a','#4fb3ff'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc([-.25,.2,-.05][i]*s,[-.05,.35,.55][i]*s,s*.08,0,7);x.fill()});x.fillStyle='#ffd84a';x.shadowColor='#ffd84a';x.shadowBlur=12;star(x,0,-s,s*.18);x.restore()}
+function star(x,cx,cy,r){x.beginPath();for(let k=0;k<10;k++){const rr=k%2?r*.45:r,a=k*Math.PI/5-Math.PI/2;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+function grid(x,W,H){x.fillStyle='#030a06';x.fillRect(0,0,W,H);x.strokeStyle='rgba(60,255,138,.08)';x.lineWidth=1;for(let i=0;i<W;i+=26){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=26){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}}
+// M3: kerstslinger
+function m3(){const NEED=5;let n=0,run=false;
+ HI.innerHTML=hdr('De kerstslinger','Sleep met je vinger: de slinger volgt je. Verzamel '+NEED+' datapakjes en ontwijk de virussen.')+'<div class="pan"><div class="stats"><div><small>PAKJES</small><b id="sc">0/'+NEED+'</b></div><div><small>LENGTE</small><b id="ln">14</b></div></div><canvas id="sn" class="cv"></canvas><button class="gb" id="sb">Start</button></div>';tick();
+ const cv=$('sn'),W=Math.min(HI.clientWidth-40,380),H=Math.round(W*1.15),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);
+ let hx,hy,ang,tx,ty,trail,len,gifts,bugs,hitT=0;const GC=['#ff3b5c','#4fb3ff','#ffd84a','#c06cff'];
+ const rp=()=>[34+Math.random()*(W-68),34+Math.random()*(H-68)];
+ function reset(){hx=W/2;hy=H/2;ang=-Math.PI/2;tx=hx;ty=hy-50;trail=[];len=14;n=0;gifts=[[...rp(),0],[...rp(),1]];bugs=[rp(),rp()].map(p=>({x:p[0],y:p[1],vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5}));$('sc').textContent='0/'+NEED}
  const pos=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top};
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pos(e)});cv.addEventListener('pointermove',pos);
  function frame(ts){if(!run||!cv.isConnected){run=false;return}
   const want=Math.atan2(ty-hy,tx-hx);let da=want-ang;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
-  if(Math.hypot(tx-hx,ty-hy)>8)ang+=Math.max(-.12,Math.min(.12,da));const sp=2.6;hx+=Math.cos(ang)*sp;hy+=Math.sin(ang)*sp;
+  if(Math.hypot(tx-hx,ty-hy)>8)ang+=Math.max(-.12,Math.min(.12,da));hx+=Math.cos(ang)*2.7;hy+=Math.sin(ang)*2.7;
   if(hx<10||hx>W-10){ang=Math.PI-ang;hx=Math.max(10,Math.min(W-10,hx))}if(hy<10||hy>H-10){ang=-ang;hy=Math.max(10,Math.min(H-10,hy))}
   trail.unshift([hx,hy]);if(trail.length>len*4)trail.length=len*4;
-  gifts=gifts.map(gp=>{if(Math.hypot(gp[0]-hx,gp[1]-hy)<22){n++;len+=5;buzz(30);$('sc').textContent='🎁 '+n+'/'+NEED;return rp()}return gp});
-  bugs.forEach(b=>{b.x+=b.vx;b.y+=b.vy;if(b.x<15||b.x>W-15)b.vx*=-1;if(b.y<15||b.y>H-15)b.vy*=-1;if(ts>hitT&&Math.hypot(b.x-hx,b.y-hy)<20){len=Math.max(8,len-5);hitT=ts+1000;buzz(180);shake(cv)}});
-  x.fillStyle='#06120a';x.fillRect(0,0,W,H);x.strokeStyle='#0f2a16';for(let i=0;i<W;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=24){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.font='26px serif';gifts.forEach(gp=>x.fillText('🎁',gp[0],gp[1]));x.font='24px serif';bugs.forEach(b=>x.fillText('🦠',b.x,b.y));
-  const C=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'];x.strokeStyle='#2f6b2f';x.lineWidth=3;x.beginPath();for(let i=0;i<trail.length;i+=4){const p=trail[i];i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
-  for(let i=trail.length-1;i>=0;i-=4){const p=trail[i],k=Math.floor(i/4);x.fillStyle=k?C[k%4]:'#b6ff7a';x.globalAlpha=ts<hitT&&Math.floor(ts/100)%2?.4:1;x.beginPath();x.arc(p[0],p[1],k?7:10,0,7);x.fill()}x.globalAlpha=1;
-  x.strokeStyle='#ffffff33';x.setLineDash([4,6]);x.beginPath();x.arc(tx,ty,14,0,7);x.stroke();x.setLineDash([]);
-  if(n>=NEED){run=false;return setTimeout(next,500)}raf=requestAnimationFrame(frame)}
- reset();x.fillStyle='#06120a';x.fillRect(0,0,W,H);
- $('sb').onclick=()=>{$('sb').style.display='none';reset();run=true;raf=requestAnimationFrame(frame)}}
+  gifts=gifts.map(gp=>{if(Math.hypot(gp[0]-hx,gp[1]-hy)<24){n++;len+=5;buzz(30);$('sc').textContent=n+'/'+NEED;$('ln').textContent=len;return[...rp(),(gp[2]+2)%4]}return gp});
+  bugs.forEach(b=>{b.x+=b.vx;b.y+=b.vy;if(b.x<18||b.x>W-18)b.vx*=-1;if(b.y<18||b.y>H-18)b.vy*=-1;if(ts>hitT&&Math.hypot(b.x-hx,b.y-hy)<24){len=Math.max(8,len-5);$('ln').textContent=len;hitT=ts+1000;buzz(180);shake(cv)}});
+  grid(x,W,H);
+  gifts.forEach(gp=>drawGift(x,gp[0],gp[1]+Math.sin(ts/300+gp[0])*3,22,GC[gp[2]]));bugs.forEach(b=>drawVirus(x,b.x,b.y,12,ts/700));
+  const C=['#ff3b5c','#ffd84a','#3cff8a','#4fb3ff'];x.strokeStyle='rgba(60,255,138,.45)';x.lineWidth=2;x.beginPath();for(let i=0;i<trail.length;i+=4){const p=trail[i];i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
+  const blink=ts<hitT&&Math.floor(ts/100)%2;for(let i=trail.length-1;i>=0;i-=4){const p=trail[i],k=Math.floor(i/4);x.globalAlpha=blink?.35:1;x.shadowColor=k?C[k%4]:'#fff';x.shadowBlur=14;x.fillStyle=k?C[k%4]:'#eafff2';x.beginPath();x.arc(p[0],p[1],k?6.5:9,0,7);x.fill()}x.shadowBlur=0;x.globalAlpha=1;
+  x.strokeStyle='rgba(255,255,255,.25)';x.setLineDash([4,6]);x.beginPath();x.arc(tx,ty,15,0,7);x.stroke();x.setLineDash([]);
+  if(n>=NEED){run=false;return setTimeout(next,500)}requestAnimationFrame(frame)}
+ reset();grid(x,W,H);$('sb').onclick=()=>{$('sb').style.display='none';reset();run=true;requestAnimationFrame(frame)}}
 // M4: eindbaas
 function m4(){const HP=25;
- HI.innerHTML=hdr()+'<h3>EINDBAAS · DE GRINCH ZELF</h3><p>Sleep je kerstboom heen en weer. Hij schiet vanzelf sterretjes ✨. Ontwijk de sneeuwballen ❄️. Je hebt 3 levens.</p><div class="hud2"><span id="lv">❤️❤️❤️</span><span id="hp"></span></div><div class="hpbar"><i id="hb"></i></div><canvas id="bs" class="bs"></canvas><button class="gb" id="sb">&gt; VECHT!</button>';tick();
- const cv=$('bs'),W=Math.min(HI.clientWidth-8,360),H=Math.round(W*1.25),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);
- let px=W/2,hp=HP,lives=3,shots=[],balls=[],gx=W/2,t0=0,lastShot=0,lastBall=0,run=false,raf,inv=0,stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.3]);
- const upd=()=>{$('hb').style.width=(hp/HP*100)+'%';$('lv').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)};upd();
- const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(20,Math.min(W-20,e.clientX-r.left))};
+ HI.innerHTML=hdr('De Grinch zelf','Sleep de kerstboom heen en weer. Hij vuurt vanzelf sterren af. Ontwijk de sneeuwballen.')+'<div class="pan"><div class="boss"><div class="bn">DE GRINCH</div><div class="hpbar"><i id="hb"></i></div></div><canvas id="bs" class="cv"></canvas><div class="stats"><div><small>LEVENS</small><b id="lv"></b></div><div><small>STATUS</small><b id="bst">KLAAR</b></div></div><button class="gb" id="sb">Vecht</button></div>';tick();
+ const cv=$('bs'),W=Math.min(HI.clientWidth-40,380),H=Math.round(W*1.25),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(d,d);
+ const gimg=new Image();gimg.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GR.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'));
+ let px=W/2,hp=HP,lives=3,shots=[],balls=[],t0=0,lastShot=0,lastBall=0,run=false,inv=0,gx=W/2,gy=70,flash=0,stars=Array.from({length:50},()=>[Math.random()*W,Math.random()*H,Math.random()*1.4+.3]);
+ const upd=()=>{$('hb').style.width=(hp/HP*100)+'%';$('lv').innerHTML='<span class="hearts">'+'♥'.repeat(lives)+'<s>'+'♥'.repeat(3-lives)+'</s></span>'};upd();
+ const mv=e=>{const r=cv.getBoundingClientRect();px=Math.max(22,Math.min(W-22,e.clientX-r.left))};
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mv(e)});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e)});
+ function draw(ts,t){grid(x,W,H);stars.forEach(s=>{x.fillStyle='rgba(180,255,210,'+(.25+s[2]*.3)+')';x.fillRect(s[0],(s[1]+t*25*s[2])%H,s[2]*1.4,s[2]*1.4)});
+  x.save();x.shadowColor=flash>ts?'#fff':'#3cff8a';x.shadowBlur=flash>ts?40:22;if(gimg.complete)x.drawImage(gimg,gx-38,gy-52,76,114);x.restore();
+  x.fillStyle='#ffd84a';x.shadowColor='#ffd84a';x.shadowBlur=12;shots.forEach(s=>star(x,s[0],s[1],7));
+  x.shadowColor='#bfe6ff';x.shadowBlur=14;x.fillStyle='#eef8ff';balls.forEach(b=>{x.beginPath();x.arc(b[0],b[1],8,0,7);x.fill()});x.shadowBlur=0;
+  x.globalAlpha=ts<inv&&Math.floor(ts/100)%2?.3:1;drawTree(x,px,H-58,26);x.globalAlpha=1}
  function frame(ts){if(!run||!cv.isConnected){run=false;return}if(!t0)t0=ts;const t=(ts-t0)/1000;
-  gx=W/2+Math.sin(t*1.3)*(W*.36)+Math.sin(t*3.1)*20;const gy=60+Math.sin(t*2)*10;
-  if(ts-lastShot>300){shots.push([px,H-60]);lastShot=ts}
-  const rate=Math.max(380,900-(HP-hp)*22);if(ts-lastBall>rate){balls.push([gx,gy+20,(px-gx)/90+(Math.random()-.5)*1.2,2.2+Math.random()*1.5+(HP-hp)*.06]);lastBall=ts}
-  shots=shots.filter(s=>{s[1]-=7;if(Math.hypot(s[0]-gx,s[1]-gy)<30){hp--;buzz(10);upd();return false}return s[1]>-10});
-  balls=balls.filter(b=>{b[0]+=b[2];b[1]+=b[3];if(ts>inv&&Math.hypot(b[0]-px,b[1]-(H-40))<24){lives--;inv=ts+1200;buzz(250);upd();shake(cv);if(lives<=0){run=false;return false}return false}return b[1]<H+20});
-  // tekenen
-  x.fillStyle='#06120a';x.fillRect(0,0,W,H);x.fillStyle='#b6ff7a55';stars.forEach(s=>{x.fillRect(s[0],(s[1]+t*20*s[2])%H,s[2],s[2])});
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';
-  x.font='52px serif';x.save();x.shadowColor='#7CFC00';x.shadowBlur=18;x.fillText('😈',gx,gy);x.restore();
-  x.font='18px serif';shots.forEach(s=>x.fillText('✨',s[0],s[1]));x.font='22px serif';balls.forEach(b=>x.fillText('❄️',b[0],b[1]));
-  x.globalAlpha=ts<inv&&Math.floor(ts/100)%2?0.3:1;x.font='40px serif';x.fillText('🎄',px,H-40);x.globalAlpha=1;
-  if(hp<=0){run=false;cancelAnimationFrame(raf);buzz([100,50,100,50,300]);return setTimeout(next,600)}
-  if(!run){$('sb').style.display='block';$('sb').textContent='> NOG EENS';x.fillStyle='#ff4d4d';x.font='bold 26px Courier New';x.fillText('GAME OVER',W/2,H/2);return}
-  raf=requestAnimationFrame(frame)}
- $('sb').onclick=()=>{$('sb').style.display='none';hp=HP;lives=3;shots=[];balls=[];t0=0;inv=0;upd();run=true;raf=requestAnimationFrame(frame)};
- x.fillStyle='#06120a';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.font='52px serif';x.fillText('😈',W/2,70);x.font='40px serif';x.fillText('🎄',W/2,H-40)}
-function won(){clearInterval(timer);timer=null;HI.innerHTML='<div class="grinch">😭</div><div class="term" id="tt"></div>';
- type($('tt'),'> FIREWALL HERSTELD\n> GRINCH VERWIJDERD\n\nNEEEEEE…\nHoe kan iemand zo slim zijn?!\nIk ga terug naar mijn berg.\nVrolijk kerstfeest. Bah.\n',()=>{setTimeout(()=>{HK.classList.remove('on');st.p=4;save();final()},900)})}
+  gx=W/2+Math.sin(t*1.3)*(W*.34)+Math.sin(t*3.1)*18;gy=72+Math.sin(t*2)*10;
+  if(ts-lastShot>300){shots.push([px,H-90]);lastShot=ts}
+  const rate=Math.max(380,900-(HP-hp)*22);if(ts-lastBall>rate){balls.push([gx,gy+40,(px-gx)/90+(Math.random()-.5)*1.2,2.2+Math.random()*1.5+(HP-hp)*.06]);lastBall=ts}
+  shots=shots.filter(s=>{s[1]-=7;if(Math.abs(s[0]-gx)<30&&Math.abs(s[1]-gy)<40){hp--;flash=ts+80;buzz(10);upd();return false}return s[1]>-10});
+  balls=balls.filter(b=>{b[0]+=b[2];b[1]+=b[3];if(ts>inv&&Math.hypot(b[0]-px,b[1]-(H-58))<24){lives--;inv=ts+1200;buzz(250);upd();shake(cv);if(lives<=0)run=false;return false}return b[1]<H+20});
+  draw(ts,t);
+  if(hp<=0){run=false;buzz([100,50,100,50,300]);$('bst').textContent='VERSLAGEN';return setTimeout(next,700)}
+  if(!run){$('sb').style.display='block';$('sb').textContent='Nog eens';$('bst').textContent='GAME OVER';x.fillStyle='#ff3b5c';x.font='700 26px Courier New';x.textAlign='center';x.fillText('GAME OVER',W/2,H/2);return}
+  requestAnimationFrame(frame)}
+ $('sb').onclick=()=>{$('sb').style.display='none';hp=HP;lives=3;shots=[];balls=[];t0=0;inv=0;upd();$('bst').textContent='GEVECHT';run=true;requestAnimationFrame(frame)};
+ gimg.onload=()=>draw(0,0);draw(0,0)}
+function won(){clearInterval(timer);timer=null;HI.innerHTML='<div class="hero"><div class="gav big sad">'+GR+'</div></div><div class="pan"><div class="ttl">FIREWALL HERSTELD</div><div class="term" id="tt"></div></div>';
+ type($('tt'),'Neeeee…\nHoe kan iemand zo slim zijn?!\nIk ga terug naar mijn berg.\nVrolijk kerstfeest. Bah.',()=>{setTimeout(()=>{HK.classList.remove('on');st.p=4;save();final()},1200)})}
 function final(){confetti();setTimeout(confetti,800);buzz([80,50,80,50,200]);document.body.style.background='#0b1f15';
  $('win').classList.add('on');$('winc').innerHTML='<div class="k">FEDERALE DIENST KERSTBELASTING</div><div style="font-size:54px">🎄</div><h2>Aangifte verwerkt!</h2><p>Dankzij uw heldhaftige tussenkomst is kerst gered.</p><p>Te betalen kerstbelasting: <b>€ 0,00</b></p><p style="font-size:18px;line-height:1.5">'+PRIZE+'</p><p style="font-size:12px;opacity:.7">Neem een screenshot als bewijs van terugbetaling.</p><button style="background:none;border:0;text-decoration:underline;font-size:11px;color:#3a2414" id="rs">Opnieuw spelen</button>';
  $('rs').onclick=()=>{localStorage.removeItem('h20');location.reload()}}
 function confetti(){const C=['#b8203a','#f2c14e','#fff','#2c6b4a','#8f2f58'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%5];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
 // start
-if(st.p>=4)final();else if(st.p===3){HK.classList.add('on');if(st.end){startClock();mission()}else intro()}else [g0,g1,g2][st.p]();
+if(st.p>=4)final();else if(st.p===3){HK.classList.add('on');startRain();if(st.end){startClock();mission()}else intro()}else [g0,g1,g2][st.p]();
 </script></body></html>
