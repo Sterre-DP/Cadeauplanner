@@ -104,12 +104,15 @@ h4{margin:0 16px 8px;font-size:17px}
 .trophy{margin-top:12px;background:#f2c14e;color:#3a2414;border-radius:99px;padding:8px 14px;font-weight:700;display:inline-block}
 .pet .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.5px),radial-gradient(#fff9 1px,transparent 1.3px);background-size:60px 60px,37px 37px;opacity:.4;pointer-events:none}
 .cf{position:fixed;top:-20px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pup{position:relative;height:100%;display:inline-block}.actor .spr .pup img.pf{height:100%;width:auto;display:block}.actor .spr .pup img.pp{position:absolute;display:none}.pfx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.sball{position:absolute;width:3.2%;aspect-ratio:1;z-index:7;transform:translate(-50%,-50%)}.sball svg{width:100%;height:100%}.sball.poof{transform:translate(-50%,-50%) scale(2.2);opacity:0;transition:all .25s}
+.subs span{background:#000a;padding:.15em .5em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 </style></head><body>
 <div class="home" id="home"></div>
 <div class="pl" id="pl"><div class="stage" id="stage"><div class="cam" id="cam"><canvas id="bg" width="1600" height="900"></canvas><div id="actors"></div></div><div class="date" id="date"></div><div class="stamp" id="stamp"></div><div class="phone" id="phone"></div><div class="card" id="card"></div><div class="subs" id="subs"></div><div class="ui"><button id="mu" title="Geluid">🔊</button><button id="sk" title="Volgende scène">⏭</button><button id="cl" title="Sluiten">✕</button></div><div class="end" id="end"></div><div class="start" id="start"><button id="go">▶ Afspelen</button></div></div><div class="rot">🔄 Draai je gsm voor beeldvullend</div></div>
 <div class="toast" id="toast"></div>
 <script>
-const IMG={s:'n23-sterre.png',n:'n23-nander.png'};
+const IMG={};
 const $=id=>document.getElementById(id);
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
 let P={w:{}};try{P=JSON.parse(localStorage.getItem('nflix'))||P}catch(e){}
@@ -197,7 +200,7 @@ Object.assign(BG,{
   for(let i=0;i<9;i++)pine(80+i*190+rnd()*40,560+rnd()*40,.55+rnd()*.3);wash(0,690,W,H-690,'#eef3fb',1);line([[0,690],[W,690]],4,'rgba(42,26,18,.4)');for(let i=0;i<20;i++)line([[200+i*60,740+(i%2)*30],[220+i*60,745+(i%2)*30]],3,'rgba(42,26,18,.25)')},
  workshop(){paper('#a8744a','#8a5a36');for(let i=0;i<8;i++)line([[i*230,0],[i*230,690]],3,'rgba(42,26,18,.3)');wash(0,0,W,80,'#6a3f22',1);for(let i=0;i<9;i++){g.fillStyle=['#e23b4f','#f2c14e','#3fbf6f','#4f8ef0'][i%4];g.beginPath();g.arc(100+i*180,95,14,0,7);g.fill()}line([[0,90],[W,90]],3,'#2a1a12');
   box(80,170,420,200,'#6a3f22');for(let r=0;r<2;r++)for(let i=0;i<5;i++)gift(100+i*80,190+r*90,60,60,['#b8203a','#2c6b4a','#f2c14e','#4f8ef0','#8f2f58'][(i+r)%5]);
-  text('NOORDPOOL · AFDELING INPAKKEN',1100,200,42,'#f2c14e');box(860,240,480,120,'#2c6b4a');text('Nog 7 dagen tot kerst!',1100,315,40,'#fff');
+  text('NOORDPOOL · AFDELING INPAKKEN',1100,200,42,'#f2c14e');box(860,240,480,120,'#2c6b4a');text('Kerst komt eraan!',1100,315,40,'#fff');
   floor('#7a4a2a');box(0,560,W,50,'#4a4a4a');for(let i=0;i<16;i++){g.fillStyle='#2a2a2a';g.beginPath();g.arc(50+i*100,585,16,0,7);g.fill()}for(let i=0;i<6;i++)gift(120+i*260,500,70,60,['#b8203a','#f2c14e','#4f8ef0'][i%3])},
  stable(){paper('#6a4a2a','#4a321e');for(let i=0;i<10;i++)line([[i*170,0],[i*170,690]],5,'rgba(42,26,18,.5)');lamp(400,160);lamp(1200,160);
   for(let i=0;i<4;i++){box(60+i*390,300,330,390,'#5a3a22');line([[60+i*390,450],[390+i*390,450]],5)}text('DASHER',225,280,30,'#f2c14e');text('DANCER',615,280,30,'#f2c14e');text('PRANCER',1005,280,30,'#f2c14e');text('???',1395,280,30,'#f2c14e');
@@ -214,21 +217,16 @@ Object.assign(BG,{
 
 function paint(name,s=7){seed=s;g.clearRect(0,0,W,H);(BG[name]||BG.dark)()}
 
-// ================= SPEECH (kerstman) =================
-let MUTE=false,voice=null;
-function pickVoice(){const v=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));voice=v.find(v=>/be/i.test(v.lang)&&/male|xander|frank|arnaud|bart|man/i.test(v.name))||v.find(v=>/xander|frank|bart|arnaud|man|male/i.test(v.name))||v.find(v=>/be/i.test(v.lang))||v[0]||null}
-if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t){return new Promise(res=>{if(MUTE||!('speechSynthesis' in window)||!t)return res(false);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,'...'));u.lang=voice?voice.lang:'nl-BE';if(voice)u.voice=voice;u.pitch=.45;u.rate=.88;u.volume=1;let done=false;const f=()=>{if(!done){done=true;res(true)}};u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,Math.max(4000,t.length*120))}catch(e){res(false)}})}
-
+let MUTE=false;
 // ================= SPELER =================
 let RUN=0,PAUSE=false,SKIP=null;
 const sleep=ms=>new Promise(r=>{const t=setTimeout(r,ms);SKIP&&SKIP.push(()=>{clearTimeout(t);r()})});
-function actor(id){let a=$('ac_'+id);if(!a){const b=id.replace(/\d+$/,'');a=document.createElement('div');a.className='actor';a.id='ac_'+id;a.innerHTML='<div class="spr">'+(IMG[b]?'<img src="'+IMG[b]+'">':SVG[b])+'</div>';$('actors').appendChild(a)}return a}
+function actor(id){let a=$('ac_'+id);if(!a){const b=id.replace(/\d+$/,'');a=document.createElement('div');a.className='actor';a.id='ac_'+id;a.innerHTML='<div class="spr">'+(PUP[b]?pupHTML(b):SVG[b])+'</div>';$('actors').appendChild(a);if(PUP[b]){FACE[id]={emo:'neutral'};renderFace(id)}}return a}
 function place(id,o){const a=actor(id);a.style.transition='none';a.style.height=(o.h||72)+'%';a.style.left=o.x+'%';a.style.bottom=(o.y||13)+'%';a.style.transform='translateX(-50%)';a.classList.toggle('flip',!!o.flip);a.style.display=o.hide?'none':'block';a.className='actor'+(o.flip?' flip':'')+(o.cls?' '+o.cls:'');if(o.z)a.style.zIndex=o.z}
 function walk(id,x,dur=2,o={}){const a=actor(id);a.classList.add('walk');if(o.flip!==undefined)a.classList.toggle('flip',o.flip);a.style.transition='left '+dur+'s linear';void a.offsetWidth;a.style.left=x+'%';setTimeout(()=>a.classList.remove('walk'),dur*1000)}
 function cls(id,c,on=true){actor(id).classList.toggle(c,on)}
 function bubble(id,txt,ms=2600){const a=actor(id);const b=document.createElement('div');b.className='bub';b.innerHTML=txt;const st=$('stage').getBoundingClientRect(),ar=a.getBoundingClientRect();const cx=(ar.left+ar.width/2-st.left)/st.width*100;const top=Math.max(2,(ar.top-st.top)/st.height*100-2);const side=cx<50?1:-1;b.style.left=Math.min(82,Math.max(18,cx+side*16))+'%';b.style.top=top+'%';b.dataset.side=side>0?'l':'r';$('stage').appendChild(b);requestAnimationFrame(()=>b.classList.add('on'));chime(1046,.05);setTimeout(()=>{b.classList.remove('on');setTimeout(()=>b.remove(),300)},ms)}
-function hearts(x,y,n=6){for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💕','💗'][i%3];h.style.left=(x+(Math.random()-.5)*8)+'%';h.style.top=y+'%';$('stage').appendChild(h);setTimeout(()=>h.remove(),2300)},i*180)}
+function hearts(x,y,n=6){for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('div');h.className='heart';h.innerHTML='<svg viewBox="0 0 40 36" width="100%"><path d="M20 34 C-6 16 2 -4 20 8 C38 -4 46 16 20 34Z" fill="'+['#e5304a','#ff6f91','#ff9ab5'][i%3]+'" stroke="#2a1a12" stroke-width="3"/></svg>';h.style.width='3.2%';h.style.left=(x+(Math.random()-.5)*8)+'%';h.style.top=y+'%';$('stage').appendChild(h);setTimeout(()=>h.remove(),2300)},i*180)}
 function dateTag(t){$('date').textContent=t||'';$('date').classList.toggle('on',!!t)}
 function stamp(t){const s=$('stamp');if(!t){s.classList.remove('on');return}s.innerHTML=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on');chime(220,.15)}
 function card(a,b,c){const e=$('card');if(!a&&!b){e.classList.remove('on');return}e.innerHTML='<div class="a">'+(a||'')+'</div><div class="b">'+(b||'')+'</div><div class="c">'+(c||'')+'</div>';e.classList.add('on')}
@@ -236,93 +234,9 @@ function phone(from,msgs,time){const p=$('phone');if(!from){p.classList.remove('
 async function phoneMsg(t,typing=1200){const pm=$('pm');if(!pm)return;const ty=document.createElement('div');ty.className='typing';ty.textContent='•••';pm.appendChild(ty);await sleep(typing);ty.remove();const m=document.createElement('div');m.className='msg';m.textContent=t;pm.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));chime(880,.12)}
 function cam(scale=1,x=0,y=0,dur=6){const c=$('cam');c.style.transition='transform '+dur+'s ease-in-out';c.style.transform='scale('+scale+') translate('+x+'%,'+y+'%)'}
 function camReset(){const c=$('cam');c.style.transition='none';c.style.transform='none'}
-async function narr(t){$('subs').innerHTML=t?'🎅 '+t:'';const t0=Date.now();const spoke=await say(t);const min=Math.max(2200,t.split(' ').length*330);const el=Date.now()-t0;if(el<min)await sleep(min-el);await sleep(350)}
 let AC=null;function chime(f=660,d=.2){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.value=f;gn.gain.setValueAtTime(.0001,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.18,AC.currentTime+.02);gn.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d+.3);o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+d+.35)}catch(e){}}
 function intro(){chime(392,.25);setTimeout(()=>chime(523,.25),180);setTimeout(()=>chime(659,.5),360)}
 function clearStage(){$('actors').innerHTML='';document.querySelectorAll('.bub,.heart').forEach(e=>e.remove());dateTag('');stamp('');phone();camReset();$('subs').innerHTML=''}
-
-// ================= AFLEVERINGEN =================
-const EPS=[
-{id:1,t:'De nieuwe elf',d:'Nander krijgt een brief van de Noordpool: hij is aangenomen als elf. Sterre gaat natuurlijk mee. In de stal vinden ze iemand die nóg verlegener is dan Nander.',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'± 3 min',
- run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 1 · De nieuwe elf');intro();await narr('Ho ho ho. Kom maar dichterbij zitten. Ik ben de kerstman, en ik ga jullie een verhaal vertellen.');card();
-  paint('living',3);place('s',{x:30,h:68});place('n',{x:62,h:70,flip:true});dateTag('DECEMBER · THUIS');cam(1.04,0,0,16);
-  await narr('Dit is Sterre. En dit is Nander. Ze zijn al een tijdje samen. Gewoon samen in de zetel zitten is voor hen het mooiste wat er is.');
-  hearts(46,30,4);await sleep(800);
-  place('letter',{x:110,h:14,y:60,z:4});walk('letter',50,1.6);cls('letter','fly');chime(988,.2);await sleep(1700);
-  await narr('Tot er op een avond een brief door de schoorsteen naar binnen vloog. Met een gouden ster erop.');
-  bubble('n','Euhm… het is voor mij.',2400);await sleep(2300);place('letter',{hide:true,x:50});
-  bubble('n','"Beste Nander, je bent aangenomen als elf." 😳',3200);await sleep(3200);
-  bubble('s','Wat?! Jij hebt gesolliciteerd?!',2600);await sleep(2500);bubble('n','…misschien.',2200);await sleep(2200);
-  await narr('Hij had blijkbaar een inpaktest, een persoonlijkheidstest en een rendierexamen gedaan. En hij was geslaagd.');
-  // vertrek
-  clearStage();paint('snowpath',5);place('s',{x:-10,h:58});place('n',{x:-22,h:60});dateTag('ONDERWEG NAAR DE NOORDPOOL');
-  walk('s',48,5);walk('n',36,5);await narr('Dus vertrokken ze samen naar de Noordpool. Sterre ging natuurlijk mee. Want alleen op avontuur gaan, daar doen ze niet meer aan.');
-  bubble('s','Is het nog ver?',2200);await sleep(2200);bubble('n','Nog maar 3000 kilometer.',2400);await sleep(2600);
-  // werkplaats
-  clearStage();paint('workshop',8);place('santa',{x:72,h:72,flip:true});place('elf1',{x:12,h:34});place('elf2',{x:88,h:32,flip:true});place('s',{x:28,h:66});place('n',{x:44,h:68});dateTag('DE NOORDPOOL');cls('elf1','jump');cam(1.05,0,0,14);
-  await narr('In de werkplaats was het een gekkenhuis. Duizenden pakjes, honderden elfen en één heel drukke kerstman.');
-  bubble('santa','Ho ho ho! Welkom, elf Nander!',2600);await sleep(2600);bubble('n','Euhm… hallo meneer de kerstman.',2400);await sleep(2400);
-  bubble('santa','Je inpaktest was de snelste ooit!',2600);await sleep(2600);cls('n','jump');bubble('s','Dat is mijn lief! 😄',2200);hearts(36,32,4);await sleep(2400);cls('n','jump',false);cls('elf1','jump',false);
-  // stal
-  clearStage();paint('stable',11);place('s',{x:22,h:66});place('n',{x:38,h:68});place('baby',{x:80,h:24,flip:true});cls('baby','shy');dateTag('DE STAL');cam(1.05,4,0,14);
-  await narr('Daarna mochten ze de rendieren zien. Maar in het laatste hokje zat iemand die nog kleiner en nog verlegener was dan Nander ooit was geweest.');
-  walk('s',58,2.5);walk('n',66,2.5);await sleep(2600);bubble('s','Oooh… hoi kleintje…',2400);await sleep(2400);
-  cls('baby','shy',false);walk('baby',74,1.2,{flip:true});await sleep(1300);bubble('n','Hij kijkt naar mij.',2200);await sleep(2000);
-  walk('baby',71,.6,{flip:true});hearts(70,55,6);await narr('Het rendiertje kroop tegen Nander aan en wilde niet meer weg. Een beetje zoals Sterre, eigenlijk.');
-  place('santa',{x:112,h:72,flip:true});walk('santa',86,2,{flip:true});await sleep(2000);bubble('santa','Dat is de jongste. Hij kan nog niet vliegen.',3000);await sleep(3000);
-  // nacht
-  clearStage();paint('stableNight',12);place('baby',{x:60,h:22});dateTag('DIEZELFDE NACHT');cam(1.15,0,4,10);
-  await narr('Iedereen sliep. Maar die nacht keek er iemand door het raam van de stal naar binnen.');chime(196,.6);await sleep(800);
-  stamp('STATUS:<br>VERDACHTE ACTIVITEIT');await narr('Twee groene ogen. En een héél gemene grijns.');
-  clearStage();card('WORDT VERVOLGD','AFLEVERING 2','De Grinch slaat toe');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
-{id:2,t:'De Grinch slaat toe',d:'Het rendiertje is verdwenen. Er ligt alleen een groen briefje. Zonder het kleintje kan de kerstman niet vertrekken op kerstavond. Sterre en Nander gaan erachteraan.',col:'linear-gradient(135deg,#1f3a24,#06120a)',len:'± 3 min',
- run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 2 · De Grinch slaat toe');intro();await narr('Ho ho ho. Waar waren we gebleven?');card();
-  paint('stable',11);place('s',{x:30,h:66});place('n',{x:46,h:68});dateTag('DE VOLGENDE OCHTEND');
-  await narr('De volgende ochtend wilde Nander het rendiertje als eerste goeiemorgen gaan zeggen. Maar het hokje was leeg.');
-  bubble('n','Euhm… waar is hij?',2400);await sleep(2400);cls('s','shake');bubble('s','Daar ligt iets!',2000);await sleep(1400);cls('s','shake',false);
-  place('note',{x:76,h:26,y:30,z:4});cls('note','jump');chime(330,.3);await narr('Een groen briefje. Het rook naar oude sokken.');await sleep(3500);place('note',{hide:true,x:76});
-  place('santa',{x:115,h:72,flip:true});walk('santa',82,2,{flip:true});await sleep(2000);cls('santa','shake');bubble('santa','De Grinch?! Zonder de kleine kan ik niet vertrekken op kerstavond!',3400);await sleep(3400);cls('santa','shake',false);
-  await narr('Want de jongste rendier moet volgens een oude kerstregel elk jaar mee. Zonder hem: geen kerst.');
-  bubble('s','Wij halen hem terug.',2400);await sleep(2400);bubble('n','Wij?',1800);await sleep(1800);bubble('s','Wij.',1800);await sleep(1600);hearts(40,30,4);
-  // vlucht
-  clearStage();paint('sky',4);place('sled',{x:-20,h:30,y:30});place('s',{x:-24,h:30,y:42});place('n',{x:-14,h:31,y:42});['sled','s','n'].forEach(i=>cls(i,'fly'));dateTag('BOVEN DE WOLKEN');
-  walk('sled',55,6);walk('s',51,6);walk('n',61,6);await narr('De kerstman leende hen zijn reserveslee. Hij vloog over bergen, wolken en het noorderlicht.');
-  bubble('n','Ik kan dit niet besturen!',2200);await sleep(2200);bubble('s','Jij kan alles! Naar links!',2400);await sleep(2600);
-  walk('sled',125,4);walk('s',121,4);walk('n',131,4);await narr('Ze volgden het spoor van groene sneeuw. Tot ze bij een donkere berg kwamen.');
-  // lair
-  clearStage();paint('lair',6);place('grinch',{x:80,h:60,flip:true});place('cage',{x:58,h:30});place('baby',{x:58,h:18});place('s',{x:-10,h:64});place('n',{x:-20,h:66});dateTag('DE GRINCH-BERG');cam(1.05,0,0,14);
-  await narr('In de berg zoemden computers. Op de schermen stond: kerst is geannuleerd. De Grinch had al eens geprobeerd om de kerstbelasting te hacken. Maar iemand had hem toen tegengehouden.');
-  walk('s',18,2.5);walk('n',30,2.5);await sleep(2600);bubble('n','Dat was ik.',2000);await sleep(2200);
-  cls('baby','jump');await narr('Daar zat het rendiertje. In een kooi. Het begon blij te springen toen het Nander zag.');cls('baby','jump',false);
-  cls('grinch','shake');bubble('grinch','WIE ZIJN JULLIE?!',2400);chime(150,.6);await sleep(2400);cls('grinch','shake',false);
-  stamp('CASE STATUS:<br>ERNSTIG');await narr('De Grinch draaide zich om. Zijn ogen gloeiden groen.');
-  clearStage();card('WORDT VERVOLGD','AFLEVERING 3','Thuis');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
-{id:3,t:'Thuis',d:'Oog in oog met de Grinch. Maar misschien is hij niet gemeen, maar gewoon alleen. En dan stelt de kerstman Nander een heel belangrijke vraag.',col:'linear-gradient(135deg,#b8203a,#3a0f18)',len:'± 3 min',
- run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 3 · Thuis');intro();await narr('Ho ho ho. Dit is de laatste aflevering. Hou je vast.');card();
-  paint('lair',6);place('grinch',{x:76,h:60,flip:true});place('cage',{x:52,h:30});place('baby',{x:52,h:18});place('s',{x:18,h:64});place('n',{x:30,h:66});dateTag('DE GRINCH-BERG');
-  bubble('grinch','Dat rendier is van MIJ!',2400);await sleep(2400);bubble('s','Waarom wil je hem eigenlijk?',2600);await sleep(2600);
-  cls('grinch','shy');bubble('grinch','…omdat niemand ooit bij mij op bezoek komt.',3200);await sleep(3200);
-  await narr('Het werd even stil. Want de Grinch was niet gemeen. Hij was gewoon alleen.');
-  await narr('En Nander, die altijd anderen voor zichzelf zet, deed iets wat niemand verwachtte.');
-  walk('n',58,2.2);await sleep(2300);bubble('n','Kom kerst vieren bij ons.',2600);await sleep(2600);cls('grinch','shy',false);bubble('grinch','…echt?',2000);await sleep(2000);bubble('s','Ja. Maar je moet wel een kersttrui aandoen.',2800);await sleep(2800);
-  hearts(70,30,5);place('cage',{hide:true,x:52});cls('baby','jump');walk('baby',62,1);chime(784,.3);await narr('De Grinch opende de kooi. Het rendiertje sprong meteen in Nanders armen.');cls('baby','jump',false);
-  // noordpool
-  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:90,h:34,flip:true});place('s',{x:22,h:66});place('n',{x:38,h:68});place('baby',{x:52,h:22});cls('elf1','jump');dateTag('TERUG OP DE NOORDPOOL');
-  await narr('Toen ze terugkwamen op de Noordpool, juichten alle elfen.');cls('elf1','jump',false);
-  bubble('santa','Jullie hebben kerst gered!',2600);await sleep(2600);bubble('santa','Maar de kleine is nog te zwak om te vliegen…',3000);await sleep(3000);
-  await narr('Het rendiertje moest nog groeien. Het had iemand nodig die er elke dag voor zorgde. Iemand rustig. Geduldig. En lief.');
-  cam(1.12,8,0,4);bubble('santa','Nander… wil jij voor hem zorgen, tot kerstavond?',3400);await sleep(3400);bubble('n','Ik?',1800);await sleep(1800);bubble('s','Natuurlijk jij.',2400);hearts(40,30,5);await sleep(2400);
-  // thuis
-  clearStage();camReset();paint('homeXmas',3);place('s',{x:26,h:66});place('n',{x:44,h:68});place('baby',{x:62,h:22,flip:true});place('grinch',{x:88,h:50,flip:true});dateTag('THUIS');cam(1.04,0,0,16);
-  await narr('En zo kwam het rendiertje bij Sterre en Nander wonen. Tot kerstavond. Zelfs de Grinch komt af en toe op bezoek.');
-  bubble('grinch','Deze trui kriebelt.',2200);await sleep(2400);
-  await narr('Het rendiertje heeft nog geen naam. Die mag Nander kiezen.');
-  stamp('NIEUWE MISSIE:<br>ZORG VOOR HET RENDIER');await narr('Zorg goed voor hem, Nander. Geef hem eten, knuffels en slaap. Want als je hem vergeet… dan… ho… nee. Daar praten we niet over.');
-  clearStage();card('EINDE VAN SEIZOEN 1','JOUW BEURT','Zorg voor je rendier tot kerstavond');await narr('Ho ho ho. Vrolijk kerstfeest.');await sleep(800);P.pet=P.pet||{born:Date.now()};saveP()}}
-];
 
 // ================= JOUW RENDIER =================
 SVG.babyx=SVG.baby.replace('<ellipse cx="120" cy="165" rx="70" ry="42" fill="#b07a4c"/><ellipse cx="118" cy="178" rx="40" ry="22" fill="#e9c9a0" stroke="none"/>','<ellipse cx="120" cy="165" rx="70" ry="42" fill="#b8203a"/><path d="M56 160 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10" fill="none" stroke="#fff" stroke-width="6"/><circle cx="90" cy="182" r="5" fill="#fff" stroke="none"/><circle cx="120" cy="186" r="5" fill="#fff" stroke="none"/><circle cx="150" cy="182" r="5" fill="#fff" stroke="none"/>');
@@ -355,19 +269,19 @@ function confettiN(){for(let i=0;i<70;i++){const d=document.createElement('div')
 
 async function play(ep){const my=++RUN;SKIP=[];clearStage();$('end').classList.remove('on');$('pl').classList.add('on');$('start').style.display='flex';
  $('go').onclick=async()=>{$('start').style.display='none';try{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen().catch(()=>{});if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
-  if('speechSynthesis' in window&&!MUTE){const u=new SpeechSynthesisUtterance(' ');speechSynthesis.speak(u)}
+  audInit(ep.id);if(AUD){try{AUD.muted=true;const p=AUD.play();if(p)p.then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}}
   try{await ep.run()}catch(e){console.error(e)}if(my!==RUN)return;P.w[ep.id]=1;saveP();showEnd(ep)}}
 function showEnd(ep){const nx=EPS.find(e=>e.id===ep.id+1);const e=$('end');e.innerHTML='<div style="font:900 28px Impact;color:#e50914">NANDERFLIX</div><div>Aflevering '+ep.id+' bekeken ✔</div>'+(nx?'<button class="pbtn" id="nxe">▶ Volgende aflevering</button>':'<button class="pbtn" id="pte">🦌 Ontmoet je rendier</button>')+'<button class="sbtn" id="bk">Terug naar overzicht</button>';e.classList.add('on');
  $('bk').onclick=closePl;if($('nxe'))$('nxe').onclick=()=>play(nx);if($('pte'))$('pte').onclick=()=>{closePl();petView()}}
-function closePl(){RUN++;if(SKIP)SKIP.forEach(f=>f());try{speechSynthesis.cancel()}catch(e){}$('pl').classList.remove('on');clearStage();card();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});home()}
+function closePl(){RUN++;if(SKIP)SKIP.forEach(f=>f());try{AUD&&AUD.pause()}catch(e){}$('pl').classList.remove('on');clearStage();card();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});home()}
 $('cl').onclick=closePl;
-$('sk').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}const s=SKIP;SKIP=[];s.forEach(f=>f())};
-$('mu').onclick=()=>{MUTE=!MUTE;$('mu').textContent=MUTE?'🔇':'🔊';if(MUTE)try{speechSynthesis.cancel()}catch(e){}};
+$('sk').onclick=()=>{try{AUD&&AUD.pause()}catch(e){}const s=SKIP;SKIP=[];s.forEach(f=>f())};
+$('mu').onclick=()=>{MUTE=!MUTE;$('mu').textContent=MUTE?'🔇':'🔊';if(MUTE)try{AUD&&AUD.pause()}catch(e){}};
 
 // ================= HOME =================
 function heroArt(c){const x=c.getContext('2d');c.width=800;c.height=1000;const gr=x.createLinearGradient(0,0,0,1000);gr.addColorStop(0,'#5a2a3a');gr.addColorStop(1,'#1a0a10');x.fillStyle=gr;x.fillRect(0,0,800,1000);for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';x.beginPath();x.arc(Math.random()*800,Math.random()*600,Math.random()*2.5,0,7);x.fill()}const r=x.createRadialGradient(400,520,0,400,520,420);r.addColorStop(0,'rgba(229,9,20,.45)');r.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=r;x.fillRect(0,0,800,1000)}
 function home(){window.scrollTo(0,0);const watched=EPS.filter(e=>P.w[e.id]).length;
- $('home').innerHTML='<div class="logo">NANDERFLIX<small>Profiel: Nander</small></div><div class="hero"><canvas id="ha"></canvas><img src="'+IMG.s+'" style="left:16%"><img src="'+IMG.n+'" style="left:44%"><div class="hb">'+SVG.baby+'</div><div class="shade"></div><div class="t">HET GESTOLEN<br>RENDIER</div><div class="m">2026 · Animatieserie · Avontuur, Kerst · 99% match</div><div class="bt"><button class="pbtn" id="hp">▶ '+(watched&&watched<3?'Verder kijken':'Afspelen')+'</button><button class="sbtn" id="hi">ⓘ Info</button></div></div>'+
+ $('home').innerHTML='<div class="logo">NANDERFLIX<small>Profiel: Nander</small></div><div class="hero"><canvas id="ha"></canvas>'+(PUP.s?'<img src="'+PUP.s.full+'" style="left:16%"><img src="'+PUP.n.full+'" style="left:44%">':'')+'<div class="hb">'+SVG.baby+'</div><div class="shade"></div><div class="t">HET GESTOLEN<br>RENDIER</div><div class="m">2026 · Animatieserie · Avontuur, Kerst · 99% match</div><div class="bt"><button class="pbtn" id="hp">▶ '+(watched&&watched<3?'Verder kijken':'Afspelen')+'</button><button class="sbtn" id="hi">ⓘ Info</button></div></div>'+
  '<p class="desc">Nander wordt aangenomen als elf. Samen met Sterre trekt hij naar de Noordpool, waar ze een babyrendier vinden. Maar iemand anders heeft het ook gezien… Een kerstavontuur in 3 afleveringen, verteld door de kerstman zelf.</p>'+
  (P.w[3]?'<button class="petbtn" id="pt">🦌 '+(P.pet&&P.pet.name?esc(P.pet.name)+(()=>{petTick();const p=P.pet;const lo=Math.min(p.h,p.l,p.e,p.f);return lo<25?' heeft je nodig! ⚠️':' · bekijk je rendier'})():'Ontmoet je rendier')+'</button>':'<div class="petlock">🔒 Kijk alle 3 afleveringen om je rendier te ontgrendelen</div>')+
  '<h4>Seizoen 1</h4><div class="row">'+EPS.map(e=>{const lk=e.id>1&&!P.w[e.id-1];return '<button class="ep'+(lk?' lock':'')+'" data-e="'+e.id+'" style="background:'+e.col+'"><i>AFL. '+e.id+' · '+e.len+'</i><b>'+e.t+'</b>'+(lk?'<span class="lk">🔒</span>':'')+(P.w[e.id]?'<div class="pb" style="width:100%"></div>':'')+'</button>'}).join('')+'</div>'+
@@ -376,5 +290,6 @@ function home(){window.scrollTo(0,0);const watched=EPS.filter(e=>P.w[e.id]).leng
  const first=EPS.find(e=>!P.w[e.id])||EPS[0];$('hp').onclick=()=>play(first);$('hi').onclick=()=>toast('Een NANDERFLIX Original · verteld door de kerstman');
  if($('pt'))$('pt').onclick=petView;
  document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const e=EPS.find(q=>q.id==b.dataset.e);if(e.id>1&&!P.w[e.id-1])return toast('Kijk eerst aflevering '+(e.id-1)+' 👀');play(e)})}
-home();
-</script></body></html>
+
+</script>
+<script src="n23e.js?v=2"></script></body></html>
