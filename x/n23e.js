@@ -48,8 +48,8 @@ function throwBall(fromId,toId,hit=true){const st=$('stage').getBoundingClientRe
 
 // ================= VERTELLING (stem) =================
 // cues per aflevering: [start,eind] in seconden, in volgorde van narr()
-const CUES={"1": [[0, 5.88], [6.23, 17.85], [18.2, 20.03], [20.38, 24.6], [24.95, 36.0], [36.35, 41.2], [41.55, 43.61], [43.96, 49.38], [49.73, 56.99], [57.34, 62.1], [62.45, 68.79], [69.14, 72.25], [72.6, 77.43], [77.78, 81.44], [81.79, 83.91]], "2": [[0, 2.85], [3.2, 10.32], [10.67, 15.58], [15.93, 21.43], [21.78, 25.86], [26.21, 33.71], [34.06, 41.47], [41.82, 46.9], [47.25, 52.68], [53.03, 57.66], [58.01, 59.75]], "3": [[0, 4.39], [4.74, 12.16], [12.51, 24.18], [24.53, 28.31], [28.66, 33.86], [34.21, 39.23], [39.58, 40.73], [41.08, 45.99], [46.34, 56.13], [56.48, 62.43], [62.78, 69.6], [69.95, 74.14], [74.49, 90.36], [90.71, 93.66]]};let AUD=null,NI=0,EPI=0;
-function audInit(id){EPI=id;NI=0;AUD=null;if(!CUES[id])return;AUD=new Audio(ST+'n23-a'+id+'.mp3?v=3');AUD.preload='auto';AUD.onerror=()=>{AUD=null}}
+const CUES={"1": [[0, 6.2], [6.55, 14.16], [14.51, 16.65], [17.0, 22.63], [22.98, 31.08], [31.43, 38.12], [38.47, 40.81], [41.16, 46.06], [46.41, 52.47], [52.82, 58.03], [58.38, 64.82], [65.17, 69.04], [69.39, 74.59], [74.94, 78.99], [79.34, 81.64]], "2": [[0, 2.54], [2.89, 9.6], [9.95, 13.2], [13.55, 21.43], [21.78, 26.47], [26.82, 34.14], [34.49, 41.06], [41.41, 46.64], [46.99, 52.65], [53.0, 57.75], [58.1, 60.62]], "3": [[0, 3.57], [3.92, 12.2], [12.55, 18.59], [18.94, 23.64], [23.99, 28.97], [29.32, 34.08], [34.43, 36.03], [36.38, 42.24], [42.59, 49.08], [49.43, 56.33], [56.68, 65.19], [65.54, 69.93], [70.28, 78.61], [78.96, 80.69]]};let AUD=null,NI=0,EPI=0;
+function audInit(id){EPI=id;NI=0;AUD=null;if(!CUES[id])return;AUD=new Audio(ST+'n23-a'+id+'.mp3?v=4');AUD.preload='auto';AUD.onerror=()=>{AUD=null}}
 function playCue(i){return new Promise(res=>{if(!AUD||MUTE||!CUES[EPI]||!CUES[EPI][i])return res(false);const[a,b]=CUES[EPI][i];try{AUD.currentTime=a;const p=AUD.play();if(p&&p.catch)p.catch(()=>res(false))}catch(e){return res(false)}
  const t=setInterval(()=>{if(!AUD||AUD.paused||AUD.currentTime>=b-.02){clearInterval(t);if(AUD&&!AUD.paused)AUD.pause();res(true)}},50);SKIP&&SKIP.push(()=>{clearInterval(t);try{AUD.pause()}catch(e){}res(true)})})}
 async function narr(t){const i=NI++;$('subs').innerHTML=t?'<span>'+t+'</span>':'';const t0=Date.now();const ok=await playCue(i);const min=ok?600:Math.max(2200,t.split(' ').length*330);const el=Date.now()-t0;if(el<min)await sleep(min-el);await sleep(300)}
@@ -58,106 +58,106 @@ async function speak(id,txt,e,ms){ms=ms||Math.max(1800,txt.length*70+900);if(e)e
 
 // ================= AFLEVERINGEN =================
 const EPS=[
-{id:1,t:'De nieuwe elf',d:'Nander krijgt een brief van de Noordpool: hij is aangenomen als elf. Sterre gaat natuurlijk mee. Onderweg: een koe die niet geaaid wil worden. In de stal: iemand die nóg verlegener is dan Nander.',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'± 4 min',
+{id:1,t:'The New Elf',d:'Nander gets a letter from the North Pole: he has been hired as an elf. Sterre comes along, of course. On the way: a cow that does not want to be petted. In the stable: someone who is even shyer than Nander.',col:'linear-gradient(135deg,#2c6b4a,#0b1f15)',len:'± 4 min',
  run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 1 · De nieuwe elf');intro();await narr('Ho ho ho. Kom maar dichterbij zitten. Ik ben de kerstman, en ik ga je een verhaal vertellen.');card();
-  paint('living',3);place('s',{x:30,h:68});place('n',{x:60,h:70,flip:true});dateTag('DECEMBER · THUIS');cam(1.04,0,0,18);
-  await narr('Dit zijn Sterre en Nander. Buiten vriest het. Binnen is het warm, gezellig en een beetje saai.');
-  await speak('s','Zeg… wat is jouw favoriete kleur?','grin');await speak('n','Dat heb IK jou toch ooit gevraagd?','wow');emo('n','neutral');await speak('s','Ja. Om 13:27. Ik weet het nog.','laugh');emo('n','shy');
-  await narr('Sommige vragen worden nooit oud.');emo('s','neutral');emo('n','neutral');
+  card('NANDERFLIX PRESENTS','THE STOLEN REINDEER','Episode 1 · The New Elf');intro();await narr('Ho ho ho! Come a little closer. I am Santa Claus, and I have a story to tell you.');card();
+  paint('living',3);place('s',{x:30,h:68});place('n',{x:60,h:70,flip:true});dateTag('DECEMBER · HOME');cam(1.04,0,0,18);
+  await narr('This is Sterre, and this is Nander. Outside, it is freezing. Inside, it is warm, cosy, and just a little bit boring.');
+  await speak('s','So… what is your favourite colour?','grin');await speak('n','Wait, didn\'t I ask YOU that once?','wow');emo('n','neutral');await speak('s','Yes. At 13:27. I remember.','laugh');emo('n','shy');
+  await narr('Some questions never get old.');emo('s','neutral');emo('n','neutral');
   place('letter',{x:110,h:14,y:60,z:4});cls('letter','fly');walk('letter',46,1.6);chime(988,.2);await sleep(1700);emo('s','wow');emo('n','wow');
-  await narr('Plots vloog er een brief door de schoorsteen naar binnen. Met een gouden ster erop.');place('letter',{hide:true,x:46});
-  await speak('n','"Beste Nander. Je bent aangenomen als elf."','wow',3000);
-  await speak('s','Wacht. Jij hebt GESOLLICITEERD?!','angry');await speak('n','…misschien. Er was een casino.','shy');emo('s','laugh',2500);
-  await narr('Hij had een inpaktest, een persoonlijkheidstest en een rendierexamen gedaan. En daarna al zijn elfendollars vergokt.');emo('n','neutral');
+  await narr('Suddenly, a letter came flying down the chimney. It had a golden star on it.');place('letter',{hide:true,x:46});
+  await speak('n','"Dear Nander. You have been hired as an elf."','wow',3000);
+  await speak('s','Wait. You APPLIED?!','angry');await speak('n','…maybe. There was a casino.','shy');emo('s','laugh',2500);
+  await narr('He had passed a wrapping test, a personality test and a reindeer exam. And then he gambled away all his elf dollars.');emo('n','neutral');
   // onderweg + koe
-  clearStage();paint('snowpath',5);place('s',{x:-10,h:58});place('n',{x:-22,h:60});place('cow',{x:80,h:28});dateTag('ONDERWEG NAAR DE NOORDPOOL');
-  walk('s',36,4.5);walk('n',24,4.5);await narr('Dus vertrokken ze samen naar de Noordpool. Te voet. Want Nander vond dat gezellig.');
-  await speak('s','Is het nog ver?','sad');await speak('n','Nog maar drieduizend kilometer.','proud');emo('s','angry',1800);await sleep(1600);
-  await narr('Onderweg zagen ze een koe.');emo('n','love');walk('n',62,2.2);await sleep(2300);await speak('n','Mag ik je aaien?','happy');
-  walk('cow',112,2.4,{flip:false});emo('n','sad');await narr('De koe mocht dat niet. De koe liep weg. Dat was niet de eerste keer.');emo('s','laugh');await sleep(1800);emo('s','neutral');emo('n','neutral');
+  clearStage();paint('snowpath',5);place('s',{x:-10,h:58});place('n',{x:-22,h:60});place('cow',{x:80,h:28});dateTag('ON THE WAY TO THE NORTH POLE');
+  walk('s',36,4.5);walk('n',24,4.5);await narr('So off they went to the North Pole together. On foot. Because Nander thought that would be cosy.');
+  await speak('s','Is it much further?','sad');await speak('n','Only three thousand kilometres.','proud');emo('s','angry',1800);await sleep(1600);
+  await narr('Along the way, they saw a cow.');emo('n','love');walk('n',62,2.2);await sleep(2300);await speak('n','Can I pet you?','happy');
+  walk('cow',112,2.4,{flip:false});emo('n','sad');await narr('The cow said no. The cow walked away. It was not the first time.');emo('s','laugh');await sleep(1800);emo('s','neutral');emo('n','neutral');
   // werkplaats
-  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:10,h:34});place('elf2',{x:90,h:32,flip:true});place('s',{x:26,h:66});place('n',{x:43,h:68});dateTag('DE NOORDPOOL');cls('elf1','jump');cam(1.05,0,0,16);
-  await narr('In de werkplaats was het een gekkenhuis. Duizenden pakjes, honderden elfen en één heel drukke kerstman.');cls('elf1','jump',false);
-  bubble('santa','Ho ho ho! Welkom, elf Nander!',2600);emo('n','shy');await sleep(2600);bubble('santa','Je inpaktest was de snelste ooit!',2400);emo('n','proud');await sleep(2400);emo('s','love',2400);hearts(30,30,4);await sleep(1200);
-  bubble('santa','Wat eet je graag, jongen?',2200);await sleep(2200);await speak('n','Tofu.','happy');
-  emo('n','neutral');cls('elf1','shake');cls('elf2','shake');bubble('elf2','Wat is… TOFU?!',2200);await sleep(1400);
-  await narr('Op de Noordpool hadden ze nog nooit van tofu gehoord. Er brak bijna paniek uit.');cls('elf1','shake',false);cls('elf2','shake',false);
+  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:10,h:34});place('elf2',{x:90,h:32,flip:true});place('s',{x:26,h:66});place('n',{x:43,h:68});dateTag('THE NORTH POLE');cls('elf1','jump');cam(1.05,0,0,16);
+  await narr('The workshop was a madhouse. Thousands of presents, hundreds of elves, and one very busy Santa.');cls('elf1','jump',false);
+  bubble('santa','Ho ho ho! Welcome, Elf Nander!',2600);emo('n','shy');await sleep(2600);bubble('santa','Your wrapping test was the fastest ever!',2400);emo('n','proud');await sleep(2400);emo('s','love',2400);hearts(30,30,4);await sleep(1200);
+  bubble('santa','What do you like to eat, my boy?',2200);await sleep(2200);await speak('n','Tofu.','happy');
+  emo('n','neutral');cls('elf1','shake');cls('elf2','shake');bubble('elf2','What is… TOFU?!',2200);await sleep(1400);
+  await narr('Nobody at the North Pole had ever heard of tofu. There was very nearly a panic.');cls('elf1','shake',false);cls('elf2','shake',false);
   // stal
-  clearStage();paint('stable',11);place('s',{x:20,h:66});place('n',{x:36,h:68});place('baby',{x:82,h:24,flip:true});cls('baby','shy');dateTag('DE STAL');cam(1.05,4,0,16);
-  await narr('Daarna mochten ze de rendieren zien. In het laatste hokje zat iemand heel klein. En heel verlegen.');
-  walk('s',56,2.5);walk('n',64,2.5);await sleep(2600);await speak('s','Oooh… hoi kleintje…','love');
-  cls('baby','shy',false);walk('baby',74,1.2,{flip:true});await sleep(1300);await speak('n','Hij kijkt naar mij.','wow');
-  walk('baby',71,.6,{flip:true});hearts(70,55,6);emo('n','happy');await narr('Het rendiertje kroop tegen Nander aan en wilde niet meer weg.');
-  place('santa',{x:112,h:72,flip:true});walk('santa',88,2,{flip:true});await sleep(2000);bubble('santa','Dat is de kleinste. Hij kan nog niet vliegen. En hij is wat verlegen.',3400);await sleep(3400);
-  await speak('s','Net als Nander vroeger.','grin');await speak('n','Hé!','angry',1600);emo('s','laugh',2000);emo('n','shy');await sleep(1600);
+  clearStage();paint('stable',11);place('s',{x:20,h:66});place('n',{x:36,h:68});place('baby',{x:82,h:24,flip:true});cls('baby','shy');dateTag('THE STABLE');cam(1.05,4,0,16);
+  await narr('Then they got to meet the reindeer. In the very last stall sat someone very small. And very shy.');
+  walk('s',56,2.5);walk('n',64,2.5);await sleep(2600);await speak('s','Aww… hi, little one…','love');
+  cls('baby','shy',false);walk('baby',74,1.2,{flip:true});await sleep(1300);await speak('n','He\'s looking at me.','wow');
+  walk('baby',71,.6,{flip:true});hearts(70,55,6);emo('n','happy');await narr('The little reindeer snuggled up to Nander and would not let go.');
+  place('santa',{x:112,h:72,flip:true});walk('santa',88,2,{flip:true});await sleep(2000);bubble('santa','That is the smallest one. He cannot fly yet. And he is a bit shy.',3400);await sleep(3400);
+  await speak('s','Just like Nander used to be.','grin');await speak('n','Hey!','angry',1600);emo('s','laugh',2000);emo('n','shy');await sleep(1600);
   // nacht
-  clearStage();paint('stableNight',12);place('baby',{x:60,h:22});dateTag('DIEZELFDE NACHT');cam(1.15,0,4,10);
-  await narr('Iedereen sliep. Maar die nacht keek er iemand door het raam van de stal naar binnen.');chime(196,.6);await sleep(800);
-  stamp('STATUS:<br>VERDACHTE ACTIVITEIT');await narr('Twee groene ogen. En een héél gemene grijns.');
-  clearStage();card('WORDT VERVOLGD','AFLEVERING 2','De Grinch slaat toe');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
-{id:2,t:'De Grinch slaat toe',d:'Het rendiertje is weg. Er ligt een groen briefje dat naar oude sokken ruikt. Sterre en Nander lenen de reserveslee van de kerstman. Nander heeft nog nooit met een slee gereden.',col:'linear-gradient(135deg,#1f3a24,#06120a)',len:'± 3 min',
+  clearStage();paint('stableNight',12);place('baby',{x:60,h:22});dateTag('THAT SAME NIGHT');cam(1.15,0,4,10);
+  await narr('Everyone was asleep. But that night, someone was peeking through the stable window.');chime(196,.6);await sleep(800);
+  stamp('STATUS:<br>SUSPICIOUS ACTIVITY');await narr('Two green eyes. And a very, very wicked grin.');
+  clearStage();card('TO BE CONTINUED','EPISODE 2','The Grinch Strikes');await narr('To be continued. Ho ho ho.');await sleep(600)}},
+{id:2,t:'The Grinch Strikes',d:'The little reindeer is gone. All that is left is a green note that smells like old socks. Sterre and Nander borrow Santa\'s spare sleigh. Nander has never driven a sleigh before.',col:'linear-gradient(135deg,#1f3a24,#06120a)',len:'± 3 min',
  run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 2 · De Grinch slaat toe');intro();await narr('Ho ho ho. Waar waren we gebleven?');card();
-  paint('stable',11);place('s',{x:28,h:66});place('n',{x:44,h:68});dateTag('DE VOLGENDE OCHTEND');
-  await narr('De volgende ochtend ging Nander als eerste goeiemorgen zeggen tegen het rendiertje. Maar het hokje was leeg.');
-  await speak('n','Euhm… waar is hij?','panic');cls('s','shake');await speak('s','Daar ligt iets!','wow',1800);cls('s','shake',false);
-  place('note',{x:76,h:26,y:30,z:4});cls('note','jump');chime(330,.3);await narr('Een groen briefje. Het rook naar oude sokken.');await sleep(3000);place('note',{hide:true,x:76});
-  place('santa',{x:115,h:72,flip:true});walk('santa',82,2,{flip:true});await sleep(2000);cls('santa','shake');bubble('santa','De Grinch?! Zonder de kleine kan ik op kerstavond niet vertrekken!',3400);await sleep(3400);cls('santa','shake',false);
-  await narr('Want volgens een heel oude kerstregel moet het jongste rendier altijd mee. Zonder hem: geen kerst.');
-  await speak('s','Wij halen hem terug.','angry');await speak('n','Wij?','wow',1600);await speak('s','Wij.','proud',1600);emo('n','proud');
-  bubble('santa','Neem mijn reserveslee!',2000);await sleep(2000);await speak('n','Ik heb nog nooit met een slee gereden.','panic');await speak('s','Hoe moeilijk kan het zijn?','grin');
+  card('NANDERFLIX PRESENTS','THE STOLEN REINDEER','Episode 2 · The Grinch Strikes');intro();await narr('Ho ho ho! Now, where were we?');card();
+  paint('stable',11);place('s',{x:28,h:66});place('n',{x:44,h:68});dateTag('THE NEXT MORNING');
+  await narr('The next morning, Nander was the first to go and say good morning to the little reindeer. But the stall was empty.');
+  await speak('n','Umm… where is he?','panic');cls('s','shake');await speak('s','There\'s something there!','wow',1800);cls('s','shake',false);
+  place('note',{x:76,h:26,y:30,z:4});cls('note','jump');chime(330,.3);await narr('A green note. It smelled like old socks.');await sleep(3000);place('note',{hide:true,x:76});
+  place('santa',{x:115,h:72,flip:true});walk('santa',82,2,{flip:true});await sleep(2000);cls('santa','shake');bubble('santa','The Grinch?! Without the little one, I cannot leave on Christmas Eve!',3400);await sleep(3400);cls('santa','shake',false);
+  await narr('Because according to a very old Christmas rule, the youngest reindeer must always come along. Without him: no Christmas.');
+  await speak('s','We\'ll get him back.','angry');await speak('n','We?','wow',1600);await speak('s','We.','proud',1600);emo('n','proud');
+  bubble('santa','Take my spare sleigh!',2000);await sleep(2000);await speak('n','I\'ve never driven a sleigh.','panic');await speak('s','How hard can it be?','grin');
   // vlucht
-  clearStage();paint('sky',4);place('sled',{x:-20,h:30,y:30});place('s',{x:-24,h:30,y:42});place('n',{x:-14,h:31,y:42});['sled','s','n'].forEach(i=>cls(i,'fly'));emo('n','panic');emo('s','laugh');dateTag('BOVEN DE WOLKEN');
-  walk('sled',55,6);walk('s',51,6);walk('n',61,6);await narr('Heel moeilijk, bleek. Nanders rijstijl was… creatief.');
-  await speak('n','Waar is de rem?!','panic',2200);await speak('s','Er is geen rem! LINKS!','laugh',2200);
+  clearStage();paint('sky',4);place('sled',{x:-20,h:30,y:30});place('s',{x:-24,h:30,y:42});place('n',{x:-14,h:31,y:42});['sled','s','n'].forEach(i=>cls(i,'fly'));emo('n','panic');emo('s','laugh');dateTag('ABOVE THE CLOUDS');
+  walk('sled',55,6);walk('s',51,6);walk('n',61,6);await narr('Very hard, as it turned out. Nander\'s driving was… creative.');
+  await speak('n','Where are the brakes?!','panic',2200);await speak('s','There ARE no brakes! LEFT!','laugh',2200);
   $('cam').style.transition='transform .8s ease-in-out';$('cam').style.transform='rotate(-8deg) scale(1.08)';await sleep(900);$('cam').style.transform='rotate(6deg) scale(1.06)';await sleep(900);camReset();
-  walk('sled',125,4);walk('s',121,4);walk('n',131,4);await narr('Na drie loopings, twee bijna-botsingen met een vliegtuig en één heel verbaasde uil, vonden ze het spoor van groene sneeuw.');
+  walk('sled',125,4);walk('s',121,4);walk('n',131,4);await narr('After three loop-the-loops, two near misses with an aeroplane and one very surprised owl, they found a trail of green snow.');
   // lair
-  clearStage();paint('lair',6);place('grinch',{x:80,h:60,flip:true});place('cage',{x:58,h:30});place('baby',{x:58,h:18});place('s',{x:-10,h:64});place('n',{x:-20,h:66});dateTag('DE GRINCH-BERG');cam(1.05,0,0,14);
-  await narr('Het spoor leidde naar een donkere berg. Binnen zoemden computers. Op alle schermen stond: kerst is geannuleerd.');
+  clearStage();paint('lair',6);place('grinch',{x:80,h:60,flip:true});place('cage',{x:58,h:30});place('baby',{x:58,h:18});place('s',{x:-10,h:64});place('n',{x:-20,h:66});dateTag('MOUNT GRINCH');cam(1.05,0,0,14);
+  await narr('The trail led to a dark mountain. Inside, computers were humming. Every screen said: Christmas is cancelled.');
   walk('s',18,2.5);walk('n',30,2.5);await sleep(2600);emo('s','wow');emo('n','wow');
-  await narr('De Grinch had al eens geprobeerd om de kerstbelasting te hacken. Maar iemand had hem toen tegengehouden.');await speak('n','Dat was ik.','proud');
-  cls('baby','jump');await narr('Daar zat het rendiertje. In een kooi. Het begon blij te springen toen het Nander zag.');cls('baby','jump',false);
-  cls('grinch','shake');bubble('grinch','WIE ZIJN JULLIE?!',2400);chime(150,.6);await sleep(2400);cls('grinch','shake',false);
-  await speak('s','Wij komen ons rendier halen!','angry');bubble('grinch','Haha! Kom het maar halen!',2400);await sleep(2000);
-  walk('grinch',125,1.4,{flip:false});walk('cage',112,1.4);walk('baby',112,1.4);emo('n','panic');emo('s','angry');await narr('En de Grinch sprong met de kooi op zijn eigen slee. De achtervolging was begonnen.');
-  clearStage();card('WORDT VERVOLGD','AFLEVERING 3','De grote achtervolging');await narr('Wordt vervolgd. Ho ho ho.');await sleep(600)}},
-{id:3,t:'De grote achtervolging',d:'Een race door de nacht, een sneeuwballengevecht op een bergtop en een Grinch die voor het eerst tofu proeft. Daarna stelt de kerstman Nander een heel belangrijke vraag.',col:'linear-gradient(135deg,#b8203a,#3a0f18)',len:'± 4 min',
+  await narr('The Grinch had once tried to hack the Christmas tax office. But someone had stopped him.');await speak('n','That was me.','proud');
+  cls('baby','jump');await narr('There sat the little reindeer. In a cage. He started hopping with joy when he saw Nander.');cls('baby','jump',false);
+  cls('grinch','shake');bubble('grinch','WHO ARE YOU?!',2400);chime(150,.6);await sleep(2400);cls('grinch','shake',false);
+  await speak('s','We\'ve come for our reindeer!','angry');bubble('grinch','Haha! Come and get him!',2400);await sleep(2000);
+  walk('grinch',125,1.4,{flip:false});walk('cage',112,1.4);walk('baby',112,1.4);emo('n','panic');emo('s','angry');await narr('And the Grinch leapt onto his own sleigh, cage and all. The chase was on.');
+  clearStage();card('TO BE CONTINUED','EPISODE 3','The Great Chase');await narr('To be continued. Ho ho ho.');await sleep(600)}},
+{id:3,t:'The Great Chase',d:'A race through the night, a snowball fight on a mountaintop, and a Grinch who tastes tofu for the very first time. Then Santa asks Nander a very important question.',col:'linear-gradient(135deg,#b8203a,#3a0f18)',len:'± 4 min',
  run:async()=>{
-  card('NANDERFLIX PRESENTEERT','HET GESTOLEN RENDIER','Aflevering 3 · De grote achtervolging');intro();await narr('Ho ho ho. Dit is de laatste aflevering. Hou je vast.');card();
+  card('NANDERFLIX PRESENTS','THE STOLEN REINDEER','Episode 3 · The Great Chase');intro();await narr('Ho ho ho! This is the final episode. Hold on tight.');card();
   paint('sky',9);place('gsled',{x:60,h:26,y:46});place('grinch',{x:64,h:34,y:52,flip:true});place('cage',{x:54,h:16,y:56});place('baby',{x:54,h:10,y:57});
-  place('sled',{x:-30,h:30,y:24});place('s',{x:-34,h:30,y:36});place('n',{x:-24,h:31,y:36});['gsled','grinch','cage','baby','sled','s','n'].forEach(i=>cls(i,'fly'));emo('s','angry');emo('n','panic');dateTag('ERGENS BOVEN LAPLAND');
-  walk('sled',28,3);walk('s',24,3);walk('n',34,3);await narr('Door de nacht raasden twee sleeën. Vooraan de Grinch. Daarachter Sterre en Nander, die nog altijd de rem zocht.');
-  bubble('grinch','Jullie krijgen me nooit!',2200);await sleep(1200);throwBall('grinch','n',true);await sleep(700);await speak('n','Hij gooit met sneeuwballen!','panic',2000);
-  throwBall('grinch','s',false);await sleep(600);await speak('s','Ik ook.','grin',1600);throwBall('s','grinch',true);await sleep(800);
-  $('cam').style.transition='transform .5s';$('cam').style.transform='scale(1.1) translate(-4%,2%)';await narr('De Grinch dook naar beneden, recht naar een besneeuwde bergtop. En daar landden ze allemaal. Nogal hard.');camReset();
+  place('sled',{x:-30,h:30,y:24});place('s',{x:-34,h:30,y:36});place('n',{x:-24,h:31,y:36});['gsled','grinch','cage','baby','sled','s','n'].forEach(i=>cls(i,'fly'));emo('s','angry');emo('n','panic');dateTag('SOMEWHERE OVER LAPLAND');
+  walk('sled',28,3);walk('s',24,3);walk('n',34,3);await narr('Two sleighs raced through the night. The Grinch in front. Behind him, Sterre and Nander, who was still looking for the brakes.');
+  bubble('grinch','You\'ll never catch me!',2200);await sleep(1200);throwBall('grinch','n',true);await sleep(700);await speak('n','He\'s throwing snowballs!','panic',2000);
+  throwBall('grinch','s',false);await sleep(600);await speak('s','So am I.','grin',1600);throwBall('s','grinch',true);await sleep(800);
+  $('cam').style.transition='transform .5s';$('cam').style.transform='scale(1.1) translate(-4%,2%)';await narr('The Grinch dived down, straight towards a snowy mountaintop. And there they all landed. Rather hard.');camReset();
   // bergtop - sneeuwballengevecht
-  clearStage();paint('peak',4);place('s',{x:18,h:62});place('n',{x:32,h:64});place('grinch',{x:80,h:58,flip:true});place('cage',{x:94,h:26});place('baby',{x:94,h:16});emo('s','angry');emo('n','angry');dateTag('DE BERGTOP');cam(1.03,0,0,20);
-  await narr('Toen begon het grootste sneeuwballengevecht dat de Noordpool ooit gezien had.');
+  clearStage();paint('peak',4);place('s',{x:18,h:62});place('n',{x:32,h:64});place('grinch',{x:80,h:58,flip:true});place('cage',{x:94,h:26});place('baby',{x:94,h:16});emo('s','angry');emo('n','angry');dateTag('THE MOUNTAINTOP');cam(1.03,0,0,20);
+  await narr('And then began the biggest snowball fight the North Pole had ever seen.');
   throwBall('grinch','n',true);await sleep(500);emo('n','sad',900);throwBall('s','grinch',true);await sleep(450);throwBall('n','grinch',false);await sleep(450);throwBall('grinch','s',true);emo('s','wow',800);await sleep(450);throwBall('s','grinch',true);await sleep(450);throwBall('n','grinch',true);await sleep(600);
-  bubble('grinch','Oneerlijk! Jullie zijn met twee!',2600);await sleep(2600);await speak('s','Ja. Dat is het hele punt van samen zijn.','proud');
-  await speak('n','Sterre, afleiden!','grin',1800);emo('s','laugh');cls('s','jump');bubble('s','Héé Grinch! Wat is jouw favoriete kleur?',2600);await sleep(1400);cls('grinch','shy');bubble('grinch','…groen?',1800);
+  bubble('grinch','Not fair! There are two of you!',2600);await sleep(2600);await speak('s','Yes. That\'s the whole point of being together.','proud');
+  await speak('n','Sterre, distract him!','grin',1800);emo('s','laugh');cls('s','jump');bubble('s','Hey Grinch! What\'s your favourite colour?',2600);await sleep(1400);cls('grinch','shy');bubble('grinch','…green?',1800);
   actor('n').style.zIndex=6;walk('n',88,1.8);await sleep(1900);place('cage',{hide:true,x:94});cls('baby','jump');walk('baby',80,.8);hearts(84,40,6);chime(784,.3);cls('s','jump',false);emo('n','happy');
-  await narr('Terwijl de Grinch nadacht over zijn favoriete kleur, opende Nander stilletjes de kooi.');cls('baby','jump',false);
-  cls('grinch','shy',false);cls('grinch','shake');bubble('grinch','NEEE! Dat was een TRUC!',2400);await sleep(2400);cls('grinch','shake',false);
-  await narr('De Grinch zakte neer in de sneeuw. Hij was verslagen. En hij had honger.');
-  await speak('n','Wil je wat tofu?','happy');bubble('grinch','…wat is tofu?',2000);await sleep(2000);await narr('De Grinch proefde.');await sleep(500);bubble('grinch','…dit is eigenlijk best lekker.',2600);await sleep(2600);emo('s','laugh');emo('n','proud');
-  await narr('En zo werd de Grinch, voor het eerst in driehonderd jaar, een klein beetje minder gemeen.');
+  await narr('While the Grinch was busy thinking about his favourite colour, Nander quietly opened the cage.');cls('baby','jump',false);
+  cls('grinch','shy',false);cls('grinch','shake');bubble('grinch','NOOO! That was a TRICK!',2400);await sleep(2400);cls('grinch','shake',false);
+  await narr('The Grinch slumped down in the snow. He was beaten. And he was hungry.');
+  await speak('n','Would you like some tofu?','happy');bubble('grinch','…what is tofu?',2000);await sleep(2000);await narr('The Grinch took a bite.');await sleep(500);bubble('grinch','…this is actually quite nice.',2600);await sleep(2600);emo('s','laugh');emo('n','proud');
+  await narr('And so, for the first time in three hundred years, the Grinch became a tiny bit less mean.');
   // noordpool
-  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:92,h:34,flip:true});place('s',{x:20,h:66});place('n',{x:36,h:68});place('baby',{x:50,h:22});cls('elf1','jump');emo('s','happy');emo('n','happy');dateTag('TERUG OP DE NOORDPOOL');
-  await narr('Toen ze terugkwamen op de Noordpool, juichten alle elfen. Er was zelfs taart. Gelukkig geen tofutaart.');cls('elf1','jump',false);
-  bubble('santa','Jullie hebben kerst gered!',2600);await sleep(2600);bubble('santa','Maar de kleine is nog te zwak om te vliegen…',3000);emo('n','sad');await sleep(3000);
-  await narr('Het rendiertje moest nog groeien. Het had iemand nodig die er elke dag voor zorgt. Tot kerstavond.');
-  cam(1.12,8,0,4);bubble('santa','Nander… jij bent zijn favoriet. Wil jij voor hem zorgen?',3400);emo('n','wow');await sleep(3400);await speak('n','Ik?','wow',1600);await speak('s','Natuurlijk jij.','love');emo('n','proud');hearts(34,30,5);await sleep(800);
+  clearStage();paint('workshop',8);place('santa',{x:74,h:72,flip:true});place('elf1',{x:92,h:34,flip:true});place('s',{x:20,h:66});place('n',{x:36,h:68});place('baby',{x:50,h:22});cls('elf1','jump');emo('s','happy');emo('n','happy');dateTag('BACK AT THE NORTH POLE');
+  await narr('When they got back to the North Pole, all the elves cheered. There was even cake. Luckily, not tofu cake.');cls('elf1','jump',false);
+  bubble('santa','You have saved Christmas!',2600);await sleep(2600);bubble('santa','But the little one is still too weak to fly…',3000);emo('n','sad');await sleep(3000);
+  await narr('The little reindeer still had some growing to do. He needed someone to look after him every single day. Until Christmas Eve.');
+  cam(1.12,8,0,4);bubble('santa','Nander… you are his favourite. Will you take care of him?',3400);emo('n','wow');await sleep(3400);await speak('n','Me?','wow',1600);await speak('s','Of course you.','love');emo('n','proud');hearts(34,30,5);await sleep(800);
   // thuis
-  clearStage();camReset();paint('homeXmas',3);place('s',{x:24,h:66});place('n',{x:42,h:68});place('baby',{x:60,h:22,flip:true});place('grinch',{x:88,h:50,flip:true});emo('s','happy');emo('n','happy');dateTag('THUIS');cam(1.04,0,0,16);
-  await narr('En zo kwam het rendiertje bij Sterre en Nander wonen. Tot kerstavond. De Grinch komt af en toe tofu eten.');
-  bubble('grinch','Deze kersttrui kriebelt.',2200);await sleep(2400);emo('s','laugh',2000);
-  await narr('Het rendiertje heeft nog geen naam. Die mag Nander kiezen.');
-  stamp('NIEUWE MISSIE:<br>ZORG VOOR HET RENDIER');await narr('Zorg goed voor hem, Nander. Geef hem eten, knuffels en slaap. Want als je hem vergeet… dan… ho… nee. Daar praten we niet over.');
-  clearStage();card('EINDE VAN SEIZOEN 1','JOUW BEURT','Zorg voor je rendier tot kerstavond');await narr('Ho ho ho. Vrolijk kerstfeest.');await sleep(800);P.pet=P.pet||{born:Date.now()};saveP()}}
+  clearStage();camReset();paint('homeXmas',3);place('s',{x:24,h:66});place('n',{x:42,h:68});place('baby',{x:60,h:22,flip:true});place('grinch',{x:88,h:50,flip:true});emo('s','happy');emo('n','happy');dateTag('HOME');cam(1.04,0,0,16);
+  await narr('And so the little reindeer came to live with Sterre and Nander. Until Christmas Eve. The Grinch pops round for tofu now and then.');
+  bubble('grinch','This Christmas jumper is itchy.',2200);await sleep(2400);emo('s','laugh',2000);
+  await narr('The little reindeer does not have a name yet. Nander gets to choose one.');
+  stamp('NEW MISSION:<br>LOOK AFTER THE REINDEER');await narr('Take good care of him, Nander. Give him food, cuddles and sleep. Because if you forget about him… then… ho… no. We don\'t talk about that.');
+  clearStage();card('END OF SEASON 1','YOUR TURN','Look after your reindeer until Christmas Eve');await narr('Ho ho ho! Merry Christmas.');await sleep(800);P.pet=P.pet||{born:Date.now()};saveP()}}
 ];
 
 
-$('home').innerHTML='<div class="logo">NANDERFLIX</div><p class="desc">Laden…</p>';loadSheets().then(home);
+$('home').innerHTML='<div class="logo">NANDERFLIX</div><p class="desc">Loading…</p>';loadSheets().then(home);
